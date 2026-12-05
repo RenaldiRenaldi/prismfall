@@ -811,3 +811,83 @@ suite completes.
   (collect toast; the 0.34s ring is subtle in a still, transient by design),
   4b-solenne04-play-512 (bird readable at 512). The 1024px medal-screen
   footer nit is fixed (faint world label hidden on medal screens at 1024px).
+
+### Session 4c — optional FPS meter (2026-12-05 UTC)
+
+- Verified clean starting tip ed0293f and the existing 4a/4b work before edits.
+- Added default-off `?fps=1` diagnostic overlay; F3 toggles it on every screen
+  (including pause). A repeat key does not toggle repeatedly. No gameplay,
+  physics, fuel, collision, level, or draw-path changes.
+- Samples raw rAF intervals while visible, retaining at most 120 intervals.
+  Displays 1000 / median interval, nearest-rank p95 interval in milliseconds,
+  and renderer draw calls / triangles after that frame's render. On enabling,
+  starts a fresh window; first numeric reading appears after two frames.
+- One monospace text node, updated no more often than every 500ms. Bottom-left,
+  fixed, pointer-events:none, dark background/white text, safe-area aware.
+  Hidden meter performs no sampling or DOM updates. No assets/dependencies.
+- Bumped the existing service-worker cache to lanternfall-v4-fps so installed
+  clients can receive the overlay; PWA fixture follows the version change.
+- New tests/fps.cjs covers URL/default/F3, title/play/pause, known median/p95,
+  rolling-window expiry, uncapped intervals, update throttling, single text
+  node, counts compared to the snapshot on the text-update frame, offline
+  file://, and non-overlap with HUD/pause/mute/touch/footer/buttons at
+  1024x640, 512x320, 390x844 in both desktop and touch contexts.
+- Captured 24 on/off title/play screenshots at those sizes under
+  artifacts/4c-fps-*.png. Viewed on/off title and play at all three widths;
+  meter is readable and clears HUD, mute/pause and touch buttons. The existing
+  short 512x320 title layout clips its heading/instructions; no title layout
+  change is part of 4c. Full suite results will be recorded below.
+
+**Rey — read hardware FPS on your Android phone:**
+
+1. Once the coordinator confirms the updated Pages build is available, open
+   https://renaldirenaldi.github.io/lanternfall/?fps=1 in Chrome on your phone.
+   If an older installed/offline copy appears, close it and reload the URL
+   after the new service worker has installed.
+2. Tap "Enter the night", play a level normally, and let at least 120 frames
+   accumulate (about 2 seconds at 60 FPS). Read the small bottom-left line
+   during play, rather than while switching apps or loading the page.
+3. Report the `FPS … (med)` number and `p95 …ms`, together with the phone
+   model, browser, level, orientation and calls/tris. Example reading:
+   `FPS 60 (med) · p95 18.2ms · 132 calls · 1,778 tris`.
+4. Check again during movement/lantern aiming. The review target is median
+   >=45 FPS at 1080p; a phone reading measures that phone's actual viewport,
+   not a claim that the separate 1080p review has run. F3 toggles the meter
+   on a keyboard; on phone, remove `?fps=1` and reload to hide it.
+
+No hardware FPS has been measured on this software-rendered VM. No manual
+publish/deploy/submit action was performed in this session.
+
+- Regression run: bird initially failed its exact title +1-call comparison
+  (+2 observed). Investigation (artifacts/4c-bird-diagnostic.log) found the
+  harness initialized its rAF timestamp before page loading but the game
+  initialized `last` from performance.now() after loading, creating negative
+  first-frame dt values on both ed0293f and current code (-80 to -431ms).
+  Separate normal/hidden fixtures therefore animated/cull wisps at different
+  times. Fixed only bird's fixture by putting performance.now() and rAF on
+  one controlled clock starting at zero. No assertions or tolerances changed;
+  exact +1 call / +10 triangles and all gameplay checks remain binding.
+
+### Session 4c — coordinator finish (2026-12-06, after builder session killed by VM restart)
+
+- Builder session (launched 2026-12-06 ~04:00 WIB, gpt-6.1-sol) landed three
+  commits (d19a2ea overlay, 5232298 fps suite, 24ade20 bird-fixture clock)
+  and was killed by a VM restart ~05:01 WIB while running the suite batch.
+  The coordinator verified all ten suites in the foreground instead of
+  re-launching the builder.
+- Bird fixture clock fix (24ade20, test-side only): the bird suite failed its
+  exact title +1-call comparison (+2 observed) because the harness rAF clock
+  started at performance.now() while the game initialised `last` from
+  performance.now() after load — negative first-frame dt (-80 to -431ms)
+  made the two fixtures cull wisps at different times. The fixture now puts
+  performance.now() and rAF on one controlled clock starting at zero. No
+  assertions or tolerances changed; the exact +1 call / +10 triangles and all
+  gameplay checks remain binding.
+- **Own-eyes review (coordinator):** 4c-fps-play-on at 1024/512/390 — the
+  meter reads "FPS 60 (med) · p95 16.7ms · 114 calls · 1,276 tris" at the
+  bottom-left, clear of HUD, pause/mute, and (at 390 touch) below the touch
+  buttons; title-on-1024 likewise clean. The 60/p95 numbers are the
+  controlled-harness clock, not hardware — the real reading still needs
+  Rey's phone (steps in BUILD-LOG above).
+- All ten suites green: browser, prismatic, session3, touch, offline, sky,
+  bird, pwa, depth, fps. vesper.json + ember01.json byte-identical.
