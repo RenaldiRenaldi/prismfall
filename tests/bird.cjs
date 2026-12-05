@@ -15,7 +15,9 @@ const ids=['ember07','ember08','solenne04','solenne05','solenne06','solenne07','
   const context=await browser.newContext({viewport:{width:w,height:h},hasTouch:w===390,isMobile:w===390,serviceWorkers:'block'});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
-  await page.addInitScript(()=>{let callbacks=[],time=performance.now();window.requestAnimationFrame=f=>callbacks.push(f);window.__advance=(ms=50)=>{time+=ms;const b=callbacks;callbacks=[];b.forEach(f=>f(time))}});
+  // Keep the game's initial performance.now() on the same controlled clock as rAF.
+  // Otherwise loading time produces a negative first dt and differing wisp culling.
+  await page.addInitScript(()=>{let callbacks=[],time=0;performance.now=()=>time;window.requestAnimationFrame=f=>callbacks.push(f);window.__advance=(ms=50)=>{time+=ms;const b=callbacks;callbacks=[];b.forEach(f=>f(time))}});
   if(mode==='hidden')await page.route('**/game.js',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync('game.js','utf8').replace('    renderer.render(scene, camera);','    birds.forEach(b=>b.group.visible=false);\n    renderer.render(scene, camera);')}));
   if(mode==='contact')await page.route('**/bundle.js',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync('levels/bundle.js','utf8')+'\nLANTERN_LEVELS.forEach(l=>{if(l.id==="ember07"){l.hazards=l.hazards.filter(h=>h.type!=="bird");l.hazards.push({type:"bird",x1:-.1,x2:.1,y:.75,bob:0,speed:.05,phase:0});}});'}));
   const step=async(n=1,ms=50)=>{for(let i=0;i<n;i++)await page.evaluate(ms=>__advance(ms),ms)};
