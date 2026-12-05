@@ -621,3 +621,17 @@ h1 span {
   opacity: 0;
   background: radial-gradient(ellipse at center, #fff2d8 0%, #ff8b8266 42%, transparent 78%);
 }
+
+/* Diagnostic only: a single line below the footer and touch controls. */
+#fps-meter {
+  position: fixed;
+  left: 4px;
+  bottom: env(safe-area-inset-bottom, 0px);
+  z-index: 3;
+  pointer-events: none;
+  padding: 0 4px;
+  color: #fff;
+  background: #070d29ed;
+  font: 10px/12px monospace;
+  white-space: nowrap;
+}

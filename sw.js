@@ -1,4 +1,4 @@
-const CACHE_NAME = "lanternfall-v3-polish";
+const CACHE_NAME = "lanternfall-v4-fps";
 const PRECACHE_URLS = [
   "./index.html",
   "./style.css",

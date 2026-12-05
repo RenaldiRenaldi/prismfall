@@ -8,6 +8,27 @@
     $("play-footer").firstElementChild.textContent = "◀ ▶ MOVE · JUMP · DRAG TO AIM · ● SWITCH COLOUR";
     $("instructions").innerHTML = '<div><b>◀ ▶</b><span>MOVE</span></div><div><b>JUMP</b><span>JUMP</span></div><div><b>DRAG</b><span>AIM LIGHT</span></div><div><b>● COLOUR</b><span>SWITCH COLOUR</span></div>';
   }
+  const fpsMeter = $("fps-meter");
+  fpsMeter.hidden = new URLSearchParams(location.search).get("fps") !== "1";
+  const frameTimes = [];
+  let meterLastFrame = null, meterLastUpdate = -Infinity;
+  function updateFpsMeter(now) {
+    // Raw rAF intervals, independent of the capped simulation timestep.
+    if (fpsMeter.hidden) return;
+    if (meterLastFrame !== null && now > meterLastFrame) {
+      frameTimes.push(now - meterLastFrame);
+      if (frameTimes.length > 120) frameTimes.shift();
+    }
+    meterLastFrame = now;
+    if (!frameTimes.length || now - meterLastUpdate < 500) return;
+    meterLastUpdate = now;
+    const sorted = frameTimes.slice().sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    const median = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    const p95 = sorted[Math.ceil(sorted.length * .95) - 1];
+    const { calls, triangles } = renderer.info.render;
+    fpsMeter.textContent = `FPS ${Math.round(1000 / median)} (med) · p95 ${p95.toFixed(1)}ms · ${calls} calls · ${triangles.toLocaleString("en-US")} tris`;
+  }
   const requested = new URLSearchParams(location.search).get("level");
   const requestedId=requested==="vesper01"?"vesper-01":requested;
   const level = window.LANTERN_LEVELS.find((l) => l.id === requestedId) || window.LANTERN_LEVELS[0];
@@ -1161,6 +1182,16 @@
       )
     )
       e.preventDefault();
+    if (e.code === "F3") {
+      e.preventDefault();
+      if (!e.repeat) {
+        fpsMeter.hidden = !fpsMeter.hidden;
+        frameTimes.length = 0;
+        meterLastFrame = null;
+        meterLastUpdate = -Infinity;
+      }
+      return;
+    }
     if (e.repeat) return;
     if (e.code === "Escape" || e.code === "KeyP") {
       pause();
@@ -1591,6 +1622,7 @@
       }
     }
     draw(dt);
+    updateFpsMeter(now);
     requestAnimationFrame(frame);
   }
   resetLevel(true);
