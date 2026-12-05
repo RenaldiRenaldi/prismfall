@@ -783,3 +783,7 @@ suite completes.
   HUD/controls; title at 1024/512; ember07 and solenne04 at 1024/512; hazard
   hit, pickup, and goal feedback. At the current implementation checkpoint,
   syntax checks pass; the nine regression suites are pending.
+- Session 3's final-shop render cap caught three overlapping goal rings during
+  the completion transition (202 calls / 3,470 triangles). Kept the existing
+  cap and changed the lighthouse flourish to one expanding ring; this remains
+  a brief local burst while avoiding an added draw-call spike at the shop.

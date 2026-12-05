@@ -1358,7 +1358,8 @@
       return;
     }
     if (player.grounded && Math.abs(player.x - level.goal.x) < 1) {
-      spawnBurst(level.goal.x,level.goal.y+4.7,0xffefbd,3);
+      // One expanding lighthouse ring keeps the completion flourish within the render budget.
+      spawnBurst(level.goal.x,level.goal.y+4.7,0xffefbd);
       sound("win");
       setState("complete");
       return;
