@@ -757,3 +757,29 @@ suite completes.
   [125.6, 142.3] -> [122.0, 144.5], because drain 4.5/s moved clean runs to
   122.6-144.0 (solenne02/04 ~122.7, solenne03 144.0 - gauntlet refills at the
   very end). The depth suite owns the precise per-level fuel assertions.
+
+### Session 4b — known-weakness fixes and visual juice (2026-12-06)
+
+- At widths up to 480px, fuel block is 155px (desktop remains 240px), label is
+  9px / 1px spacing and stays on one line, status text is hidden, and counters
+  use a 10px gap. At 390px the measured label is 72.4px wide on a 10px line;
+  the block is 155px and the 18px side margins leave 354px for the HUD row.
+  At 512px the regular compact layout has a 200px fuel block.
+- Scoped the 14px mute position to non-touch level-select screens. At 512px
+  desktop, mute is at y=80 (81x27px) and pause at y=18 (32x33px), with no
+  overlap; both buttons were clicked successfully. Touch mute rules are intact.
+- Seabird group scale is 1.3x; its authored band is y=5.4 in ember07/08 and
+  solenne04–08 (from 6.4), speed remains 0.65 u/s, and the unchanged pose
+  function still supplies bob, reflection, and direction. Warm rim changed
+  from #c5a58d to #f2d6a8. Render geometry/collision and damage were not changed.
+- Hazard feedback is a local pale flash and tiny camera shake, each 0.22s.
+  Firefly pickup uses an expanding colour ring; completion uses three warm
+  rings; each ring fades over 0.34s. Effects are visual-only and add no audio.
+- Moved the title moon anchor from (31, 6.4) to (39, 8.2); lighthouse beacon
+  cone radius is 0.62 from 0.85 (27% narrower). At 1024px and 512px, the moon
+  clears the title lettering. At 1024px, hide the redundant faint world label
+  on medal screens; the 512px layout is unchanged.
+- Captures saved under `artifacts/4b-*` and inspected: 390px HUD; 512px desktop
+  HUD/controls; title at 1024/512; ember07 and solenne04 at 1024/512; hazard
+  hit, pickup, and goal feedback. At the current implementation checkpoint,
+  syntax checks pass; the nine regression suites are pending.

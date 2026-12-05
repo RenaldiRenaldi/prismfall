@@ -494,7 +494,7 @@ h1 span {
   #screen:has(.level-world) .screen-copy { max-width: 100%; }
   #results:has(.level-world) .level-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
   #results:has(.level-world) .level-choice { min-height: 42px; padding: 4px; font-size: 8px; }
-  #mute-button { top: 14px; }
+  body:not(.touch) #screen:has(.level-world) ~ #mute-button { top: 14px; }
 }
 #screen:has(.level-world) {
   background: linear-gradient(90deg, #101938f4 0%, #101938e9 68%, #101938a8 100%);
@@ -599,3 +599,25 @@ h1 span {
   #screen:has(#level-medal) .screen-bottom { display: none; }
 }
 .level-choice .medal { font-size: 12px; }
+
+@media (max-width: 480px) {
+  .fuel-block { width: 155px; flex-shrink: 0; }
+  .fuel-label { font-size: 9px; letter-spacing: 1px; white-space: nowrap; }
+  #fuel-status { display: none; }
+  .location strong { font-size: 18px; }
+  .counters { gap: 10px; }
+}
+
+@media (min-width: 701px) {
+  #screen:has(#level-medal) .screen-bottom span:first-child { display: none; }
+}
+
+/* Transient visual feedback only; it never intercepts input. */
+#juice-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, #fff2d8 0%, #ff8b8266 42%, transparent 78%);
+}

@@ -29,20 +29,22 @@ const ids=['ember07','ember08','solenne04','solenne05','solenne06','solenne07','
  // their crumble flag, restored after the builder dropped it while narrowing
  // them (BUILD-LOG Session 4a finish). The pin expects crumble:true there.
  const restoredCrumble={solenne03:[9],solenne05:[9],solenne07:[9]};
+ const expectedHazards=hazards=>{const copy=structuredClone(hazards),bird=copy.find(h=>h.type==='bird');
+  if(bird){assert.equal(bird.y,6.4,'the only authored bird-data change is the patrol band');bird.y=5.4;}return copy;};
  const data=await fixture();const levels=await data.page.evaluate(()=>LANTERN_LEVELS);
  assert.deepEqual(levels.filter(l=>l.hazards.some(h=>h.type==='bird')).map(l=>l.id).sort(),[...ids].sort());
  for(const l of levels){const prior=JSON.parse(execFileSync('git',['show','d181869:levels/'+(l.id==='vesper-01'?'vesper':l.id)+'.json'],{encoding:'utf8'}));
   if(restoredCrumble[l.id])for(const p of prior.platforms)if(restoredCrumble[l.id].includes(p.x))p.crumble=true;
   for(const key of ['platforms','fireflies','goal','fuel'])assert.deepEqual(l[key],prior[key]);
-  assert.deepEqual(l.hazards,prior.hazards);
+  assert.deepEqual(l.hazards,expectedHazards(prior.hazards));
   const original=JSON.parse(execFileSync('git',['show','64b82ef:levels/'+(l.id==='vesper-01'?'vesper':l.id)+'.json'],{encoding:'utf8'}));
-  assert.deepEqual(l.hazards,original.hazards,'Session 4a must not move/remove any hazard');
+  assert.deepEqual(l.hazards,expectedHazards(original.hazards),'only the requested bird patrol band changes');
   assert.deepEqual(l.goal,original.goal);assert.equal(l.name,original.name);
   if(ids.includes(l.id))assert.equal(l.hazards.filter(h=>h.type==='bird').length,1);
  }
  await data.page.click('#primary');let maxSpeed=0,previous=await data.snap();
  for(let i=0;i<200;i++){await data.step();const s=await data.snap(),b=s.hazards.birds[0],t=s.elapsed;
-  const d=(t*.65)%16;assert.ok(Math.abs(b.x-(2+(d<=8?d:16-d)))<1e-8);assert.ok(Math.abs(b.y-(6.4+Math.sin(t*.8)*.16))<1e-8);
+  const d=(t*.65)%16;assert.ok(Math.abs(b.x-(2+(d<=8?d:16-d)))<1e-8);assert.ok(Math.abs(b.y-(5.4+Math.sin(t*.8)*.16))<1e-8);
   maxSpeed=Math.max(maxSpeed,Math.abs(b.x-previous.hazards.birds[0].x)/(t-previous.elapsed));previous=s;
  }
  assert.ok(maxSpeed<=.650001);report.horizontalUnitsPerSecond=maxSpeed;

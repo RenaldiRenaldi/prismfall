@@ -467,12 +467,12 @@
         gl_FragColor=vec4(.52,.63,.88,pow(max(0.,1.-r),2.)*alpha*clearSky(screenUV));
         #include <colorspace_fragment>
       }`,
-    }),31,6.4,-27));
+    }),39,8.2,-27));
   const moonDisc=mesh(new T.CircleGeometry(1.35,32),new T.ShaderMaterial({
     transparent:true,uniforms:{skyBlocks},vertexShader:moonSkyVertex,
     fragmentShader:`varying vec2 screenUV;${skyMaskShader}
       void main(){float a=clearSky(screenUV);if(a<.5)discard;gl_FragColor=vec4(.894,.898,.957,.94);}`,
-  }),31,6.4,-26.8);
+  }),39,8.2,-26.8);
   moonDisc.frustumCulled=false;
   moonHalos.forEach(m=>{m.frustumCulled=false;});
   const mist = [];
@@ -575,7 +575,7 @@
   mesh(new T.ConeGeometry(0.95, 0.7, 8), material(0x243b50), 0, 5.5, 0, tower);
   mesh(new T.ConeGeometry(0.05, 0.6, 4), gold, 0, 6.1, 0, tower);
   const beaconBeam = mesh(
-    new T.ConeGeometry(0.85, 12, 32, 1, true),
+    new T.ConeGeometry(0.62, 12, 32, 1, true),
     new T.MeshBasicMaterial({
       color: 0xfff0bd,
       transparent: true,
@@ -599,6 +599,15 @@
       level.goal.y - 0.1,
       Math.sin(a) * 1.5,
     );
+  }
+  const visualBursts = [];
+  function spawnBurst(x,y,color,layers=1) {
+    for(let i=0;i<layers;i++){
+      const ring=mesh(new T.TorusGeometry(.16,.025,4,24),
+        new T.MeshBasicMaterial({color,transparent:true,opacity:.86,depthWrite:false,
+          blending:T.AdditiveBlending}),x,y,.55);
+      visualBursts.push({ring,start:simTime+i*.045,duration:.34,spread:1+i*.45});
+    }
   }
   const fireflies = level.fireflies.map((f, i) => {
     const group = new T.Group();
@@ -684,7 +693,7 @@
     triangle([[-.3,0],[-.68,.16],[-.59,-.14]],0x38394c);
     for(const side of [-1,1]){
       triangle([[0,.04],[side*1.02,.46],[side*.58,-.09]],0x24283d,true);
-      triangle([[0,.04],[side*.99,.48],[side*1.02,.40]],0xc5a58d,true);
+      triangle([[0,.04],[side*.99,.48],[side*1.02,.40]],0xf2d6a8,true);
     }
     const geometry=new T.BufferGeometry();
     geometry.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
@@ -811,7 +820,8 @@
     cameraY = 2.1,
     accumulator = 0,
     last = performance.now(),
-    simTime = 0;
+    simTime = 0,
+    impactTime = 0;
   const ray = new T.Raycaster(),
     ndc = new T.Vector2(),
     worldMouse = new T.Vector3(),
@@ -1304,6 +1314,7 @@
         const bankKey=level.id+":"+f.index;
         if(!profile.banked.includes(bankKey)){profile.banked.push(bankKey);profile.bank++;saveProfile();}
         fuel = Math.min(upgradeEffects().capacity, fuel + level.fuel.pickup);
+        spawnBurst(f.x,f.y,f.color&&f.color!=="any"?palette[f.color]:0x72ffe0);
         sound("pickup");
         notify("+24 LIGHT · FIREFLY FOUND", 1.3);
       }
@@ -1316,6 +1327,7 @@
           hazardInvuln = 1;
           const away = player.x < w.group.position.x ? -1 : 1;
           player.vx = away * 5.2; player.vy = Math.max(player.vy, 3.1); player.grounded = false;
+          impactTime=.22;
           sound("hazard-hit");
           notify("GLOOM WISP · −15 LIGHT",1.2);
           break;
@@ -1335,6 +1347,7 @@
             Math.abs(player.x+away*.3-p.x)<p.width/2-.5);
           player.vx=support?away*.6:0;
           player.vy=Math.max(player.vy,1.2); player.grounded=false;
+          impactTime=.22;
           sound("hazard-hit"); notify("SEABIRD · −10 LIGHT",1.2);
           break;
         }
@@ -1345,6 +1358,7 @@
       return;
     }
     if (player.grounded && Math.abs(player.x - level.goal.x) < 1) {
+      spawnBurst(level.goal.x,level.goal.y+4.7,0xffefbd,3);
       sound("win");
       setState("complete");
       return;
@@ -1359,6 +1373,8 @@
     simTime += dt;
     uniforms.clock.value = simTime;
     skyClock.value += dt;
+    impactTime=Math.max(0,impactTime-dt);
+    $("juice-flash").style.opacity=String(.48*(impactTime/.22));
     // Read layout only on state/viewport changes, before this frame's DOM writes.
     const skyKey=state+":"+innerWidth+":"+innerHeight;
     if(skyKey!==skyLayoutKey){
@@ -1392,7 +1408,7 @@
     });
     birds.forEach(b=>{
       const pose=birdPose(b,elapsed);
-      b.group.position.set(pose.x,pose.y,.1); b.group.scale.x=pose.facing;
+      b.group.position.set(pose.x,pose.y,.1); b.group.scale.set(pose.facing*1.3,1.3,1.3);
       const points=b.group.geometry.attributes.position;
       const flap=Math.sin(elapsed*2.2)*.2;
       b.wingVertices.forEach(i=>{points.array[i*3+1]=b.rest[i*3+1]+Math.abs(b.rest[i*3])*flap;});
@@ -1434,8 +1450,9 @@
       ty = title ? 2 : Math.max(1.5, displayY * 0.35 + 1.8);
     cameraX += (tx - cameraX) * (1 - Math.exp(-dt * 4));
     cameraY += (ty - cameraY) * (1 - Math.exp(-dt * 4));
-    camera.position.set(cameraX, cameraY + 5.5, 24);
-    camera.lookAt(cameraX, cameraY, 0);
+    const shake=impactTime>0?Math.sin(simTime*95)*.035*(impactTime/.22):0;
+    camera.position.set(cameraX+shake, cameraY+5.5+shake*.55, 24);
+    camera.lookAt(cameraX+shake, cameraY+shake*.55, 0);
     camera.updateMatrixWorld();
     if (title) {
       player.x = 0;
@@ -1520,6 +1537,14 @@
     });
     beaconBeam.rotation.z = -Math.PI / 2 + Math.sin(simTime * 0.15) * 0.14;
     beaconBeam.rotation.x = Math.sin(simTime * 0.2) * 0.035;
+    for(let i=visualBursts.length-1;i>=0;i--){
+      const effect=visualBursts[i],age=simTime-effect.start;
+      if(age<0)continue;
+      const progress=Math.min(1,age/effect.duration);
+      effect.ring.scale.setScalar(.45+progress*3.8*effect.spread);
+      effect.ring.material.opacity=.86*(1-progress);
+      if(progress>=1){scene.remove(effect.ring);effect.ring.geometry.dispose();effect.ring.material.dispose();visualBursts.splice(i,1);}
+    }
     const dawn = T.MathUtils.smoothstep(player.x, 34, 45);
     ambient.intensity = 2.1 + dawn * 1.2;
     scene.background = null;
