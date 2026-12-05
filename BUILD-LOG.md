@@ -787,3 +787,27 @@ suite completes.
   the completion transition (202 calls / 3,470 triangles). Kept the existing
   cap and changed the lighthouse flourish to one expanding ring; this remains
   a brief local burst while avoiding an added draw-call spike at the shop.
+
+### Session 4b — coordinator finish (2026-12-06, after builder session killed by VM restart)
+
+- Builder session (launched 2026-12-06 ~00:30 WIB, gpt-6.1-sol) landed two
+  commits (30cd9f5 polish + e4f410b goal-burst budget) and was killed by a VM
+  restart ~01:11 WIB while re-running session3 (VESPER + EMBER already clean).
+  All six scope items were in those commits; the coordinator verified them in
+  the foreground instead of re-launching the builder.
+- **Sky suite failure, real bug, fixed in game (not the test):** the HUD
+  exclusion check failed at 512px by 2 pixels. Root cause: a star point
+  sprite's HUD-mask varying is evaluated at the star's CENTRE, constant
+  across the sprite — milky stars #432 (centre 409.0,78.2) and #504 (409.2,
+  76.8) sit 0.2-0.4px outside the mute-button mask box (left edge 409.39,
+  box moved down when 4b put mute at y=80), so their 1px sprite edges bled
+  inside the box. Fix: the star fragment shader now masks per fragment with
+  clearSky(gl_FragCoord.xy/resolution) (new resolution uniform, updated on
+  layout change). Sky suite green after the fix; all nine suites re-run green.
+- **Own-eyes review (coordinator):** 4b-hud-390 (LIGHT label one line, bird
+  big and readable), 4b-hud-512 + 4b-ember07-play-512 (mute y=80 vs pause
+  y=18, no overlap, both clickable), 4b-title-1024 (moon clear of lettering,
+  beam narrower), 4b-hazard-hit (SEABIRD -10 LIGHT toast), 4b-firefly-burst
+  (collect toast; the 0.34s ring is subtle in a still, transient by design),
+  4b-solenne04-play-512 (bird readable at 512). The 1024px medal-screen
+  footer nit is fixed (faint world label hidden on medal screens at 1024px).

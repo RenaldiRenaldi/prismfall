@@ -76,7 +76,7 @@ const source=fs.readFileSync('game.js','utf8');
   await moonless.context.close();
   const haloless=await setup(1024,640,'halos');await haloless.open('vesper-01',false);const noHalos=await pixels(haloless.page);
   const haloDiff=difference(titleImage,noHalos,.2,.08,.8,.42);assert.ok(haloDiff.changed>100,'soft halo outside disc visibly renders');report.halo=haloDiff;
-  const center=await title.page.evaluate(()=>Lanternfall.project(31,0)),radius=1.35/(2*(14*640/1024))*640;
+  const center=await title.page.evaluate(()=>Lanternfall.project(39,0)),radius=1.35/(2*(14*640/1024))*640;
   let inner=0,outer=0,ni=0,no=0;
   for(let y=0;y<titleImage.h;y++)for(let x=0;x<titleImage.w;x++){
     const r=Math.hypot(x-center.x,y-.255*640)/radius;

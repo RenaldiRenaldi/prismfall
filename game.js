@@ -411,14 +411,18 @@
     for(const [key,values,n] of [['position',pos,3],['tint',tints,3],['size',sizes,1],['phase',phases,1]])
       geo.setAttribute(key,new T.Float32BufferAttribute(values,n));
     const points=new T.Points(geo,new T.ShaderMaterial({
-      transparent:true,depthWrite:false,uniforms:{clock:skyClock,skyBlocks,pixelRatio:{value:Math.min(devicePixelRatio,1.75)}},
+      transparent:true,depthWrite:false,uniforms:{clock:skyClock,skyBlocks,pixelRatio:{value:Math.min(devicePixelRatio,1.75)},resolution:{value:new T.Vector2(1,1)}},
       vertexShader:`attribute vec3 tint;attribute float size;attribute float phase;uniform float pixelRatio;
         varying vec3 color;varying vec2 screenUV;varying float twinkle;varying float glow;uniform float clock;
         void main(){color=tint;screenUV=position.xy*.5+.5;glow=phase<0.?0.:1.;twinkle=phase<0.?1.:.94+.06*sin(clock*.65+phase);
         gl_Position=vec4(position.xy,-.17,1.);gl_PointSize=size*pixelRatio${heroes?'*(phase<0.?1.:2.4)':''};}`,
-      fragmentShader:`varying vec3 color;varying vec2 screenUV;varying float twinkle;varying float glow;${skyMaskShader}
+      fragmentShader:`varying vec3 color;varying vec2 screenUV;varying float twinkle;varying float glow;uniform vec2 resolution;${skyMaskShader}
         void main(){float r=length(gl_PointCoord-.5)*2.;
-        gl_FragColor=vec4(color,clearSky(screenUV)*${heroes?'.96':'.50'}*twinkle*mix(1.-smoothstep(.45,1.,r),(1.-smoothstep(.15,.43,r))+.08*pow(max(0.,1.-r),2.),glow));
+        // Mask per fragment, not at the star centre: a point sprite's
+        // varying is constant across its fragments, so a star centred just
+        // outside a HUD box would otherwise bleed 1px inside it (two leaked
+        // pixels at 512px once the mute box moved to y=80 in Session 4b).
+        gl_FragColor=vec4(color,clearSky(gl_FragCoord.xy/resolution)*${heroes?'.96':'.50'}*twinkle*mix(1.-smoothstep(.45,1.,r),(1.-smoothstep(.15,.43,r))+.08*pow(max(0.,1.-r),2.),glow));
         #include <colorspace_fragment>
         }`,
     }));
@@ -1386,6 +1390,8 @@
         skyBlocks.value[i].set(visible?(r.left-8)/innerWidth:-2,visible?1-(r.bottom+8)/innerHeight:-2,
           visible?(r.right+8)/innerWidth:-1,visible?1-(r.top-8)/innerHeight:-1);
       });
+      const pr=Math.min(devicePixelRatio,1.75);
+      for(const pts of [milkyStars,heroStars])pts.material.uniforms.resolution.value.set(innerWidth*pr,innerHeight*pr);
     }
     auroras.forEach((veil,i)=>{veil.position.x=(i?.18:-.16)+Math.sin(skyClock.value*.209+i*2.4)*.028;});
     skyClouds.forEach(cloud=>{cloud.mesh.position.x=cloud.x+Math.sin(skyClock.value*.04+cloud.phase)*cloud.speed/.04;});

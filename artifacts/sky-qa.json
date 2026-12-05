@@ -19,13 +19,13 @@
       null
     ],
     "hudDiff": {
-      "changed": 38427,
-      "total": 1355448
+      "changed": 38455,
+      "total": 1359884
     }
   },
   "512": {
-    "stars": 543,
-    "oldStars": 386,
+    "stars": 644,
+    "oldStars": 510,
     "render": {
       "calls": 113,
       "triangles": 1256
@@ -43,8 +43,8 @@
       80.33333333333336
     ],
     "hudDiff": {
-      "changed": 19437,
-      "total": 632435
+      "changed": 19785,
+      "total": 663082
     }
   },
   "1024": {
@@ -238,14 +238,14 @@
     "total": 38998
   },
   "moon": {
-    "changed": 23065,
-    "total": 1367185
+    "changed": 38977,
+    "total": 3491223
   },
   "halo": {
-    "changed": 16260,
-    "total": 217730,
+    "changed": 33675,
+    "total": 541731,
     "falloff": {
-      "inner": 3.7602851498754615,
+      "inner": 9.18554620405359,
       "outer": 0
     }
   },
