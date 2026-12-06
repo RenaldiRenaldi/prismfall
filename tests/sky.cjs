@@ -7,7 +7,8 @@ const path=require('node:path');
 const {PNG}=require(path.join(path.dirname(require.resolve('playwright-core/package.json')),'lib/utilsBundle.js'));
 const {execFileSync}=require('node:child_process');
 const base=process.argv[2]||'http://127.0.0.1:8000';
-const original=execFileSync('git',['show','ec38ea7:game.js'],{encoding:'utf8'});
+// Adapt the historical fixture's inspection global to the current game name.
+const original=execFileSync('git',['show','ec38ea7:game.js'],{encoding:'utf8'}).replaceAll('Lanternfall','Prismfall');
 const source=fs.readFileSync('game.js','utf8');
 (async()=>{
   fs.mkdirSync('artifacts',{recursive:true});
