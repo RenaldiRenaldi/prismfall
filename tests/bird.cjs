@@ -57,6 +57,12 @@ const ids=['ember07','ember08','solenne05','solenne06','solenne07','solenne08'];
   // solenne04 platform 2, and the shade there is teal), so solenne04 has
   // shade+crumble with no bird and stays out of the triple combo.
   if(['solenne06','solenne07'].includes(l.id))for(const p of prior.platforms)delete p.crumble;
+  // Polish 2b-2: exact stage-rise expectations; all other geometry stays pinned.
+  if(l.world!=='VESPER'&&l.id!=='solenne04'){
+    const n=Number(l.id.slice(-2)),stone=prior.platforms[1],old=stone.y;
+    stone.y=+(l.world==='EMBER'?1.6+(n-1)*.06:2.35+(n-1)*.04).toFixed(2);
+    for(const f of prior.fireflies)if(f.x===stone.x)f.y=+(f.y+stone.y-old).toFixed(2);
+  }
   for(const key of ['platforms','fireflies','goal','fuel'])assert.deepEqual(l[key],prior[key]);
   assert.deepEqual(l.hazards,expectedHazards(prior.hazards,l.id));
   const original=JSON.parse(execFileSync('git',['show','64b82ef:levels/'+(l.id==='vesper-01'?'vesper':l.id)+'.json'],{encoding:'utf8'}));

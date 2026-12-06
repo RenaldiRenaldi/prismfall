@@ -66,6 +66,10 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
       if(!jumping&&s.player.grounded&&s.player.x>p.x+p.width/2-.55){
         await page.keyboard.down('Space');jumping=true;switched=false;
       }
+      // Taller authored steps use the existing second press near the first apex.
+      if(jumping&&next.y-p.y>1.8&&s.player.airJumpAvailable&&s.player.vy<1&&s.player.vy> -2){
+        await page.keyboard.up('Space');await page.keyboard.down('Space');
+      }
       if(jumping&&s.player.x>next.x-.45)await page.keyboard.up('KeyD');
       if(jumping&&s.player.grounded&&s.player.x>p.x+p.width/2+.1){
         landings.push({x:next.x,y:s.player.y,color:s.lanternColor});

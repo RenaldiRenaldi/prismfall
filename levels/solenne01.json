@@ -21,7 +21,7 @@
     },
     {
       "x": 4.5,
-      "y": 0.6,
+      "y": 2.35,
       "width": 2.8,
       "depth": 2.3
     },
@@ -70,7 +70,7 @@
   "fireflies": [
     {
       "x": 4.5,
-      "y": 1.9500000000000002
+      "y": 3.7
     },
     {
       "x": 9,
@@ -123,7 +123,7 @@
     {
       "x": 10,
       "y": 4.9,
-      "text": "CRUMBLING STONE FADES, THEN FALLS AWAY"
+      "text": "TAP JUMP AGAIN \u00b7 CRUMBLING STONE FADES"
     }
   ],
   "par": 8

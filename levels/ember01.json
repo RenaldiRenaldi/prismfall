@@ -21,7 +21,7 @@
     },
     {
       "x": 5.3,
-      "y": 0.5,
+      "y": 1.6,
       "width": 2.8,
       "depth": 2.2
     },
@@ -56,7 +56,7 @@
   "fireflies": [
     {
       "x": 5.3,
-      "y": 1.65,
+      "y": 2.75,
       "color": "teal"
     },
     {
@@ -98,7 +98,7 @@
     {
       "x": 1,
       "y": 2.8,
-      "text": "Q \u2014 CHANGE LIGHT \u00b7 1 / 2 / 3"
+      "text": "HIGH STONES \u00b7 TAP JUMP AGAIN \u00b7 Q \u2014 COLOUR"
     },
     {
       "x": 10,

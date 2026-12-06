@@ -70,6 +70,10 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
       if(!jumping&&s.player.grounded&&s.player.x>p.x+p.width/2-.55){
         await page.keyboard.down('Space');jumping=true;switched=false;
       }
+      // Taller authored steps use the existing second press near the first apex.
+      if(jumping&&next.y-p.y>1.8&&s.player.airJumpAvailable&&s.player.vy<1&&s.player.vy> -2){
+        await page.keyboard.up('Space');await page.keyboard.down('Space');
+      }
       if(jumping&&s.player.x>next.x-.45)await page.keyboard.up('KeyD');
       if(jumping&&s.player.grounded&&s.player.x>p.x+p.width/2+.1){
         current++;jumping=false;await page.keyboard.up('Space');await page.keyboard.down('KeyD');
