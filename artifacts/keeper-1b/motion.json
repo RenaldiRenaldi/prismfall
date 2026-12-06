@@ -41,6 +41,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -337,6 +338,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -633,6 +635,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -929,6 +932,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -1227,6 +1231,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -1523,6 +1528,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -1819,6 +1825,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -2115,6 +2122,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -2411,6 +2419,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -2707,6 +2716,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -3009,6 +3019,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -3305,6 +3316,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -3601,6 +3613,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -3897,6 +3910,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -4193,6 +4207,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -4489,6 +4504,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -4787,6 +4803,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -5085,6 +5102,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -5383,6 +5401,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -5682,6 +5701,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -5981,6 +6001,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -6280,6 +6301,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -6581,6 +6603,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -6877,6 +6900,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -7173,6 +7197,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -7469,6 +7494,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -7767,6 +7793,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -8063,6 +8090,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -8359,6 +8387,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -8655,6 +8684,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -8951,6 +8981,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -9247,6 +9278,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -9549,6 +9581,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -9845,6 +9878,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -10141,6 +10175,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -10437,6 +10472,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -10733,6 +10769,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -11029,6 +11066,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -11327,6 +11365,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -11625,6 +11664,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -11923,6 +11963,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -12222,6 +12263,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -12521,6 +12563,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -12820,6 +12863,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -13121,6 +13165,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -13417,6 +13462,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -13713,6 +13759,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -14009,6 +14056,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -14307,6 +14355,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -14603,6 +14652,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -14899,6 +14949,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -15195,6 +15246,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -15491,6 +15543,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -15787,6 +15840,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -16089,6 +16143,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -16385,6 +16440,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -16681,6 +16737,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -16977,6 +17034,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -17273,6 +17331,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -17569,6 +17628,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -17867,6 +17927,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -18165,6 +18226,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -18463,6 +18525,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -18762,6 +18825,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -19061,6 +19125,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
@@ -19360,6 +19425,7 @@
           "runScore": 0
         },
         "hazards": {
+          "moths": [],
           "birds": [],
           "shades": [],
           "wisps": [],
