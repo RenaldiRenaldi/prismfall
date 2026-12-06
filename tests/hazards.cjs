@@ -10,7 +10,11 @@ const baseline='19983ba';
  const browser=await chromium.launch({args:['--no-sandbox','--enable-unsafe-swiftshader'],executablePath:process.env.CHROMIUM_PATH||undefined});
  const errors=[],evidence={};
  const all=fs.readdirSync('levels').filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync('levels/'+f)));
- for(const f of fs.readdirSync('levels').filter(f=>/^vesper.*json$/.test(f)))assert.equal(fs.readFileSync('levels/'+f,'utf8'),execFileSync('git',['show',baseline+':levels/'+f],{encoding:'utf8'}));
+ for(const f of fs.readdirSync('levels').filter(f=>/^vesper.*json$/.test(f))){
+  const prior=execFileSync('git',['show',baseline+':levels/'+f],{encoding:'utf8'});
+  if(f!=='vesper08.json')assert.equal(fs.readFileSync('levels/'+f,'utf8'),prior);
+  else {const expected=JSON.parse(prior),actual=JSON.parse(fs.readFileSync('levels/'+f));expected.platforms[1].width=5.8;for(const p of expected.platforms.slice(2))p.x=+(p.x+2.8).toFixed(2);for(const f of expected.fireflies.slice(1))f.x=+(f.x+2.8).toFixed(2);for(const h of expected.hazards)if(h.type==='wind'){h.x1+=2.8;h.x2+=2.8;}expected.goal.x=+(expected.goal.x+2.8).toFixed(2);assert.deepEqual(actual,expected,'exact VESPER 08 bypass repair only');}
+ }
  const changed=all.filter(l=>l.hazards.some(h=>['shade','moth','spout'].includes(h.type)));
  assert.deepEqual(all.filter(l=>l.hazards.some(h=>h.type==='shade')).map(l=>l.id),['solenne02','solenne04','solenne06','solenne07']);
  assert.deepEqual(all.filter(l=>l.hazards.some(h=>h.type==='moth')).map(l=>l.id),['ember05','ember06','solenne03','solenne05']);
@@ -106,7 +110,7 @@ const baseline='19983ba';
         await page.keyboard.down('Space');jumping=true;switched=false;
       }
       // Taller authored steps use the existing second press near the first apex.
-      if(jumping&&next.y-p.y>1.8&&s.player.airJumpAvailable&&s.player.vy<1&&s.player.vy> -2){
+      if(jumping&&data.world!=='VESPER'&&(next.y-p.y>1.8||next.x-p.x>6)&&!s.player.grounded&&s.player.airJumpAvailable&&s.player.vy<1&&s.player.vy> -2){
         await page.keyboard.up('Space');await page.keyboard.down('Space');
       }
       if(jumping&&s.player.x>next.x-.45)await page.keyboard.up('KeyD');

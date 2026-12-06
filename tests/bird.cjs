@@ -32,6 +32,9 @@ const ids=['ember07','ember08','solenne05','solenne06','solenne07','solenne08'];
  // them (BUILD-LOG Session 4a finish). The pin expects crumble:true there.
  const restoredCrumble={solenne03:[9],solenne05:[9],solenne07:[9]};
  const expectedHazards=(hazards,id)=>{const copy=structuredClone(hazards);
+  if(id==='vesper08')for(const h of copy)if(h.type==='wind'){h.x1+=2.8;h.x2+=2.8;}
+  if(id==='solenne05')for(const h of copy)if(['wisp','moth'].includes(h.type))h.x+=4.5;
+
   // Polish 2A coordinator fix: solenne04's bird was removed (its crumble was
   // kept instead, so the session3 crumble test keeps its authored level).
   if(id==='solenne04'){const bi=copy.findIndex(h=>h.type==='bird');if(bi>=0)copy.splice(bi,1);}
@@ -44,6 +47,7 @@ const ids=['ember07','ember08','solenne05','solenne06','solenne07','solenne08'];
   if(moths[id]){const [x,y,color]=moths[id];copy.push({type:'moth',x,y,color,outTime:1.6,hideTime:2.2,phase:0,drain:10});}
   const spouts={ember07:'teal',ember08:'rose',solenne05:'teal',solenne06:'rose',solenne07:'teal',solenne08:'rose'};
   if(spouts[id])copy.push({type:'spout',x:2,y:0,color:spouts[id],interval:2.8,orbSpeed:1.6,arc:.4});
+  if(id==='solenne05')copy.find(h=>h.type==='moth').x+=4.5;
   return copy;};
  const data=await fixture();const levels=await data.page.evaluate(()=>LANTERN_LEVELS);
  assert.deepEqual(levels.filter(l=>l.hazards.some(h=>h.type==='bird')).map(l=>l.id).sort(),[...ids].sort());
@@ -63,10 +67,25 @@ const ids=['ember07','ember08','solenne05','solenne06','solenne07','solenne08'];
     stone.y=+(l.world==='EMBER'?1.6+(n-1)*.06:2.35+(n-1)*.04).toFixed(2);
     for(const f of prior.fireflies)if(f.x===stone.x)f.y=+(f.y+stone.y-old).toFixed(2);
   }
+  if(l.id==='vesper08'){
+    prior.platforms[1].width=5.8;
+    for(const p of prior.platforms.slice(2))p.x=+(p.x+2.8).toFixed(2);
+    for(const f of prior.fireflies.slice(1))f.x=+(f.x+2.8).toFixed(2);
+    prior.goal.x=+(prior.goal.x+2.8).toFixed(2);
+  }
+  if(l.id==='solenne05'){
+    prior.platforms[2].x=10.3;prior.fireflies[1].x=10.3;
+    for(const p of prior.platforms)if(p.x>=13.5)p.x+=4.5;
+    prior.platforms[5].y=3.3;
+    for(const f of prior.fireflies){if(f.x>=13.5)f.x+=4.5;if(f.x===27)f.y=4.65;}
+    prior.goal.x+=4.5;
+  }
   for(const key of ['platforms','fireflies','goal','fuel'])assert.deepEqual(l[key],prior[key]);
   assert.deepEqual(l.hazards,expectedHazards(prior.hazards,l.id));
   const original=JSON.parse(execFileSync('git',['show','64b82ef:levels/'+(l.id==='vesper-01'?'vesper':l.id)+'.json'],{encoding:'utf8'}));
   assert.deepEqual(l.hazards,expectedHazards(original.hazards,l.id),'only the requested bird patrol band changes');
+  if(l.id==='vesper08')original.goal.x=+(original.goal.x+2.8).toFixed(2);
+  if(l.id==='solenne05')original.goal.x+=4.5;
   assert.deepEqual(l.goal,original.goal);assert.equal(l.name,original.name);
   if(ids.includes(l.id))assert.equal(l.hazards.filter(h=>h.type==='bird').length,1);
  }

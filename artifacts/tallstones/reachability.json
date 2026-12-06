@@ -1,0 +1,121 @@
+[
+  {
+    "id": "ember01",
+    "width": 1024,
+    "rise": 1.6,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "ember02",
+    "width": 1024,
+    "rise": 1.66,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "ember03",
+    "width": 1024,
+    "rise": 1.72,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "ember04",
+    "width": 1024,
+    "rise": 1.78,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "ember05",
+    "width": 1024,
+    "rise": 1.84,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "ember06",
+    "width": 1024,
+    "rise": 1.9,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "ember07",
+    "width": 1024,
+    "rise": 1.96,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "ember08",
+    "width": 1024,
+    "rise": 2.02,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "solenne01",
+    "width": 1024,
+    "rise": 2.35,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "solenne02",
+    "width": 1024,
+    "rise": 2.39,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "solenne03",
+    "width": 1024,
+    "rise": 2.43,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "solenne05",
+    "width": 1024,
+    "rise": 2.51,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "solenne06",
+    "width": 1024,
+    "rise": 2.55,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "solenne07",
+    "width": 1024,
+    "rise": 2.59,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "solenne08",
+    "width": 1024,
+    "rise": 2.63,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "solenne01",
+    "width": 512,
+    "rise": 2.35,
+    "landed": true,
+    "returned": true
+  },
+  {
+    "id": "solenne01",
+    "width": 390,
+    "rise": 2.35,
+    "landed": true,
+    "returned": true
+  }
+]

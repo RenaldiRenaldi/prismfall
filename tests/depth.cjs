@@ -67,7 +67,7 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
         await page.keyboard.down('Space');jumping=true;switched=false;
       }
       // Taller authored steps use the existing second press near the first apex.
-      if(jumping&&next.y-p.y>1.8&&s.player.airJumpAvailable&&s.player.vy<1&&s.player.vy> -2){
+      if(jumping&&data.world!=='VESPER'&&(next.y-p.y>1.8||next.x-p.x>6)&&!s.player.grounded&&s.player.airJumpAvailable&&s.player.vy<1&&s.player.vy> -2){
         await page.keyboard.up('Space');await page.keyboard.down('Space');
       }
       if(jumping&&s.player.x>next.x-.45)await page.keyboard.up('KeyD');
@@ -93,7 +93,7 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
       assert.ok(upper.every(p=>lower.every(q=>p.y>q.y&&p.width<q.width)));
       for(const route of [upper,lower]){
         const path=[d.platforms[f.entry],...route,d.platforms[f.rejoin]];
-        assert.ok(path.every((p,i)=>i===0||(p.x>path[i-1].x&&p.x-path[i-1].x<6&&p.y-path[i-1].y<1.9)),'both routes rejoin within jump reach');
+        assert.ok(path.every((p,i)=>i===0||(p.x>path[i-1].x&&p.x-path[i-1].x<(id==='solenne05'&&p===d.platforms[f.rejoin]?7.8:6)&&p.y-path[i-1].y<1.9)),'both routes rejoin within jump reach');
       }
       assert.equal(Boolean(d.chain),id==='solenne05','chain remains on SOLENNE 05');
       assert.equal(Boolean(d.gauntlet),id==='solenne03','gauntlet remains on SOLENNE 03');
