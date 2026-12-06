@@ -325,7 +325,7 @@
   box(.27, .12, .27, coat, 0, .65, 0, torso);
   const head = joint(torso, 0, .78, 0);
   // An open half-shell around the face, rather than a solid oversized hood.
-  const hoodGeometry = new T.SphereGeometry(.145, 8, 6, Math.PI / 2, Math.PI);
+  const hoodGeometry = new T.SphereGeometry(.145, 8, 6, -Math.PI / 2, Math.PI);
   mesh(hoodGeometry, coat, -.025, .005, 0, head);
   box(.16, .21, .16, skin, .025, 0, .035, head);
   box(.045, .055, .07, skin, .12, -.012, .055, head);
@@ -402,6 +402,57 @@
       batch.mesh.geometry.attributes.position.needsUpdate = true;
       batch.mesh.geometry.attributes.normal.needsUpdate = true;
     }
+  }
+  // Cosmetic pose state never feeds back into the fixed-step player.
+  let gaitPhase = 0, gaitWeight = 0, airWeight = 0, lastPoseX = null,
+    poseFacing = .1, poseClock = 0;
+  function poseKeeper(dt, active) {
+    const poseDt = state === "paused" ? 0 : dt;
+    poseClock += poseDt;
+    const blend = 1 - Math.exp(-poseDt * 14);
+    const speed = active ? Math.abs(player.vx) : 0;
+    const moving = active && player.grounded ? Math.min(1, speed / 2) : 0;
+    gaitWeight += (moving - gaitWeight) * blend;
+    airWeight += ((active && !player.grounded ? 1 : 0) - airWeight) * blend;
+    const distance = lastPoseX === null ? 0 : Math.abs(player.x - lastPoseX);
+    if (active && player.grounded && distance < 1) gaitPhase += distance / 1.5 * Math.PI * 2;
+    lastPoseX = player.x;
+    const targetFacing = player.facing < 0 ? Math.PI - .1 : .1;
+    poseFacing += (targetFacing - poseFacing) * (1 - Math.exp(-poseDt * 12));
+    keeper.rotation.y = poseFacing;
+    const landing = active && player.landSquash > 0
+      ? Math.sin(player.landSquash / .14 * Math.PI) : 0;
+    const bob = (.5 - .5 * Math.cos(gaitPhase * 2)) * .025 * gaitWeight;
+    torso.position.y = .69 + bob - landing * .035;
+    torso.scale.y = 1 + Math.sin(poseClock * 1.8) * .008 * (1 - gaitWeight);
+    // Look briefly toward the horizon once per slow idle cycle.
+    head.rotation.y = Math.pow(Math.max(0, Math.sin(poseClock * .45)), 8) * .22 * (1 - gaitWeight);
+    head.rotation.z = Math.sin(poseClock * 1.8 + .3) * .012;
+    const stride = .16 + Math.min(1, speed / 5.2) * .10;
+    legs.forEach((hip, i) => {
+      const cycle = (gaitPhase / (Math.PI * 2) + i * .5) % 1;
+      // Half-cycle planted sweep; half-cycle eased return with toe clearance.
+      const swing = cycle < .5 ? 0 : Math.sin((cycle - .5) * Math.PI * 2);
+      const footX = cycle < .5 ? stride * (1 - cycle * 4)
+        : -stride * Math.cos((cycle - .5) * Math.PI * 2);
+      const tuck = player.vy > 0 ? .17 : .035;
+      const x = footX * gaitWeight + (i ? -.08 : .13) * airWeight;
+      const y = -.598 + .048 * gaitWeight + swing * .14 * gaitWeight + tuck * airWeight + landing * .07;
+      const length = Math.min(.598, Math.hypot(x, y));
+      // Two equal segments: knee bends forward, boots stay level on contact.
+      const bend = Math.acos(length / .60);
+      hip.rotation.z = Math.atan2(x, -y) + bend;
+      knees[i].rotation.z = -2 * bend;
+      hip.position.y = .70 + bob - .04 * gaitWeight - landing * .035;
+      // Boots are the last two source shapes below each knee.
+      knees[i].children.slice(1).forEach(boot => {
+        boot.rotation.z = -(hip.rotation.z + knees[i].rotation.z) * (1 - swing * .4);
+      });
+    });
+    freeArm.rotation.z = -Math.sin(gaitPhase) * (.18 + speed * .025) * gaitWeight - airWeight * .20;
+    // The carry arm has a restrained counter-swing; hand and handle cannot detach.
+    carryArm.rotation.z = Math.sin(gaitPhase) * .055 * gaitWeight
+      + Math.sin(poseClock * 1.4) * .025 * (1 - gaitWeight) - airWeight * .07;
   }
   // Black sea and scattered moonlit ripples beneath the crossing.
   const sea = mesh(
@@ -1572,18 +1623,11 @@
       uniforms.power.value = 1;
     } else updateAim();
     keeper.position.set(displayX, displayY, 0);
-    keeper.rotation.y = player.facing < 0 ? -0.35 : 0.1;
     keeper.rotation.z = state === "playing" ? -player.vx * 0.015 : 0;
     if (player.landSquash > 0) player.landSquash = Math.max(0, player.landSquash - dt);
     const squash = player.landSquash ? 1 - Math.sin((player.landSquash / 0.14) * Math.PI) * 0.14 : 1;
     keeper.scale.set(1.22 + (1 - squash) * 0.35, 1.22 * squash, 1.22);
-    legs.forEach((l, i) => {
-      l.rotation.z = player.grounded
-        ? Math.sin(simTime * 15 + i * Math.PI) * Math.abs(player.vx) * 0.065
-        : i
-          ? -0.25
-          : 0.35;
-    });
+    poseKeeper(dt, state === "playing");
     warm.position.set(displayX + 0.5, displayY + 1, 1.5);
     lantern.children[0].material.emissiveIntensity =
       fuel > 0 || outcomePose ? 0.85 + Math.sin(simTime * 11) * 0.1 : 0.15;
@@ -1733,6 +1777,12 @@
         lanternPosition: lanternWorld.toArray(),
         beamOrigin: [0, 1, 2].map((i) => (beamGeo.attributes.position.array[6+i] +
           beamGeo.attributes.position.array[9+i]) / 2),
+      },
+      keeper: {
+        facing: keeper.rotation.y, scale: keeper.scale.toArray(),
+        hips: legs.map(l => l.rotation.z), knees: knees.map(k => k.rotation.z),
+        arms: [freeArm.rotation.z, carryArm.rotation.z],
+        head: head.rotation.y, chest: torso.scale.y, gaitPhase,
       },
       sky: {
         milkyStars:milkyStars.geometry.attributes.position.count,heroStars:heroStars.geometry.attributes.position.count,
