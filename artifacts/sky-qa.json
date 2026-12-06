@@ -1,14 +1,14 @@
 {
   "390": {
-    "stars": 237,
-    "oldStars": 0,
+    "stars": 566,
+    "oldStars": 386,
     "render": {
-      "calls": 65,
-      "triangles": 698
+      "calls": 66,
+      "triangles": 700
     },
     "oldRender": {
-      "calls": 52,
-      "triangles": 646
+      "calls": 53,
+      "triangles": 648
     },
     "stones": [
       172.15555555555557,
@@ -24,15 +24,15 @@
     }
   },
   "512": {
-    "stars": 644,
-    "oldStars": 510,
+    "stars": 729,
+    "oldStars": 600,
     "render": {
-      "calls": 113,
-      "triangles": 1256
+      "calls": 114,
+      "triangles": 1258
     },
     "oldRender": {
-      "calls": 100,
-      "triangles": 1204
+      "calls": 101,
+      "triangles": 1206
     },
     "stones": [
       206.35555555555553,
@@ -48,15 +48,15 @@
     }
   },
   "1024": {
-    "stars": 246,
-    "oldStars": 0,
+    "stars": 570,
+    "oldStars": 328,
     "render": {
-      "calls": 113,
-      "triangles": 1256
+      "calls": 114,
+      "triangles": 1258
     },
     "oldRender": {
-      "calls": 100,
-      "triangles": 1204
+      "calls": 101,
+      "triangles": 1206
     },
     "stones": [
       215.68148148148146,
@@ -220,17 +220,17 @@
     }
   },
   "aurora": {
-    "changed": 56213,
-    "total": 1001634
+    "changed": 51996,
+    "total": 942450
   },
   "clouds": {
     "changed": 38688,
     "total": 1376702
   },
   "milky": {
-    "changed": 25683,
-    "total": 379475,
-    "inBand": 16332,
+    "changed": 23829,
+    "total": 353213,
+    "inBand": 15310,
     "outside": 0
   },
   "hero": {
