@@ -37,6 +37,8 @@ const ids=['ember07','ember08','solenne04','solenne05','solenne06','solenne07','
  assert.deepEqual(levels.filter(l=>l.hazards.some(h=>h.type==='bird')).map(l=>l.id).sort(),[...ids].sort());
  for(const l of levels){const prior=JSON.parse(execFileSync('git',['show','d181869:levels/'+(l.id==='vesper-01'?'vesper':l.id)+'.json'],{encoding:'utf8'}));
   if(restoredCrumble[l.id])for(const p of prior.platforms)if(restoredCrumble[l.id].includes(p.x))p.crumble=true;
+  // Polish step 2 adds only default-gold colour tags to the VESPER 08 teaser.
+  if(l.id==='vesper08'){prior.platforms[1].color='gold';prior.fireflies[0].color='gold';}
   for(const key of ['platforms','fireflies','goal','fuel'])assert.deepEqual(l[key],prior[key]);
   assert.deepEqual(l.hazards,expectedHazards(prior.hazards));
   const original=JSON.parse(execFileSync('git',['show','64b82ef:levels/'+(l.id==='vesper-01'?'vesper':l.id)+'.json'],{encoding:'utf8'}));

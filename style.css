@@ -635,3 +635,22 @@ h1 span {
   font: 10px/12px monospace;
   white-space: nowrap;
 }
+
+/* Title-only copy follows the existing title instructions' visibility. */
+.prismatic-title { display: flex; align-items: center; gap: 14px; color: #e5edf4; font-size: 14px; margin: 0; }
+.colour-dots { display: inline-flex; gap: 8px; }
+.colour-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+.colour-dots i:nth-child(2) { background: var(--teal); }
+.colour-dots i:nth-child(3) { background: var(--rose); }
+.keeper-name { color: #c3cee8; font-size: 12px; margin: 10px 0 0; }
+#screen:has(#instructions[hidden]) .prismatic-title,
+#screen:has(#instructions[hidden]) .keeper-name { display: none; }
+@media (max-width: 700px) {
+  #instructions { flex-wrap: wrap; gap: 18px; }
+  #instructions span { letter-spacing: 1px; }
+}
+/* Leave breathing room below the fixed intro line at 1024 × 640. */
+#screen:has(#instructions:not([hidden])) h1 { margin: 18px 0; }
+#screen:has(#instructions:not([hidden])) #screen-rule { margin: 18px 0 14px; }
+#screen:has(#instructions:not([hidden])) .primary { margin: 14px 0 16px; }
+#screen:has(#instructions:not([hidden])) .fine { margin-top: 16px; }

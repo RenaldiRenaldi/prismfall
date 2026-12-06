@@ -222,7 +222,8 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
 
   await openLevel('vesper-01');await step();
   assert.deepEqual((await page.evaluate(()=>LANTERN_LEVELS.map(l=>l.id))).sort(), [...campaign].sort());
-  assert.equal(await page.evaluate(()=>LANTERN_LEVELS.filter(l=>l.world==='VESPER').flatMap(l=>l.platforms).filter(p=>p.color&&p.color!=='any').length),0);
+  assert.deepEqual(await page.evaluate(()=>LANTERN_LEVELS.filter(l=>l.world==='VESPER').flatMap(l=>l.platforms.filter(p=>p.color&&p.color!=='any').map(p=>({id:l.id,color:p.color})))),[{id:'vesper08',color:'gold'}]);
+  assert.deepEqual(await page.evaluate(()=>LANTERN_LEVELS.filter(l=>l.world==='VESPER').flatMap(l=>l.fireflies.filter(f=>f.color&&f.color!=='any').map(f=>({id:l.id,color:f.color})))),[{id:'vesper08',color:'gold'}]);
   await page.click('#select-open');
   assert.equal(await page.locator('[data-level]:not(:disabled)').count(),1);
   assert.equal(await page.locator('[data-level="ember01"]:disabled').count(),1);
@@ -315,7 +316,8 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
     const ls=data.filter(l=>l.world===world),ps=ls.flatMap(l=>l.platforms),n=ps.filter(p=>p.color&&p.color!=='any').length;
     return [world,{levels:ls.length,colored:n,platforms:ps.length,share:+(100*n/ps.length).toFixed(1)}];
   }));
-  assert.deepEqual(byWorld.VESPER,{levels:8,colored:0,platforms:59,share:0});
+  // Step 2: one existing VESPER 08 stone now previews default-gold colour locking.
+  assert.deepEqual(byWorld.VESPER,{levels:8,colored:1,platforms:59,share:1.7});
   assert.deepEqual(byWorld.EMBER,{levels:8,colored:19,platforms:57,share:33.3});
   assert.deepEqual(byWorld.SOLENNE,{levels:8,colored:30,platforms:70,share:42.9});
 

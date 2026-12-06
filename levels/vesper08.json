@@ -23,7 +23,8 @@
       "x": 5.1,
       "y": 0.6,
       "width": 2.7,
-      "depth": 2.3
+      "depth": 2.3,
+      "color": "gold"
     },
     {
       "x": 10.1,
@@ -59,7 +60,8 @@
   "fireflies": [
     {
       "x": 5.1,
-      "y": 1.9500000000000002
+      "y": 1.9500000000000002,
+      "color": "gold"
     },
     {
       "x": 10.1,
@@ -78,6 +80,7 @@
       "y": 3.75
     }
   ],
+  "signs": [{ "x": 5.1, "y": 5.0, "text": "THE STONES WILL ANSWER COLOURS" }],
   "hazards": [
     {
       "type": "sea",
