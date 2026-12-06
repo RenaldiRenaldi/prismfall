@@ -30,8 +30,8 @@ const expectedPrecache = [
     "manifest is served with a JSON content type",
   );
   const manifest = await manifestResponse.json();
-  assert.equal(manifest.name, "REY");
-  assert.equal(manifest.short_name, "REY");
+  assert.equal(manifest.name, "PRISMFALL");
+  assert.equal(manifest.short_name, "PRISMFALL");
   assert.equal(manifest.display, "standalone");
   assert.equal(manifest.orientation, "any");
   assert.equal(manifest.theme_color, "#0B1026");
@@ -108,7 +108,7 @@ const expectedPrecache = [
 
   const cacheCheck = await page.evaluate(async (expected) => {
     const names = await caches.keys();
-    const cache = await caches.open("lanternfall-v4-fps");
+    const cache = await caches.open("prismfall-v1");
     const present = {};
     for (const item of expected) {
       const url = new URL(item, location.href).href;
@@ -116,7 +116,7 @@ const expectedPrecache = [
     }
     return { names, present, controlled: Boolean(navigator.serviceWorker.controller) };
   }, expectedPrecache);
-  assert.ok(cacheCheck.names.includes("lanternfall-v4-fps"));
+  assert.ok(cacheCheck.names.includes("prismfall-v1"));
   assert.equal(cacheCheck.controlled, true);
   for (const [asset, found] of Object.entries(cacheCheck.present)) {
     assert.equal(found, true, `precache contains ${asset}`);
