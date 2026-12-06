@@ -67,9 +67,9 @@
     },
     {
       "id": "vesper02",
-      "fuel": 95.97,
+      "fuel": 96,
       "fireflies": 5,
-      "elapsed": 6.38,
+      "elapsed": 6.25,
       "render": {
         "calls": 137,
         "triangles": 2026
@@ -77,9 +77,9 @@
     },
     {
       "id": "vesper03",
-      "fuel": 96.05,
+      "fuel": 96.08,
       "fireflies": 5,
-      "elapsed": 6.2,
+      "elapsed": 6.18,
       "render": {
         "calls": 137,
         "triangles": 2026
@@ -89,7 +89,7 @@
       "id": "vesper04",
       "fuel": 95.95,
       "fireflies": 5,
-      "elapsed": 6.31,
+      "elapsed": 6.27,
       "render": {
         "calls": 155,
         "triangles": 2222
@@ -97,9 +97,9 @@
     },
     {
       "id": "vesper05",
-      "fuel": 96.35,
+      "fuel": 96.21,
       "fireflies": 5,
-      "elapsed": 6.46,
+      "elapsed": 6.48,
       "render": {
         "calls": 155,
         "triangles": 2222
@@ -107,12 +107,12 @@
     },
     {
       "id": "vesper06",
-      "fuel": 95.84,
+      "fuel": 95.97,
       "fireflies": 5,
-      "elapsed": 6.31,
+      "elapsed": 6.27,
       "render": {
-        "calls": 155,
-        "triangles": 2222
+        "calls": 154,
+        "triangles": 2210
       }
     },
     {
@@ -127,19 +127,19 @@
     },
     {
       "id": "vesper08",
-      "fuel": 95.84,
+      "fuel": 95.87,
       "fireflies": 5,
       "elapsed": 6.28,
       "render": {
-        "calls": 155,
-        "triangles": 2222
+        "calls": 153,
+        "triangles": 2198
       }
     },
     {
       "id": "ember01",
       "fuel": 145.33,
       "fireflies": 4,
-      "elapsed": 5.48,
+      "elapsed": 5.49,
       "render": {
         "calls": 133,
         "triangles": 1972
@@ -147,9 +147,9 @@
     },
     {
       "id": "ember02",
-      "fuel": 145.36,
+      "fuel": 145.39,
       "fireflies": 5,
-      "elapsed": 6.21,
+      "elapsed": 6.2,
       "render": {
         "calls": 145,
         "triangles": 2386
@@ -157,9 +157,9 @@
     },
     {
       "id": "ember03",
-      "fuel": 145.31,
+      "fuel": 145.33,
       "fireflies": 5,
-      "elapsed": 6.28,
+      "elapsed": 6.22,
       "render": {
         "calls": 145,
         "triangles": 2386
@@ -167,9 +167,9 @@
     },
     {
       "id": "ember04",
-      "fuel": 145.63,
+      "fuel": 145.57,
       "fireflies": 5,
-      "elapsed": 6.45,
+      "elapsed": 6.46,
       "render": {
         "calls": 145,
         "triangles": 2386
@@ -177,9 +177,9 @@
     },
     {
       "id": "ember05",
-      "fuel": 145.47,
+      "fuel": 145.31,
       "fireflies": 5,
-      "elapsed": 6.24,
+      "elapsed": 6.22,
       "render": {
         "calls": 163,
         "triangles": 2582
@@ -199,7 +199,7 @@
       "id": "ember07",
       "fuel": 145.31,
       "fireflies": 5,
-      "elapsed": 6.25,
+      "elapsed": 6.26,
       "render": {
         "calls": 164,
         "triangles": 2592
@@ -207,9 +207,9 @@
     },
     {
       "id": "ember08",
-      "fuel": 145.31,
+      "fuel": 145.44,
       "fireflies": 5,
-      "elapsed": 6.31,
+      "elapsed": 6.27,
       "render": {
         "calls": 164,
         "triangles": 2592
@@ -227,29 +227,29 @@
     },
     {
       "id": "solenne02",
-      "fuel": 122.74,
+      "fuel": 122.78,
       "fireflies": 5,
-      "elapsed": 7.3,
+      "elapsed": 7.29,
       "render": {
-        "calls": 200,
-        "triangles": 3096
+        "calls": 202,
+        "triangles": 3120
       }
     },
     {
       "id": "solenne03",
-      "fuel": 144.34,
+      "fuel": 144.04,
       "fireflies": 5,
-      "elapsed": 7.23,
+      "elapsed": 7.2,
       "render": {
-        "calls": 190,
-        "triangles": 2992
+        "calls": 188,
+        "triangles": 2968
       }
     },
     {
       "id": "solenne04",
-      "fuel": 122.63,
+      "fuel": 122.7,
       "fireflies": 5,
-      "elapsed": 7.56,
+      "elapsed": 7.54,
       "render": {
         "calls": 185,
         "triangles": 2934
@@ -257,9 +257,9 @@
     },
     {
       "id": "solenne05",
-      "fuel": 138.64,
+      "fuel": 138.6,
       "fireflies": 5,
-      "elapsed": 7.09,
+      "elapsed": 7.15,
       "render": {
         "calls": 206,
         "triangles": 3154
@@ -267,9 +267,9 @@
     },
     {
       "id": "solenne06",
-      "fuel": 138.38,
+      "fuel": 138.45,
       "fireflies": 5,
-      "elapsed": 7.27,
+      "elapsed": 7.25,
       "render": {
         "calls": 180,
         "triangles": 2876

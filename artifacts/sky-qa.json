@@ -1,7 +1,7 @@
 {
   "390": {
-    "stars": 566,
-    "oldStars": 386,
+    "stars": 251,
+    "oldStars": 0,
     "render": {
       "calls": 66,
       "triangles": 700
@@ -24,8 +24,8 @@
     }
   },
   "512": {
-    "stars": 729,
-    "oldStars": 600,
+    "stars": 740,
+    "oldStars": 602,
     "render": {
       "calls": 114,
       "triangles": 1258
@@ -48,8 +48,8 @@
     }
   },
   "1024": {
-    "stars": 570,
-    "oldStars": 328,
+    "stars": 630,
+    "oldStars": 346,
     "render": {
       "calls": 114,
       "triangles": 1258
@@ -220,22 +220,22 @@
     }
   },
   "aurora": {
-    "changed": 51996,
-    "total": 942450
+    "changed": 49943,
+    "total": 870133
   },
   "clouds": {
-    "changed": 38688,
-    "total": 1376702
+    "changed": 37234,
+    "total": 1199610
   },
   "milky": {
-    "changed": 23829,
-    "total": 353213,
-    "inBand": 15310,
+    "changed": 25466,
+    "total": 374957,
+    "inBand": 16318,
     "outside": 0
   },
   "hero": {
-    "changed": 182,
-    "total": 38998
+    "changed": 180,
+    "total": 36553
   },
   "moon": {
     "changed": 38977,
