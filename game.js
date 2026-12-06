@@ -344,8 +344,10 @@
     bootShape.lineTo(.065, -.30); bootShape.lineTo(.155, -.307);
     bootShape.lineTo(.155, -.382); bootShape.lineTo(-.065, -.382);
     bootShape.closePath();
-    mesh(new T.ExtrudeGeometry(bootShape, { depth: .19, bevelEnabled: false, steps: 1 }),
-      dark, 0, 0, -.07, knee);
+    const bootGeometry = new T.ExtrudeGeometry(bootShape,
+      { depth: .19, bevelEnabled: false, steps: 1 });
+    bootGeometry.translate(0, .30, 0);
+    mesh(bootGeometry, dark, 0, -.30, -.07, knee);
     return hip;
   });
   const freeArm = joint(torso, -.17, .54, -.07);
