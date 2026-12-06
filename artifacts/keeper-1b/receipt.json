@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "bd2a29451c0a9e4afb4c49106b31555bf5c2c026",
-  "gameJsSha256": "55d5d7b8f29627102c3da601fd42a81b10efe5a48dec150335bb3d9e09b63075",
+  "sourceCommit": "99fda40f6ed758712d9770da2b5deb64f9decbba",
+  "gameJsSha256": "6d59207325adf0073241e5694f30c9edf990656dcf4d0ec71a758dcbc575664a",
   "servedMatchesDisk": true,
   "fixedStepTickIdenticalTo": "8ca608d",
   "motionReview": "22 sampled frames per viewport: 4 idle + 6 walk + 12 jump; read as ordered frames, not watched at speed",
@@ -8,5 +8,7 @@
     "1024x640",
     "512x640",
     "390x844"
-  ]
+  ],
+  "geometryRevision": "81ba0f8",
+  "cacheVersion": "prismfall-v2-keeper"
 }
