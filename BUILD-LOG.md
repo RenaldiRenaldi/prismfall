@@ -922,3 +922,11 @@ publish/deploy/submit action was performed in this session.
   https://renaldirenaldi.github.io/lanternfall/ returns 404 — expected,
   accepted by Rey.
 - No gameplay / logic / level / balance change. No test weakened.
+
+### Polish 1A — step 1: bug video Rey (2026-12-06, coordinator finish after two builder sessions ended uncommitted)
+- Bug (Rey video 6 Des ~12:32 WIB, VESPER 02): keeper walked straight off stone 2 without jumping; stone 3 is 0.6 higher with a ~2-unit gap — walking can never land. Root cause is level-1 teaching, not collision (landing check `isLit` cannot fail here; pool radius 3.8 vs max landing-point distance 3.7).
+- Changes: signs "JUMP THE GAP →" added (data-only) to levels/vesper.json (5.7, 6.4) + levels/vesper02.json (5.4, 6.4), bundle rebuilt with tools/pack-levels.py; death hint game.js now "Jump to the next stone — aim your light where you land."; footer index.html:86 got id="footer-level" and game.js updates it per level ("01 — VESPER", "02 — VESPER", ...); tests/browser.cjs asserts footer text + death hint contains "jump".
+- Builders: session 01a249e0 (killed by VM restart ~12:49 WIB, then hit 100-turn limit on resume — session dead) + session 01a24a23 (ended with a refusal right before committing). Coordinator finished in the foreground: own-eyes screenshot review + independent browser.cjs rerun (exit 0) + commit/push.
+- Verified: ALL TEN suites green — browser, prismatic, session3, touch, offline, sky (session 1) + bird (24/24 clean campaign), pwa, depth, fps (session 2) + browser rerun (footer/death assertions, jump feel apex 1.88). No gameplay/logic/level/balance change beyond the signs (no platform height/gap change in VESPER 01–02). No test weakened (browser.cjs assertions added, not removed).
+- Own-eyes notes: death hint + footer correct at 1024px; sign readable in VESPER 01 gameplay at 1024px; footer "02 — VESPER" correct at 1024px and 390px. MINOR NIT (carried to step 2): at 390px pause on VESPER 02, the sign banner (y=6.4) overlaps the pause kicker "THE NIGHT CAN WAIT" — fix by lowering both signs to y~5.0 in step 2 (TASK-POLISH-1A.md item 2e).
+- Step 2 (title screen Prismatic + VESPER 08 teaser + hero shot) NOT done — separate fresh session next.

@@ -755,6 +755,7 @@
   const levelNumber = String((campaignIndex % 8) + 1).padStart(2,"0");
   document.querySelector(".location .eyebrow").textContent = "WORLD 0" + (worldNumber+1) + " / " + worldNames[worldNumber].split(" / ")[1];
   document.querySelector(".location strong").innerHTML = level.world + " <small>" + levelNumber + "</small>";
+  $("footer-level").textContent = levelNumber + " — " + level.world;
   let audio = null, hum = null, ambientGain = null, ambientNoiseGain = null, muted = !!profile.muted;
   function startAudio() {
     if (!audio) {
@@ -1093,7 +1094,7 @@
         "THE SEA REMEMBERS",
         "LIGHT<span>LOST</span>",
         "KEEP THE FLAME",
-        `${lives} ${lives === 1 ? "life" : "lives"} left. Aim toward the next landing.<br>Fireflies refill your lantern.`,
+        `${lives} ${lives === 1 ? "life" : "lives"} left. Jump to the next stone — aim your light where you land.<br>Fireflies refill your lantern.`,
         "Try the crossing",
       ],
       gameover: [

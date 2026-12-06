@@ -51,6 +51,7 @@ const url = process.argv[2] || "http://127.0.0.1:8000";
     await page.mouse.move(p.x, p.y);
   };
   await step();
+  assert.equal(await page.locator("#footer-level").textContent(), "01 — VESPER");
   await capture("keeper-beam-title");
   await page.click("#select-open");
   await page.click('[data-level="vesper-01"]');
@@ -135,6 +136,8 @@ const url = process.argv[2] || "http://127.0.0.1:8000";
   assert.equal((await snapshot()).state,"playing");
   assert.equal((await snapshot()).lives, win.lives, "Next preserves the run's lives");
   await page.keyboard.press("Escape");
+  assert.equal(await page.locator("#footer-level").textContent(), "02 — VESPER");
+  await page.screenshot({ path: "artifacts/vesper02-footer.png" });
   await page.click("#next-level");
   assert.equal(await page.locator('[data-level="vesper02"]:not(:disabled)').count(),1);
   const selection = new URL(url); selection.searchParams.set("level","vesper-01");
@@ -212,6 +215,9 @@ const url = process.argv[2] || "http://127.0.0.1:8000";
     assert.equal(s.lives, 2 - attempt);
     assert.equal(s.state, attempt === 2 ? "gameover" : "dead");
     if (attempt < 2) {
+      assert.equal(await page.locator("#footer-level").textContent(), "01 — VESPER");
+      assert.match(await page.locator("#screen-description").innerText(), /jump/i);
+      if (attempt === 0) await page.screenshot({ path: "artifacts/vesper01-death-hint-footer.png" });
       await page.click("#primary");
       await step();
     }

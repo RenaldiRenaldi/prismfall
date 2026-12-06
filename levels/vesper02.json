@@ -78,6 +78,13 @@
       "y": 3.05
     }
   ],
+  "signs": [
+    {
+      "x": 5.4,
+      "y": 6.4,
+      "text": "JUMP THE GAP →"
+    }
+  ],
   "hazards": [
     {
       "type": "sea",
