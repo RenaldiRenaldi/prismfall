@@ -6,12 +6,15 @@ const {execFileSync}=require('node:child_process');
 const base=process.argv[2]||'http://127.0.0.1:8000';
 const baseline='19983ba';
 (async()=>{
+ fs.mkdirSync('artifacts',{recursive:true});
  const browser=await chromium.launch({args:['--no-sandbox','--enable-unsafe-swiftshader'],executablePath:process.env.CHROMIUM_PATH||undefined});
  const errors=[],evidence={};
  const all=fs.readdirSync('levels').filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync('levels/'+f)));
  for(const f of fs.readdirSync('levels').filter(f=>/^vesper.*json$/.test(f)))assert.equal(fs.readFileSync('levels/'+f,'utf8'),execFileSync('git',['show',baseline+':levels/'+f],{encoding:'utf8'}));
  const changed=all.filter(l=>l.hazards.some(h=>['shade','moth','spout'].includes(h.type)));
  assert.deepEqual(all.filter(l=>l.hazards.some(h=>h.type==='shade')).map(l=>l.id),['solenne02','solenne04','solenne06','solenne07']);
+ assert.deepEqual(all.filter(l=>l.hazards.some(h=>h.type==='moth')).map(l=>l.id),['ember05','ember06','solenne03','solenne05']);
+ for(const l of changed)for(const h of l.hazards.filter(h=>h.type==='moth')){assert.ok(h.hideTime+h.outTime>=3.5&&h.outTime<=h.hideTime);assert.ok(l.platforms.some(p=>!p.crumble&&Math.abs(h.x-p.x)<=p.width/2-.4&&Math.abs(h.y-p.y-.08)<.01),'moth has solid support '+l.id);}
  for(const l of changed){assert.ok(!l.id.startsWith('vesper'));if(l.hazards.some(h=>h.type==='shade')&&l.hazards.some(h=>h.type==='bird'))assert.ok(!l.platforms.some(p=>p.crumble));}
  async function fixture(id='solenne02',hazard=null,width=1024){
   const context=await browser.newContext({viewport:{width,height:width===390?844:width===512?320:640},serviceWorkers:'block',hasTouch:width===390,isMobile:width===390});
@@ -29,6 +32,20 @@ const baseline='19983ba';
  await f.page.keyboard.press('Digit2');await f.step(10);b=await f.snap();assert.ok(!b.hazards.shades[0].frozen);assert.ok(b.hazards.shades[0].x<a.hazards.shades[0].x-.4);
  await f.page.keyboard.down('KeyA');await f.step(35);await f.page.keyboard.up('KeyA');await f.step(60);b=await f.snap();assert.ok(Math.hypot(b.hazards.shades[0].x-2,b.hazards.shades[0].y-.75)<.01,'leash returns to anchor');await f.context.close();
  f=await fixture('solenne02',{...shade,x:0,color:'teal'});a=await f.snap();assert.ok(Math.abs(100-a.fuel-a.elapsed*4.5-15)<1e-6,'shade contact drains exactly 15');await f.context.close();evidence.shade=true;
+ const moth={type:'moth',x:0,y:.08,color:'teal',hideTime:2.2,outTime:1.6,phase:0,drain:10};
+ f=await fixture('ember05',moth);await f.aim(0,0);
+ const at=async(t)=>{for(let i=0;i<800;i++){const s=await f.snap();assert.equal(s.state,'playing',JSON.stringify(s));if(s.elapsed>=t-1e-7)return;await f.step(1,Math.max(1,Math.min(50,Math.ceil((t-s.elapsed)*1000))))}throw new Error('clock stalled '+JSON.stringify(await f.snap()))};
+ await at(1.69);a=await f.snap();assert.ok(!a.hazards.moths[0].out&&!a.hazards.moths[0].telegraph);
+ await at(1.71);a=await f.snap();assert.ok(a.hazards.moths[0].telegraph&&!a.hazards.moths[0].out,'warning begins 0.5s before emergence');
+ await at(2.19);assert.ok((await f.snap()).hazards.moths[0].telegraph);
+ await at(2.21);a=await f.snap();assert.ok(a.hazards.moths[0].out&&a.hazards.moths[0].hit);assert.ok(Math.abs(100-a.fuel-a.elapsed*3.2-10)<1e-5,'moth drains exactly ten');
+ await at(3.79);a=await f.snap();assert.ok(a.hazards.moths[0].out);assert.ok(Math.abs(100-a.fuel-a.elapsed*3.2-10)<1e-5,'no second hit even after invulnerability expires');
+ await at(3.81);assert.ok(!(await f.snap()).hazards.moths[0].out);
+ await at(6.01);a=await f.snap();assert.ok(a.hazards.moths[0].out&&a.hazards.moths[0].hit);assert.ok(Math.abs(100-a.fuel-a.elapsed*3.2-20)<1e-5,'next appearance may hit once again');await f.context.close();
+ f=await fixture('ember05',moth);await f.aim(0,0);await f.page.keyboard.press('Digit2');await f.step(12);assert.ok((await f.snap()).hazards.moths[0].sealed);
+ await f.page.keyboard.press('Digit1');await f.step(46);a=await f.snap();assert.equal(a.lanternColor,'gold');assert.ok(a.elapsed>2.2&&a.elapsed<3.8);assert.ok(a.hazards.moths[0].sealed&&!a.hazards.moths[0].out,'seal suppresses entire next emergence even after colour changes');
+ await f.step(28);assert.ok(!(await f.snap()).hazards.moths[0].sealed,'seal clears for next cycle');await f.step(44);assert.ok((await f.snap()).hazards.moths[0].out,'unsealed next cycle rises');
+ await f.page.keyboard.press('KeyP');a=await f.snap();await f.step(10);assert.deepEqual((await f.snap()).hazards.moths,a.hazards.moths,'pause freezes rhythm');await f.context.close();evidence.moth=true;
  async function win(f){const {page,step,snap,aim}=f;
   const completeLevel=async({captureAt=null}={})=>{
     // Navigation auto-starts gameplay while this test owns RAF. Render the
@@ -78,5 +95,11 @@ return completeLevel();}
   evidence[l.id]={win:true,loss:true};
  }
  for(const width of [390,512,1024]){const f=await fixture('solenne02',null,width);await f.step(20);await f.page.screenshot({path:`artifacts/hazard-shade-${width}.png`});await f.context.close();}
+ for(const width of [390,512,1024]){
+  const f=await fixture('ember05',null,width);await f.aim(2,.08);await f.step(35);
+  assert.ok((await f.snap()).hazards.moths[0].telegraph);await f.page.screenshot({path:`artifacts/hazard-moth-telegraph-${width}.png`});
+  await f.step(16);assert.ok((await f.snap()).hazards.moths[0].out);await f.page.screenshot({path:`artifacts/hazard-moth-out-${width}.png`});
+  await f.page.keyboard.press('Digit2');await f.step(32);assert.ok((await f.snap()).hazards.moths[0].sealed);await f.page.screenshot({path:`artifacts/hazard-moth-sealed-${width}.png`});await f.context.close();
+ }
  assert.deepEqual(errors,[]);await browser.close();fs.writeFileSync('artifacts/hazards-qa.json',JSON.stringify(evidence,null,2));console.log('PASS hazards',evidence);
 })().catch(e=>{console.error(e);process.exit(1)});

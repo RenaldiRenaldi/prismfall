@@ -123,6 +123,16 @@
       "rangeY": 0.45,
       "speed": 0.7,
       "phase": 2.0999999999999996
+    },
+    {
+      "type": "moth",
+      "x": 14.3,
+      "y": 0.28,
+      "color": "teal",
+      "outTime": 1.6,
+      "hideTime": 2.2,
+      "phase": 0,
+      "drain": 10
     }
   ],
   "goal": {

@@ -825,6 +825,22 @@
     group.position.set(h.x,h.y,-.2);
     return {...h,group,body,ring,beads,frozen:false,returning:false};
   });
+  // Fixed rhythm, with a seal latched until this emergence has passed.
+  const moths = (level.hazards || []).filter(h=>h.type === "moth").map(h=>{
+    const pool=mesh(new T.CircleGeometry(.48,16),
+      new T.MeshBasicMaterial({color:0x171426,side:T.DoubleSide}),h.x,h.y,.12);
+    pool.rotation.x=-Math.PI/2;
+    const rim=mesh(new T.TorusGeometry(.46,.035,4,16),
+      new T.MeshBasicMaterial({color:palette[h.color],transparent:true,opacity:.45}),h.x,h.y+.015,.12);
+    rim.rotation.x=-Math.PI/2;
+    const geometry=new T.BufferGeometry();
+    geometry.setAttribute("position",new T.Float32BufferAttribute([
+      0,0,0,-.62,.3,0,-.32,-.27,0, 0,0,0,.62,.3,0,.32,-.27,0,
+      -.09,-.26,.02,.09,-.26,.02,0,.3,.02],3));
+    const body=mesh(geometry,new T.MeshBasicMaterial({color:palette[h.color],side:T.DoubleSide}),h.x,h.y,-.05);
+    body.visible=false;
+    return {...h,pool,rim,body,cycle:-1,sealed:false,out:false,telegraph:false,warned:false,hit:false};
+  });
   // One mesh, ten flat triangles: dark seabird, pale belly and warm wing edges.
   // Constant horizontal speed, reflected at the band ends; no dives or targeting.
   function birdPose(b, time) {
@@ -909,7 +925,7 @@
     if (!audio || muted) return;
     const notes={
       jump:[260,390],land:[150,220],pickup:[659,988,1318],
-      "colour-switch":[440,660],"hazard-hit":[190,135,85],
+      "colour-switch":[440,660],"hazard-hit":[190,135,85],"moth-warning":[110],
       death:[180,110,65],win:[392,494,587,784,988],
     }[type];
     if(!notes)return;
@@ -1060,6 +1076,7 @@
     wisps.filter(w=>w.type === "shade").forEach(w=>{
       w.group.position.set(w.x,w.y,-.2); w.frozen=false; w.returning=false;
     });
+    moths.forEach(m=>{m.cycle=-1;m.sealed=false;m.out=false;m.telegraph=false;m.warned=false;m.hit=false;m.body.visible=false;});
     cameraX = level.world === "SOLENNE" ? (level.spawn.x+level.goal.x)/2 : 5;
     cameraY = 2.1;
     mouse.active = false;
@@ -1500,6 +1517,23 @@
         if(w.returning&&distance<=step)w.returning=false;
       }
     }
+    for (const m of moths) {
+      const total=m.hideTime+m.outTime, clock=elapsed+(m.phase||0);
+      const cycle=Math.floor(clock/total), t=clock-cycle*total;
+      if(cycle!==m.cycle){m.cycle=cycle;m.sealed=false;m.hit=false;m.warned=false;}
+      if(t<m.hideTime && isLit(m.x,m.y) && matches(m.color))m.sealed=true;
+      m.telegraph=!m.sealed && t>=m.hideTime-.5 && t<m.hideTime;
+      if(m.telegraph&&!m.warned){m.warned=true;sound("moth-warning");}
+      m.out=!m.sealed && t>=m.hideTime;
+      const rise=m.out?Math.min(1,(t-m.hideTime)/.2,(total-t)/.2):0;
+      m.body.position.y=m.y+rise;
+      m.body.visible=m.out;
+      m.body.scale.x=.8+.2*Math.sin(elapsed*18);
+      m.rim.material.opacity=m.sealed?.18:m.telegraph?.7+.3*Math.sin(elapsed*24):m.out?.9:.45;
+      m.pool.material.color.set(m.sealed?0x090b13:m.telegraph?palette[m.color]:0x171426);
+      const pulse=m.telegraph?1+.16*Math.sin(elapsed*24):1;
+      m.rim.scale.setScalar(pulse);
+    }
     hazardInvuln = Math.max(0, hazardInvuln - dt);
     if (hazardInvuln <= 0) {
       for (const w of wisps) {
@@ -1532,6 +1566,12 @@
           sound("hazard-hit"); notify("SEABIRD · −10 LIGHT",1.2);
           break;
         }
+      }
+    }
+    if(hazardInvuln<=0)for(const m of moths){
+      if(m.out&&!m.hit&&Math.hypot(player.x-m.x,player.y+.75-m.body.position.y)<1){
+        m.hit=true;fuel=Math.max(0,fuel-m.drain);hazardInvuln=1;impactTime=.22;
+        sound("hazard-hit");notify("DUSKMOTH · −10 LIGHT",1.2);break;
       }
     }
     if (player.y < level.hazards.find((h) => h.type === "sea").y) {
@@ -1797,7 +1837,7 @@
       effects:upgradeEffects(),
       bank:profile.bank,
       profile:JSON.parse(JSON.stringify(profile)),
-      hazards:{birds:birds.map(b=>({...birdPose(b,elapsed),invulnerable:hazardInvuln})),shades:wisps.filter(w=>w.type === "shade").map(w=>({x:w.group.position.x,y:w.group.position.y,frozen:w.frozen,returning:w.returning,invulnerable:hazardInvuln})),wisps:wisps.filter(w=>w.type === "wisp").map(w=>({x:w.group.position.x,y:w.group.position.y,invulnerable:hazardInvuln})),
+      hazards:{moths:moths.map(m=>({x:m.x,y:m.body.position.y,cycle:m.cycle,sealed:m.sealed,out:m.out,telegraph:m.telegraph,hit:m.hit})),birds:birds.map(b=>({...birdPose(b,elapsed),invulnerable:hazardInvuln})),shades:wisps.filter(w=>w.type === "shade").map(w=>({x:w.group.position.x,y:w.group.position.y,frozen:w.frozen,returning:w.returning,invulnerable:hazardInvuln})),wisps:wisps.filter(w=>w.type === "wisp").map(w=>({x:w.group.position.x,y:w.group.position.y,invulnerable:hazardInvuln})),
         winds:winds.map(w=>({x1:w.x1,x2:w.x2,y1:w.y1,y2:w.y2,direction:w.direction,strength:w.strength})),
         crumble:platforms.map((p,i)=>({index:i,time:p.crumbleTime,crumbled:p.crumbled,alpha:p.stone.uniforms.crumbleAlpha.value}))},
       lanternColor,

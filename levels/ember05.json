@@ -104,6 +104,16 @@
       "rangeY": 0.45,
       "speed": 0.7,
       "phase": 3.5
+    },
+    {
+      "type": "moth",
+      "x": 2,
+      "y": 0.08,
+      "color": "teal",
+      "outTime": 1.6,
+      "hideTime": 2.2,
+      "phase": 0,
+      "drain": 10
     }
   ],
   "goal": {
@@ -119,5 +129,12 @@
       "Arrive within 48 seconds"
     ]
   },
-  "par": 7
+  "par": 7,
+  "signs": [
+    {
+      "x": 2,
+      "y": 4.3,
+      "text": "SHINE ITS COLOUR TO SEAL THE POOL"
+    }
+  ]
 }

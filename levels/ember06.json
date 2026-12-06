@@ -121,6 +121,16 @@
       "rangeY": 0.45,
       "speed": 0.7,
       "phase": 4.199999999999999
+    },
+    {
+      "type": "moth",
+      "x": 15.8,
+      "y": 0.38,
+      "color": "rose",
+      "outTime": 1.6,
+      "hideTime": 2.2,
+      "phase": 0,
+      "drain": 10
     }
   ],
   "goal": {
@@ -140,7 +150,7 @@
     {
       "x": 10,
       "y": 5.2,
-      "text": "TWO WAYS — GOLD ABOVE / TEAL BELOW"
+      "text": "TWO WAYS \u2014 GOLD ABOVE / TEAL BELOW"
     }
   ],
   "fork": {
