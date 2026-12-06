@@ -951,3 +951,7 @@ publish/deploy/submit action was performed in this session.
 - Corrected the hood shell to wrap the back of the visible face and reduced idle knee bend following close-up inspection. Batched surfaces follow the same articulated joints each frame; no game simulation/physics/levels changed.
 - Added tests/keeper.cjs: real-key idle/walk/turn/jump capture at 1024/512/390, assertions for alternating stride, breath/sway, eased turn, ascent/descent and knee extension, read-only pose snapshots. First 1024 capture passed; final captures + all ten regressions are pending after 3c.
 - 3a browser regression PASS: full crossing, all eight refills, three lives, apex 1.88; log ../polish-1b-checks/3a-browser.log.
+
+### Polish 1B — 3c Rey in the keeper's log (2026-12-06)
+- Verified the existing title names "REY, the lighthouse keeper". Final world log now reads "The final lamp burns steady; Rey has found the way home." Homecoming lore retained; no Wick reference.
+- All three requested implementation steps now committed separately. Final sequential ten-suite validation and reviewed motion evidence follow below.

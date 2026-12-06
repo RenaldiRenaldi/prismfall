@@ -1143,7 +1143,7 @@
       return '<article class="upgrade-card"><h3>'+names[key]+' · TIER '+(tier+1)+'/3</h3><p>Current: '+(key==="capacity"?effects.capacity+" LIGHT":key==="radius"?effects.radius+" units":effects.magnet+" units")+'</p><p>Next: '+(max?"MAX":effect)+'</p><button class="upgrade-buy" data-upgrade="'+key+'" '+(max||profile.bank<cost?"disabled":"")+'>Buy · '+(max?"MAX":cost+" fireflies")+'</button></article>';
     }).join("");
     const nextWorld=worldNumber<2?campaign[worldNumber+1][0]:null;
-    const story=worldNumber===0?"Beyond the drowned shore, the stones begin answering colours.":worldNumber===1?"The coloured tides converge. The lighthouse is almost within reach.":"The final lamp burns steady; the keeper has found the way home.";
+    const story=worldNumber===0?"Beyond the drowned shore, the stones begin answering colours.":worldNumber===1?"The coloured tides converge. The lighthouse is almost within reach.":"The final lamp burns steady; Rey has found the way home.";
     showMenu("BETWEEN<span> WORLDS</span>","THE LIGHT YOU CARRY","“"+story+"”<br>Each little light found along the way can strengthen the next crossing.",
       '<p class="bank">FIREFLY BANK · <b id="shop-bank">'+profile.bank+'</b></p><div class="upgrade-shop">'+cards+'</div><button class="primary" id="next-world">'+(nextWorld?"Set out for "+(worldNumber===0?"EMBER":"SOLENNE"):"Return to the lighthouse")+' →</button><button class="secondary" data-leaderboard>View local bests</button>');
     $("results").querySelectorAll("[data-upgrade]").forEach((b)=>b.onclick=()=>{
