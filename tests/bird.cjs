@@ -41,7 +41,10 @@ const ids=['ember07','ember08','solenne05','solenne06','solenne07','solenne08'];
   if(shades[id]){const [x,y,color]=shades[id];copy.push({type:'shade',x,y,color,speed:.9,range:6});}
   // Polish 2B adds these moths; all pre-existing hazards remain pinned.
   const moths={ember05:[2,.08,'teal'],ember06:[15.8,.38,'rose'],solenne03:[14.3,.28,'teal'],solenne05:[18.8,1.88,'rose']};
-  if(moths[id]){const [x,y,color]=moths[id];copy.push({type:'moth',x,y,color,outTime:1.6,hideTime:2.2,phase:0,drain:10});}return copy;};
+  if(moths[id]){const [x,y,color]=moths[id];copy.push({type:'moth',x,y,color,outTime:1.6,hideTime:2.2,phase:0,drain:10});}
+  const spouts={ember07:'teal',ember08:'rose',solenne05:'teal',solenne06:'rose',solenne07:'teal',solenne08:'rose'};
+  if(spouts[id])copy.push({type:'spout',x:2,y:0,color:spouts[id],interval:2.8,orbSpeed:1.6,arc:.4});
+  return copy;};
  const data=await fixture();const levels=await data.page.evaluate(()=>LANTERN_LEVELS);
  assert.deepEqual(levels.filter(l=>l.hazards.some(h=>h.type==='bird')).map(l=>l.id).sort(),[...ids].sort());
  for(const l of levels){const prior=JSON.parse(execFileSync('git',['show','d181869:levels/'+(l.id==='vesper-01'?'vesper':l.id)+'.json'],{encoding:'utf8'}));

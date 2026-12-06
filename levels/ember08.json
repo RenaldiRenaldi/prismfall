@@ -113,6 +113,15 @@
       "bob": 0.16,
       "speed": 0.65,
       "phase": 0
+    },
+    {
+      "type": "spout",
+      "x": 2,
+      "y": 0,
+      "color": "rose",
+      "interval": 2.8,
+      "orbSpeed": 1.6,
+      "arc": 0.4
     }
   ],
   "goal": {

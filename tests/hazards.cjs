@@ -14,6 +14,9 @@ const baseline='19983ba';
  const changed=all.filter(l=>l.hazards.some(h=>['shade','moth','spout'].includes(h.type)));
  assert.deepEqual(all.filter(l=>l.hazards.some(h=>h.type==='shade')).map(l=>l.id),['solenne02','solenne04','solenne06','solenne07']);
  assert.deepEqual(all.filter(l=>l.hazards.some(h=>h.type==='moth')).map(l=>l.id),['ember05','ember06','solenne03','solenne05']);
+ assert.deepEqual(all.filter(l=>l.hazards.some(h=>h.type==='spout')).map(l=>l.id),['ember07','ember08','solenne05','solenne06','solenne07','solenne08']);
+ assert.equal(fs.readFileSync('levels/solenne04.json','utf8'),execFileSync('git',['show','89e293a:levels/solenne04.json'],{encoding:'utf8'}),'SOLENNE 04 untouched');
+ for(const l of changed){const spouts=l.hazards.filter(h=>h.type==='spout');assert.ok(spouts.length<=1);for(const h of spouts){assert.ok(l.platforms.some(p=>!p.crumble&&Math.abs(h.x-p.x)<=p.width/2-.35&&h.y===p.y),'solid chimney support');assert.deepEqual([h.interval,h.orbSpeed,h.arc],[2.8,1.6,.4]);}}
  for(const l of changed)for(const h of l.hazards.filter(h=>h.type==='moth')){assert.ok(h.hideTime+h.outTime>=3.5&&h.outTime<=h.hideTime);assert.ok(l.platforms.some(p=>!p.crumble&&Math.abs(h.x-p.x)<=p.width/2-.4&&Math.abs(h.y-p.y-.08)<.01),'moth has solid support '+l.id);}
  for(const l of changed){assert.ok(!l.id.startsWith('vesper'));if(l.hazards.some(h=>h.type==='shade')&&l.hazards.some(h=>h.type==='bird'))assert.ok(!l.platforms.some(p=>p.crumble));}
  async function fixture(id='solenne02',hazard=null,width=1024){
@@ -46,6 +49,31 @@ const baseline='19983ba';
  await f.page.keyboard.press('Digit1');await f.step(46);a=await f.snap();assert.equal(a.lanternColor,'gold');assert.ok(a.elapsed>2.2&&a.elapsed<3.8);assert.ok(a.hazards.moths[0].sealed&&!a.hazards.moths[0].out,'seal suppresses entire next emergence even after colour changes');
  await f.step(28);assert.ok(!(await f.snap()).hazards.moths[0].sealed,'seal clears for next cycle');await f.step(44);assert.ok((await f.snap()).hazards.moths[0].out,'unsealed next cycle rises');
  await f.page.keyboard.press('KeyP');a=await f.snap();await f.step(10);assert.deepEqual((await f.snap()).hazards.moths,a.hazards.moths,'pause freezes rhythm');await f.context.close();evidence.moth=true;
+ console.log('Checking Sootspout mechanics');
+ const spout={type:'spout',x:12,y:0,color:'teal',interval:2.8,orbSpeed:1.6,arc:.4};
+ f=await fixture('ember07',spout);
+ await at(2.29);assert.ok(!(await f.snap()).hazards.spouts[0].telegraph);
+ await at(2.31);assert.ok((await f.snap()).hazards.spouts[0].telegraph,'half-second glow');
+ await at(2.79);assert.equal((await f.snap()).hazards.orbs.length,0);
+ await at(2.81);a=await f.snap();assert.equal(a.hazards.spouts[0].shots,1);assert.equal(a.hazards.orbs.length,1);assert.ok(!a.hazards.spouts[0].telegraph);
+ await at(3.21);a=await f.snap();
+ await f.page.keyboard.down('KeyA');await at(3.71);await f.page.keyboard.up('KeyA');b=await f.snap();
+ assert.ok(Math.abs(b.hazards.orbs[0].x-a.hazards.orbs[0].x+1.6*(b.elapsed-a.elapsed))<1e-8,'fixed speed despite keeper moving');
+ assert.ok(Math.abs(b.hazards.orbs[0].y-.65-.4*Math.sin(Math.PI*b.hazards.orbs[0].age/2.5))<1e-8,'shallow arc');
+ await f.page.keyboard.press('KeyP');a=await f.snap();await f.step(20);assert.deepEqual((await f.snap()).hazards,a.hazards,'pause freezes shots and orbs');await f.page.keyboard.press('KeyP');
+ await at(5.29);assert.equal((await f.snap()).hazards.orbs.length,1);
+ await at(5.31);assert.equal((await f.snap()).hazards.orbs.length,0,'orb expires at 2.5 seconds');
+ await at(5.59);assert.equal((await f.snap()).hazards.spouts[0].shots,1);
+ await at(5.61);a=await f.snap();assert.equal(a.hazards.spouts[0].shots,2,'repeat every 2.8s');assert.equal(a.hazards.orbs.length,1);await f.context.close();
+ f=await fixture('ember07',{...spout,x:.45});await f.aim(0,.75);await at(2.81);a=await f.snap();
+ assert.equal(a.hazards.orbs.length,0,'contact consumes orb');assert.ok(Math.abs(100-a.fuel-a.elapsed*3.2-10)<1e-5,'wrong colour contact drains exactly ten');
+ await at(4.01);a=await f.snap();assert.ok(Math.abs(100-a.fuel-a.elapsed*3.2-10)<1e-5,'consumed orb cannot hit again');await f.context.close();
+ f=await fixture('ember07',{...spout,x:.45});await f.aim(0,.75);await f.page.keyboard.press('Digit2');await at(2.81);a=await f.snap();
+ assert.equal(a.hazards.spouts[0].shots,1);assert.equal(a.hazards.orbs.length,0,'matching light dissolves before contact');assert.ok(Math.abs(100-a.fuel-a.elapsed*3.2)<1e-5,'dissolving prevents damage');await f.context.close();
+ f=await fixture('ember07',{...spout,x:2});await f.page.keyboard.press('Digit2');await f.aim(-4,2);await at(2.81);assert.equal((await f.snap()).hazards.orbs.length,1,'matching colour outside light cannot dissolve');
+ await f.aim(1.5,.75);await f.step();assert.equal((await f.snap()).hazards.orbs.length,0,'aiming matching light pops orb');
+ // Retry clears the previous shot and clock; no stale projectile at spawn.
+ await f.page.keyboard.down('KeyA');await f.step(300);await f.page.keyboard.up('KeyA');await f.page.click('#primary');await f.step();a=await f.snap();assert.equal(a.hazards.spouts[0].shots,0);assert.equal(a.hazards.orbs.length,0);await f.context.close();evidence.spout=true;console.log('PASS Sootspout mechanics');
  async function win(f){const {page,step,snap,aim}=f;
   const completeLevel=async({captureAt=null}={})=>{
     // Navigation auto-starts gameplay while this test owns RAF. Render the
@@ -100,6 +128,12 @@ return completeLevel();}
   assert.ok((await f.snap()).hazards.moths[0].telegraph);await f.page.screenshot({path:`artifacts/hazard-moth-telegraph-${width}.png`});
   await f.step(16);assert.ok((await f.snap()).hazards.moths[0].out);await f.page.screenshot({path:`artifacts/hazard-moth-out-${width}.png`});
   await f.page.keyboard.press('Digit2');await f.step(32);assert.ok((await f.snap()).hazards.moths[0].sealed);await f.page.screenshot({path:`artifacts/hazard-moth-sealed-${width}.png`});await f.context.close();
+ }
+ for(const width of [390,512,1024]){
+  const f=await fixture('ember07',null,width);await f.aim(2,.65);await f.step(48);
+  assert.ok((await f.snap()).hazards.spouts[0].telegraph);await f.page.screenshot({path:`artifacts/hazard-spout-telegraph-${width}.png`});
+  await f.step(10);assert.equal((await f.snap()).hazards.orbs.length,1);await f.page.screenshot({path:`artifacts/hazard-spout-shot-${width}.png`});
+  await f.page.keyboard.press('Digit2');await f.step();assert.equal((await f.snap()).hazards.orbs.length,0);await f.page.screenshot({path:`artifacts/hazard-spout-dissolve-${width}.png`});await f.context.close();
  }
  assert.deepEqual(errors,[]);await browser.close();fs.writeFileSync('artifacts/hazards-qa.json',JSON.stringify(evidence,null,2));console.log('PASS hazards',evidence);
 })().catch(e=>{console.error(e);process.exit(1)});

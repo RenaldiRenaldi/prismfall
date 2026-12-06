@@ -151,6 +151,15 @@
       "hideTime": 2.2,
       "phase": 0,
       "drain": 10
+    },
+    {
+      "type": "spout",
+      "x": 2,
+      "y": 0,
+      "color": "teal",
+      "interval": 2.8,
+      "orbSpeed": 1.6,
+      "arc": 0.4
     }
   ],
   "goal": {

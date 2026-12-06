@@ -841,6 +841,26 @@
     body.visible=false;
     return {...h,pool,rim,body,cycle:-1,sealed:false,out:false,telegraph:false,warned:false,hit:false};
   });
+  // Fixed soot chimneys fire left along the starting ledge, never at a target.
+  // Shared orb resources keep repeated shots bounded; removed orbs own no resources.
+  const sootGeometry=new T.IcosahedronGeometry(.25,1), sootMaterial=material(0x211d30);
+  const spouts=(level.hazards||[]).filter(h=>h.type === "spout").map(h=>{
+    const group=new T.Group();group.position.set(h.x,h.y,0);scene.add(group);
+    mesh(new T.CylinderGeometry(.24,.34,.6,6),material(0x252236),0,.3,0,group);
+    const mouth=mesh(new T.TorusGeometry(.24,.065,4,12),
+      new T.MeshBasicMaterial({color:palette[h.color],transparent:true,opacity:.35}),-.28,.65,.06,group);
+    mouth.rotation.y=Math.PI/2;
+    const glow=mesh(new T.IcosahedronGeometry(.18,0),
+      new T.MeshBasicMaterial({color:palette[h.color],transparent:true,opacity:.15}),-.28,.65,.06,group);
+    const orbMaterial=new T.MeshBasicMaterial({color:palette[h.color],wireframe:true});
+    return {...h,group,mouth,glow,orbMaterial,telegraph:false,shots:0};
+  });
+  const sootOrbs=[];
+  function removeSootOrb(index,pop=false){
+    const orb=sootOrbs[index];
+    if(pop)spawnBurst(orb.mesh.position.x,orb.mesh.position.y,palette[orb.color]);
+    scene.remove(orb.mesh);sootOrbs.splice(index,1);
+  }
   // One mesh, ten flat triangles: dark seabird, pale belly and warm wing edges.
   // Constant horizontal speed, reflected at the band ends; no dives or targeting.
   function birdPose(b, time) {
@@ -1076,6 +1096,8 @@
     wisps.filter(w=>w.type === "shade").forEach(w=>{
       w.group.position.set(w.x,w.y,-.2); w.frozen=false; w.returning=false;
     });
+    while(sootOrbs.length)removeSootOrb(sootOrbs.length-1);
+    spouts.forEach(s=>{s.shots=0;s.telegraph=false;s.mouth.material.opacity=.35;s.glow.material.opacity=.15;});
     moths.forEach(m=>{m.cycle=-1;m.sealed=false;m.out=false;m.telegraph=false;m.warned=false;m.hit=false;m.body.visible=false;});
     cameraX = level.world === "SOLENNE" ? (level.spawn.x+level.goal.x)/2 : 5;
     cameraY = 2.1;
@@ -1534,6 +1556,30 @@
       const pulse=m.telegraph?1+.16*Math.sin(elapsed*24):1;
       m.rim.scale.setScalar(pulse);
     }
+    for(const s of spouts){
+      const shots=Math.floor((elapsed+1e-9)/s.interval);
+      s.telegraph=elapsed-shots*s.interval>=s.interval-.5;
+      s.mouth.material.opacity=s.telegraph?1:.35;
+      s.glow.material.opacity=s.telegraph?.8+.2*Math.sin(elapsed*24):.15;
+      s.glow.scale.setScalar(s.telegraph?1.3+.2*Math.sin(elapsed*24):1);
+      if(shots>s.shots){
+        s.shots=shots;
+        const orb=new T.Group();
+        mesh(sootGeometry,sootMaterial,0,0,0,orb);
+        const rim=mesh(sootGeometry,s.orbMaterial,0,0,.01,orb);rim.scale.setScalar(1.15);
+        scene.add(orb);
+        sootOrbs.push({mesh:orb,color:s.color,x:s.x-.45,y:s.y+.65,
+          born:shots*s.interval,speed:s.orbSpeed,arc:s.arc});
+      }
+    }
+    for(let i=sootOrbs.length-1;i>=0;i--){
+      const o=sootOrbs[i],age=elapsed-o.born;
+      if(age>=2.5){removeSootOrb(i);continue;}
+      // An analytic shallow arc: velocity never depends on the keeper.
+      o.mesh.position.set(o.x-o.speed*age,o.y+o.arc*Math.sin(Math.PI*age/2.5),.12);
+      o.mesh.rotation.z=age*2;
+      if(isLit(o.mesh.position.x,o.mesh.position.y)&&matches(o.color))removeSootOrb(i,true);
+    }
     hazardInvuln = Math.max(0, hazardInvuln - dt);
     if (hazardInvuln <= 0) {
       for (const w of wisps) {
@@ -1572,6 +1618,13 @@
       if(m.out&&!m.hit&&Math.hypot(player.x-m.x,player.y+.75-m.body.position.y)<1){
         m.hit=true;fuel=Math.max(0,fuel-m.drain);hazardInvuln=1;impactTime=.22;
         sound("hazard-hit");notify("DUSKMOTH · −10 LIGHT",1.2);break;
+      }
+    }
+    if(hazardInvuln<=0)for(let i=sootOrbs.length-1;i>=0;i--){
+      const o=sootOrbs[i];
+      if(Math.hypot(player.x-o.mesh.position.x,player.y+.75-o.mesh.position.y)<.65){
+        removeSootOrb(i,true);fuel=Math.max(0,fuel-10);hazardInvuln=1;impactTime=.22;
+        sound("hazard-hit");notify("SOOTSPOUT · −10 LIGHT",1.2);break;
       }
     }
     if (player.y < level.hazards.find((h) => h.type === "sea").y) {
@@ -1837,7 +1890,8 @@
       effects:upgradeEffects(),
       bank:profile.bank,
       profile:JSON.parse(JSON.stringify(profile)),
-      hazards:{moths:moths.map(m=>({x:m.x,y:m.body.position.y,cycle:m.cycle,sealed:m.sealed,out:m.out,telegraph:m.telegraph,hit:m.hit})),birds:birds.map(b=>({...birdPose(b,elapsed),invulnerable:hazardInvuln})),shades:wisps.filter(w=>w.type === "shade").map(w=>({x:w.group.position.x,y:w.group.position.y,frozen:w.frozen,returning:w.returning,invulnerable:hazardInvuln})),wisps:wisps.filter(w=>w.type === "wisp").map(w=>({x:w.group.position.x,y:w.group.position.y,invulnerable:hazardInvuln})),
+      hazards:{spouts:spouts.map(s=>({x:s.x,y:s.y,telegraph:s.telegraph,shots:s.shots})),
+        orbs:sootOrbs.map(o=>({x:o.mesh.position.x,y:o.mesh.position.y,age:elapsed-o.born,color:o.color})),moths:moths.map(m=>({x:m.x,y:m.body.position.y,cycle:m.cycle,sealed:m.sealed,out:m.out,telegraph:m.telegraph,hit:m.hit})),birds:birds.map(b=>({...birdPose(b,elapsed),invulnerable:hazardInvuln})),shades:wisps.filter(w=>w.type === "shade").map(w=>({x:w.group.position.x,y:w.group.position.y,frozen:w.frozen,returning:w.returning,invulnerable:hazardInvuln})),wisps:wisps.filter(w=>w.type === "wisp").map(w=>({x:w.group.position.x,y:w.group.position.y,invulnerable:hazardInvuln})),
         winds:winds.map(w=>({x1:w.x1,x2:w.x2,y1:w.y1,y2:w.y2,direction:w.direction,strength:w.strength})),
         crumble:platforms.map((p,i)=>({index:i,time:p.crumbleTime,crumbled:p.crumbled,alpha:p.stone.uniforms.crumbleAlpha.value}))},
       lanternColor,
