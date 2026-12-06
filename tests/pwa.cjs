@@ -108,7 +108,7 @@ const expectedPrecache = [
 
   const cacheCheck = await page.evaluate(async (expected) => {
     const names = await caches.keys();
-    const cache = await caches.open("prismfall-v5-spout");
+    const cache = await caches.open("prismfall-v6-doublejump");
     const present = {};
     for (const item of expected) {
       const url = new URL(item, location.href).href;
@@ -116,7 +116,7 @@ const expectedPrecache = [
     }
     return { names, present, controlled: Boolean(navigator.serviceWorker.controller) };
   }, expectedPrecache);
-  assert.ok(cacheCheck.names.includes("prismfall-v5-spout"));
+  assert.ok(cacheCheck.names.includes("prismfall-v6-doublejump"));
   assert.equal(cacheCheck.controlled, true);
   for (const [asset, found] of Object.entries(cacheCheck.present)) {
     assert.equal(found, true, `precache contains ${asset}`);

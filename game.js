@@ -944,7 +944,7 @@
   function sound(type) {
     if (!audio || muted) return;
     const notes={
-      jump:[260,390],land:[150,220],pickup:[659,988,1318],
+      jump:[260,390],"air-jump":[523,784],land:[150,220],pickup:[659,988,1318],
       "colour-switch":[440,660],"hazard-hit":[190,135,85],"moth-warning":[110],
       death:[180,110,65],win:[392,494,587,784,988],
     }[type];
@@ -980,6 +980,7 @@
     vx: 0,
     vy: 0,
     grounded: true,
+    airJumpAvailable: true,
     coyote: 0.14,
     buffer: 0,
     facing: 1,
@@ -1011,7 +1012,9 @@
     accumulator = 0,
     last = performance.now(),
     simTime = 0,
-    impactTime = 0;
+    impactTime = 0,
+    airJumpFlash = 0,
+    airJumpCount = 0;
   const ray = new T.Raycaster(),
     ndc = new T.Vector2(),
     worldMouse = new T.Vector3(),
@@ -1070,6 +1073,8 @@
     lanternColor = "gold";
     switchCooldown = 0;
     hazardInvuln = 0;
+    airJumpFlash = 0;
+    airJumpCount = 0;
     fuel = upgradeEffects().capacity;
     elapsed = 0;
     collected = 0;
@@ -1079,6 +1084,7 @@
       vx: 0,
       vy: 0,
       grounded: true,
+      airJumpAvailable: true,
       coyote: 0.14,
       buffer: 0,
       facing: 1,
@@ -1474,7 +1480,17 @@
       player.coyote = 0;
       player.buffer = 0;
       sound("jump");
+    } else if (player.buffer > 0 && player.airJumpAvailable) {
+      // Height scales with speed squared: 70% of the ground jump's apex.
+      player.vy = 9.6 * Math.sqrt(.7);
+      player.airJumpAvailable = false;
+      player.buffer = 0;
+      airJumpFlash = .24;
+      airJumpCount++;
+      spawnBurst(player.x, player.y + .2, palette[lanternColor], 2);
+      sound("air-jump");
     }
+    airJumpFlash = Math.max(0, airJumpFlash - dt);
     const oldY = player.y;
     const wasGrounded = player.grounded;
     player.vy -= 24 * dt;
@@ -1494,6 +1510,7 @@
           player.y = p.y;
           player.vy = 0;
           player.grounded = true;
+          player.airJumpAvailable = true;
           if (!wasGrounded) {
             player.landSquash = 0.14;
             sound("land");
@@ -1766,11 +1783,16 @@
     warm.position.set(displayX + 0.5, displayY + 1, 1.5);
     lantern.children[0].material.emissiveIntensity =
       fuel > 0 || outcomePose ? 0.85 + Math.sin(simTime * 11) * 0.1 : 0.15;
+    sourceGlow.scale.setScalar(1 + .65 * airJumpFlash / .24);
+    lantern.children[0].material.emissiveIntensity += 2 * airJumpFlash / .24;
     personalHalo.position.set(displayX, displayY + 0.7, -0.55);
     keeperTrail.forEach((trail, i) => {
       trail.position.set(displayX - player.vx * (0.035 + i * 0.035),
         displayY + 0.65 - i * 0.06, 1.18 - i * 0.025);
-      trail.material.opacity = state === "playing" && !player.grounded ? 0.18 - i * 0.045 : 0.035 - i * 0.008;
+      const puff = airJumpFlash / .24;
+      trail.scale.setScalar(1 + puff * (1.6 + i * .3));
+      trail.position.y -= puff * i * .18;
+      trail.material.opacity = state === "playing" && !player.grounded ? .18 - i * .045 + puff * .4 : .035 - i * .008;
     });
     poolHalo.position.set(uniforms.pool.value.x, uniforms.pool.value.y, -0.4);
     poolHalo.visible = fuel > 0 || outcomePose;
@@ -1895,6 +1917,7 @@
         winds:winds.map(w=>({x1:w.x1,x2:w.x2,y1:w.y1,y2:w.y2,direction:w.direction,strength:w.strength})),
         crumble:platforms.map((p,i)=>({index:i,time:p.crumbleTime,crumbled:p.crumbled,alpha:p.stone.uniforms.crumbleAlpha.value}))},
       lanternColor,
+      airJump: {count:airJumpCount, flash:airJumpFlash, puffs:visualBursts.length},
       switchCooldown,
       solid: platforms.map((p) => isLit(p.x, p.y) && matches(p.color) && !p.crumbled),
       fireflies: fireflies.map((f) => ({ taken: f.taken, locked: !matches(f.color) })),
