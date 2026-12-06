@@ -30,8 +30,8 @@ const source=fs.readFileSync('game.js','utf8');
       window.__advance=()=>{if(time===null)time=performance.now();time+=50;const batch=callbacks;callbacks=[];batch.forEach(fn=>fn(time));};
     });
     const step=async(n=1)=>{for(let i=0;i<n;i++)await page.evaluate(()=>__advance())};
-    const open=async(level='vesper-01',play=true)=>{await page.goto(base+'?level='+level);await page.waitForFunction(()=>window.Lanternfall);await step();if(play)await page.click('#primary');await step(45);};
-    return {page,context,step,open,snap:()=>page.evaluate(()=>Lanternfall.snapshot())};
+    const open=async(level='vesper-01',play=true)=>{await page.goto(base+'?level='+level);await page.waitForFunction(()=>window.Prismfall);await step();if(play)await page.click('#primary');await step(45);};
+    return {page,context,step,open,snap:()=>page.evaluate(()=>Prismfall.snapshot())};
   }
   // PNG decoder is already bundled with the optional Playwright QA dependency.
   async function pixels(page){const png=PNG.sync.read(await page.screenshot());return {w:png.width,h:png.height,data:png.data};}
@@ -76,7 +76,7 @@ const source=fs.readFileSync('game.js','utf8');
   await moonless.context.close();
   const haloless=await setup(1024,640,'halos');await haloless.open('vesper-01',false);const noHalos=await pixels(haloless.page);
   const haloDiff=difference(titleImage,noHalos,.2,.08,.8,.42);assert.ok(haloDiff.changed>100,'soft halo outside disc visibly renders');report.halo=haloDiff;
-  const center=await title.page.evaluate(()=>Lanternfall.project(39,0)),radius=1.35/(2*(14*640/1024))*640;
+  const center=await title.page.evaluate(()=>Prismfall.project(39,0)),radius=1.35/(2*(14*640/1024))*640;
   let inner=0,outer=0,ni=0,no=0;
   for(let y=0;y<titleImage.h;y++)for(let x=0;x<titleImage.w;x++){
     const r=Math.hypot(x-center.x,y-.255*640)/radius;
@@ -98,8 +98,8 @@ const source=fs.readFileSync('game.js','utf8');
     assert.ok(stars.bright>oldStars.bright+20,'star-rich upper sky at '+w);
     // Same light/platform samples under identical input. Bright stone remains
     // more than twice the ghost luminance; new sky must not reduce that contrast.
-    async function stoneSamples(page,img){const data=await page.evaluate(()=>Lanternfall.levelData());const vals=[];
-      for(const i of [0,2]){const p=data.platforms[i];const q=await page.evaluate(p=>Lanternfall.project(p.x,p.y-.12),p);
+    async function stoneSamples(page,img){const data=await page.evaluate(()=>Prismfall.levelData());const vals=[];
+      for(const i of [0,2]){const p=data.platforms[i];const q=await page.evaluate(p=>Prismfall.project(p.x,p.y-.12),p);
         let sum=0,n=0;for(let y=Math.round(q.y)-2;y<=Math.round(q.y)+2;y++)for(let x=Math.round(q.x)-4;x<=Math.round(q.x)+4;x++)if(x>=0&&x<img.w&&y>=0&&y<img.h){const k=(y*img.w+x)*4;sum+=(img.data[k]+img.data[k+1]+img.data[k+2])/3;n++;}vals.push(n?sum/n:null);}return vals;}
     const stones=await stoneSamples(f.page,fresh),oldStones=await stoneSamples(old.page,previous);
     if(stones.every(v=>v!==null)&&oldStones.every(v=>v!==null))assert.ok(stones[0]/Math.max(stones[1],1)>=oldStones[0]/Math.max(oldStones[1],1)*.98,'lit/ghost contrast retained at '+w);
@@ -120,8 +120,8 @@ const source=fs.readFileSync('game.js','utf8');
     report[w]={stars:stars.bright,oldStars:oldStars.bright,render:current.render,oldRender:prior.render,stones,oldStones,hudDiff};
     await old.context.close();
     await f.open('ember01');
-    const platforms=await f.page.evaluate(()=>Lanternfall.levelData().platforms);
-    async function aim(x,y){const p=await f.page.evaluate(([x,y])=>Lanternfall.project(x,y),[x,y]);await f.page.mouse.move(p.x,p.y);}
+    const platforms=await f.page.evaluate(()=>Prismfall.levelData().platforms);
+    async function aim(x,y){const p=await f.page.evaluate(([x,y])=>Prismfall.project(x,y),[x,y]);await f.page.mouse.move(p.x,p.y);}
     // Real three-gap traversal to the matching teal platform, as in prismatic QA.
     for(let index=0;index<3;index++){
       let jumping=false,landed=false;await f.page.keyboard.down('KeyD');

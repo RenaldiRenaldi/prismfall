@@ -31,7 +31,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8000';
       addEventListener('DOMContentLoaded', () => {
         new MutationObserver(records => {
           window.__meterWrites += records.length;
-          window.__meterRender = Lanternfall.snapshot().render;
+          window.__meterRender = Prismfall.snapshot().render;
         })
           .observe(document.getElementById('fps-meter'), { childList: true, characterData: true, subtree: true });
       });
@@ -45,7 +45,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8000';
     const target = new URL(url);
     if (on) target.searchParams.set('fps', '1');
     await page.goto(target.href);
-    await page.waitForFunction(() => window.Lanternfall);
+    await page.waitForFunction(() => window.Prismfall);
     await step(page, 2);
   }
   async function read(page) {
@@ -100,7 +100,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8000';
   assert.equal((await read(page)).fps, 50);
   assert.equal((await read(page)).p95, 100);
   await page.click('#primary'); await step(page, 32);
-  assert.equal(await page.evaluate(() => Lanternfall.snapshot().state), 'playing');
+  assert.equal(await page.evaluate(() => Prismfall.snapshot().state), 'playing');
   await read(page);
   await page.keyboard.press('Escape');
   await page.keyboard.press('F3');
@@ -119,7 +119,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8000';
       await p.screenshot({ path: `artifacts/4c-fps-title-off-${suffix}.png` });
       await p.click('#primary');
       await p.keyboard.press('F3'); await step(p, 32);
-      assert.equal(await p.evaluate(() => Lanternfall.snapshot().state), 'playing');
+      assert.equal(await p.evaluate(() => Prismfall.snapshot().state), 'playing');
       await clearOfControls(p); await read(p);
       await p.screenshot({ path: `artifacts/4c-fps-play-on-${suffix}.png` });
       await p.keyboard.press('F3');

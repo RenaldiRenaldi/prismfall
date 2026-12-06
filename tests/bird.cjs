@@ -21,8 +21,8 @@ const ids=['ember07','ember08','solenne04','solenne05','solenne06','solenne07','
   if(mode==='hidden')await page.route('**/game.js',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync('game.js','utf8').replace('    renderer.render(scene, camera);','    birds.forEach(b=>b.group.visible=false);\n    renderer.render(scene, camera);')}));
   if(mode==='contact')await page.route('**/bundle.js',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync('levels/bundle.js','utf8')+'\nLANTERN_LEVELS.forEach(l=>{if(l.id==="ember07"){l.hazards=l.hazards.filter(h=>h.type!=="bird");l.hazards.push({type:"bird",x1:-.1,x2:.1,y:.75,bob:0,speed:.05,phase:0});}});'}));
   const step=async(n=1,ms=50)=>{for(let i=0;i<n;i++)await page.evaluate(ms=>__advance(ms),ms)};
-  const snap=()=>page.evaluate(()=>Lanternfall.snapshot());
-  await page.goto(base+'?level=ember07');await page.waitForFunction(()=>window.Lanternfall);await step();
+  const snap=()=>page.evaluate(()=>Prismfall.snapshot());
+  await page.goto(base+'?level=ember07');await page.waitForFunction(()=>window.Prismfall);await step();
   return {context,page,step,snap};
  }
  // Pin the Session 4a authored data; all original hazard positions are separately
@@ -76,7 +76,7 @@ const ids=['ember07','ember08','solenne04','solenne05','solenne06','solenne07','
   await normal.page.screenshot({path:`artifacts/bird-title-${w}.png`});
   for(const q of [normal,hidden]){await q.page.click('#primary');await q.step(40)}
   const a=PNG.sync.read(await normal.page.screenshot({path:`artifacts/bird-play-${w}.png`}));const b=PNG.sync.read(await hidden.page.screenshot());
-  const state=await normal.snap(),bird=state.hazards.birds[0],point=await normal.page.evaluate(b=>Lanternfall.project(b.x,b.y),bird);
+  const state=await normal.snap(),bird=state.hazards.birds[0],point=await normal.page.evaluate(b=>Prismfall.project(b.x,b.y),bird);
   let changed=0,bright=0;
   for(let y=Math.max(0,Math.floor(point.y-35));y<Math.min(h,point.y+35);y++)for(let x=Math.max(0,Math.floor(point.x-55));x<Math.min(w,point.x+55);x++){
    const k=(y*w+x)*4,d=Math.abs(a.data[k]-b.data[k])+Math.abs(a.data[k+1]-b.data[k+1])+Math.abs(a.data[k+2]-b.data[k+2]);if(d>12){changed++;if(a.data[k]>90)bright++;}}

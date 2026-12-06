@@ -1,4 +1,4 @@
-const CACHE_NAME = "lanternfall-v4-fps";
+const CACHE_NAME = "prismfall-v1";
 const PRECACHE_URLS = [
   "./index.html",
   "./style.css",
@@ -22,7 +22,7 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((names) =>
       Promise.all(
         names
-          .filter((name) => name.startsWith("lanternfall-") && name !== CACHE_NAME)
+          .filter((name) => (name.startsWith("lanternfall-") || name.startsWith("prismfall-")) && name !== CACHE_NAME)
           .map((name) => caches.delete(name)),
       ),
     ),

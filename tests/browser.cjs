@@ -37,15 +37,15 @@ const url = process.argv[2] || "http://127.0.0.1:8000";
     };
   });
   await page.goto(url);
-  await page.waitForFunction(() => window.Lanternfall);
+  await page.waitForFunction(() => window.Prismfall);
   const step = async (n = 1, ms = 50) => {
     for (let i = 0; i < n; i++) await page.evaluate((ms) => __advance(ms), ms);
   };
   const capture = async (name) => page.screenshot({ path: `artifacts/${name}.png` });
-  const snapshot = () => page.evaluate(() => Lanternfall.snapshot());
+  const snapshot = () => page.evaluate(() => Prismfall.snapshot());
   const aimAt = async (x, y) => {
     const p = await page.evaluate(
-      ([x, y]) => Lanternfall.project(x, y),
+      ([x, y]) => Prismfall.project(x, y),
       [x, y],
     );
     await page.mouse.move(p.x, p.y);
@@ -54,7 +54,7 @@ const url = process.argv[2] || "http://127.0.0.1:8000";
   await capture("keeper-beam-title");
   await page.click("#select-open");
   await page.click('[data-level="vesper-01"]');
-  await page.waitForFunction(() => window.Lanternfall);
+  await page.waitForFunction(() => window.Prismfall);
   await page.click("#primary");
   await step(4);
   assert.equal((await snapshot()).state, "playing");
@@ -139,13 +139,13 @@ const url = process.argv[2] || "http://127.0.0.1:8000";
   assert.equal(await page.locator('[data-level="vesper02"]:not(:disabled)').count(),1);
   const selection = new URL(url); selection.searchParams.set("level","vesper-01");
   await page.goto(selection.href);
-  await page.waitForFunction(() => window.Lanternfall);
+  await page.waitForFunction(() => window.Prismfall);
   await page.click("#select-open");
   assert.equal(await page.locator('[data-level="vesper-01"]:not(:disabled)').count(),1);
   assert.equal(await page.locator('[data-level="ember01"]:disabled').count(),1);
   await page.click('[data-back]');
   await page.goto(url);
-  await page.waitForFunction(() => window.Lanternfall);
+  await page.waitForFunction(() => window.Prismfall);
   await step();
   await page.click("#primary");
   await step();

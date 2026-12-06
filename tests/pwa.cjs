@@ -88,7 +88,7 @@ const expectedPrecache = [
 
   const firstStart = Date.now();
   await page.goto(baseUrl.href, { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => window.Lanternfall?.snapshot().render.calls > 0, null, { timeout: 10000 });
+  await page.waitForFunction(() => window.Prismfall?.snapshot().render.calls > 0, null, { timeout: 10000 });
   const firstFrameMs = Date.now() - firstStart;
   assert.ok(firstFrameMs < 10000, `first frame renders under 10 seconds (${firstFrameMs} ms)`);
   await page.screenshot({ path: "artifacts/pwa-title-390.png" });
@@ -104,7 +104,7 @@ const expectedPrecache = [
   // A second online navigation makes the newly installed worker control this page.
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === "activated");
-  await page.waitForFunction(() => window.Lanternfall?.snapshot().render.calls > 0, null, { timeout: 10000 });
+  await page.waitForFunction(() => window.Prismfall?.snapshot().render.calls > 0, null, { timeout: 10000 });
 
   const cacheCheck = await page.evaluate(async (expected) => {
     const names = await caches.keys();
@@ -136,26 +136,26 @@ const expectedPrecache = [
   console.log("Online local request log:", [...observed].sort());
 
   await page.locator("#primary").click();
-  await page.waitForFunction(() => window.Lanternfall?.snapshot().state === "playing");
-  await page.waitForFunction(() => window.Lanternfall?.snapshot().render.calls > 0);
+  await page.waitForFunction(() => window.Prismfall?.snapshot().state === "playing");
+  await page.waitForFunction(() => window.Prismfall?.snapshot().render.calls > 0);
   await page.screenshot({ path: "artifacts/pwa-play-390.png" });
-  const onlineState = await page.evaluate(() => Lanternfall.snapshot());
+  const onlineState = await page.evaluate(() => Prismfall.snapshot());
   assert.equal(onlineState.state, "playing");
 
   const failedBeforeOffline = failedRequests.length;
   await context.setOffline(true);
   const offlineStart = Date.now();
   await page.reload({ waitUntil: "domcontentloaded", timeout: 10000 });
-  await page.waitForFunction(() => window.Lanternfall?.snapshot().render.calls > 0, null, { timeout: 10000 });
+  await page.waitForFunction(() => window.Prismfall?.snapshot().render.calls > 0, null, { timeout: 10000 });
   const offlineFirstFrameMs = Date.now() - offlineStart;
-  const offlineState = await page.evaluate(() => Lanternfall.snapshot());
+  const offlineState = await page.evaluate(() => Prismfall.snapshot());
   assert.equal(offlineState.render.calls > 0, true);
   assert.equal(offlineState.state, "title");
   assert.deepEqual(failedRequests.slice(failedBeforeOffline), [], "offline reload has zero failed requests");
   await page.screenshot({ path: "artifacts/pwa-offline-title-390.png" });
   await page.locator("#primary").click();
-  await page.waitForFunction(() => window.Lanternfall?.snapshot().state === "playing");
-  const offlinePlay = await page.evaluate(() => Lanternfall.snapshot());
+  await page.waitForFunction(() => window.Prismfall?.snapshot().state === "playing");
+  const offlinePlay = await page.evaluate(() => Prismfall.snapshot());
   assert.ok(offlinePlay.render.calls > 0);
   await page.screenshot({ path: "artifacts/pwa-offline-play-390.png" });
   assert.deepEqual(errors, []);
@@ -177,7 +177,7 @@ const expectedPrecache = [
     if (message.type() === "error") fileErrors.push(message.text());
   });
   await filePage.goto(pathToFileURL(path.resolve(__dirname, "..", "index.html")).href);
-  await filePage.waitForFunction(() => window.Lanternfall?.snapshot().render.calls > 0, null, { timeout: 10000 });
+  await filePage.waitForFunction(() => window.Prismfall?.snapshot().render.calls > 0, null, { timeout: 10000 });
   assert.equal(await filePage.evaluate(() => location.protocol), "file:");
   assert.deepEqual(fileErrors, [], "file:// registration guard produces no page errors");
   await fileContext.close();

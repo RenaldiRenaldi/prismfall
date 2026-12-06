@@ -7,7 +7,7 @@
 const { chromium } = require('playwright');
 const net = require('node:net');
 const fs = require('node:fs');
-const url = 'https://renaldirenaldi.github.io/lanternfall/';
+const url = 'https://renaldirenaldi.github.io/prismfall/';
 
 const raw = process.env.HTTPS_PROXY || process.env.https_proxy || '';
 const u = new URL(raw);
@@ -83,14 +83,14 @@ function startForwarder() {
     page.on('requestfailed', r => failed.push(r.url() + ' :: ' + (r.failure()?.errorText || '')));
     const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     console.log('HTTP', resp && resp.status());
-    await page.waitForFunction(() => window.Lanternfall, { timeout: 30000 });
-    console.log('Lanternfall booted');
+    await page.waitForFunction(() => window.Prismfall, { timeout: 30000 });
+    console.log('Prismfall booted');
     console.log('touch class:', await page.locator('body').evaluate(el => el.classList.contains('touch')));
     console.log('title visible:', await page.locator('#screen-title').isVisible());
     await page.screenshot({ path: 'artifacts/pages-live-390-title.png' });
     await page.click('#primary');
-    await page.waitForFunction(() => window.Lanternfall.snapshot().state === 'playing', { timeout: 15000 });
-    console.log('state:', await page.evaluate(() => Lanternfall.snapshot().state));
+    await page.waitForFunction(() => window.Prismfall.snapshot().state === 'playing', { timeout: 15000 });
+    console.log('state:', await page.evaluate(() => Prismfall.snapshot().state));
     console.log('touch controls visible:', await page.locator('#touch-controls').isVisible());
     console.log('canvas size:', await page.evaluate(() => { const c = document.querySelector('#game canvas'); return c ? [c.width, c.height] : null; }));
     await new Promise(r => setTimeout(r, 1500));

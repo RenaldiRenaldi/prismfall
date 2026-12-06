@@ -21,12 +21,12 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
     window.__advance=(ms=50)=>{time+=ms;const batch=callbacks;callbacks=[];batch.forEach(fn=>fn(time))};
   });
   const step=async(n=1,ms=50)=>{for(let i=0;i<n;i++)await page.evaluate(ms=>__advance(ms),ms)};
-  const snap=()=>page.evaluate(()=>Lanternfall.snapshot());
-  const aim=async(x,y)=>{const p=await page.evaluate(([x,y])=>Lanternfall.project(x,y),[x,y]);await page.mouse.move(p.x,p.y)};
+  const snap=()=>page.evaluate(()=>Prismfall.snapshot());
+  const aim=async(x,y)=>{const p=await page.evaluate(([x,y])=>Prismfall.project(x,y),[x,y]);await page.mouse.move(p.x,p.y)};
   const openLevel=async(id)=>{
     const url=new URL(base);url.searchParams.set('level',id);await page.goto(url.href);
-    await page.waitForFunction(()=>window.Lanternfall);await step();
-    await page.waitForFunction(()=>window.Lanternfall.snapshot().render.calls>0);
+    await page.waitForFunction(()=>window.Prismfall);await step();
+    await page.waitForFunction(()=>window.Prismfall.snapshot().render.calls>0);
   };
   const start=async()=>{
     if((await snap()).state==='title'){await page.click('#primary');await step()}
@@ -36,7 +36,7 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
     // Navigation auto-starts gameplay while this test owns RAF. Render the
     // destination camera before projecting aim points or checking visibility.
     await step();
-    const data=await page.evaluate(()=>Lanternfall.levelData());
+    const data=await page.evaluate(()=>Prismfall.levelData());
     const route=data.platforms.filter(p=>!p.route||p.route===branch).sort((a,b)=>a.x-b.x);
     landings=[];let current=0,jumping=false,switched=false;
     if(captureAt!==null){
@@ -51,7 +51,7 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
       if(s.state==='complete'){await page.keyboard.up('Space');await page.keyboard.up('KeyD');return s}
       assert.equal(s.state,'playing','unexpected state '+s.state+' at '+data.id+' island '+current);
       if(data.world==='SOLENNE'&&frame%20===0){
-        const tower=await page.evaluate(g=>[Lanternfall.project(g.x,g.y),Lanternfall.project(g.x,g.y+6.1)],data.goal);
+        const tower=await page.evaluate(g=>[Prismfall.project(g.x,g.y),Prismfall.project(g.x,g.y+6.1)],data.goal);
         assert.ok(tower.every(p=>p.x>0&&p.x<1024&&p.y>0&&p.y<640),'SOLENNE lighthouse stays on screen');
       }
       const p=route[Math.min(current,route.length-1)];
@@ -81,7 +81,7 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
   for(const id of ['ember06','solenne03','solenne05','solenne07']){
     for(const branch of ['upper','lower']){
       await openLevel(id);await start();
-      const d=await page.evaluate(()=>Lanternfall.levelData()),f=d.fork;
+      const d=await page.evaluate(()=>Prismfall.levelData()),f=d.fork;
       assert.ok(f, id+' fork metadata');
       const upper=f.upper.map(i=>d.platforms[i]),lower=f.lower.map(i=>d.platforms[i]);
       assert.ok(upper.length>=1&&lower.length>=2,'lower route has more stepping stones');
@@ -125,18 +125,18 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
     assert.equal(l.fuel.drain,l.world==='SOLENNE'?4.5:3.2);
     assert.equal(l.charts.fireflyTarget,l.fireflies.length);
   }
-  assert.deepEqual(await page.evaluate(()=>[10,10.001,12.5,12.501,16,16.001].map(t=>Lanternfall.medalFor(t,10))),['gold','silver','silver','bronze','bronze',null]);
+  assert.deepEqual(await page.evaluate(()=>[10,10.001,12.5,12.501,16,16.001].map(t=>Prismfall.medalFor(t,10))),['gold','silver','silver','bronze','bronze',null]);
   await start();const win=await completeLevel();
   assert.equal(win.profile.bestLevels['vesper-01'].medal,'gold');
-  await page.reload();await page.waitForFunction(()=>window.Lanternfall);await step();
+  await page.reload();await page.waitForFunction(()=>window.Prismfall);await step();
   assert.equal((await snap()).profile.bestLevels['vesper-01'].medal,'gold');
   await page.click('#select-open');
   assert.equal(await page.locator('[data-level="vesper-01"] .medal.gold').count(),1);
   await page.screenshot({path:'artifacts/depth-medal-select.png'});
   // Exercise the same completion/save path with localStorage denied.
-  await page.goto(base+'?level=vesper-01&storage=session');await page.waitForFunction(()=>window.Lanternfall);await step();await start();
+  await page.goto(base+'?level=vesper-01&storage=session');await page.waitForFunction(()=>window.Prismfall);await step();await start();
   await completeLevel();
-  await page.reload();await page.waitForFunction(()=>window.Lanternfall);await step();
+  await page.reload();await page.waitForFunction(()=>window.Prismfall);await step();
   assert.equal((await snap()).profile.bestLevels['vesper-01'].medal,'gold');
   assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('lanternfall-profile')).bestLevels['vesper-01'].medal),'gold');
   const fuel=[];
@@ -148,11 +148,11 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
       p.upgrades={capacity:2,radius:2,magnet:2};localStorage.setItem('lanternfall-profile',JSON.stringify(p));
       sessionStorage.setItem('lanternfall-continue-run','1');
     });
-    await page.reload();await page.waitForFunction(()=>window.Lanternfall);await step();await start();
+    await page.reload();await page.waitForFunction(()=>window.Prismfall);await step();await start();
     assert.equal((await snap()).effects.capacity,150);
     const done=await completeLevel();
     assert.equal(done.lives,3);assert.ok(done.fuel>0,id+' must never die on fuel');
-    const d=await page.evaluate(()=>Lanternfall.levelData());
+    const d=await page.evaluate(()=>Prismfall.levelData());
     assert.equal(done.collected,d.fireflies.length,id+' clean route collects every refill');
     if(d.gauntlet)assert.ok(d.gauntlet.fireflies.every(i=>done.fireflies[i].taken&&!done.fireflies[i].locked));
     fuel.push({id,fuel:done.fuel,elapsed:done.elapsed,lives:done.lives});console.log('Fuel',fuel.at(-1));

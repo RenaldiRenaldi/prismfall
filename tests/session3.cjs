@@ -22,12 +22,12 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
     window.__advance=(ms=50)=>{time+=ms;const batch=callbacks;callbacks=[];batch.forEach(fn=>fn(time))};
   });
   const step=async(n=1,ms=50)=>{for(let i=0;i<n;i++)await page.evaluate(ms=>__advance(ms),ms)};
-  const snap=()=>page.evaluate(()=>Lanternfall.snapshot());
-  const aim=async(x,y)=>{const p=await page.evaluate(([x,y])=>Lanternfall.project(x,y),[x,y]);await page.mouse.move(p.x,p.y)};
+  const snap=()=>page.evaluate(()=>Prismfall.snapshot());
+  const aim=async(x,y)=>{const p=await page.evaluate(([x,y])=>Prismfall.project(x,y),[x,y]);await page.mouse.move(p.x,p.y)};
   const openLevel=async(id)=>{
     const url=new URL(base);url.searchParams.set('level',id);await page.goto(url.href);
-    await page.waitForFunction(()=>window.Lanternfall);await step();
-    await page.waitForFunction(()=>window.Lanternfall.snapshot().render.calls>0);
+    await page.waitForFunction(()=>window.Prismfall);await step();
+    await page.waitForFunction(()=>window.Prismfall.snapshot().render.calls>0);
   };
   const start=async()=>{
     if((await snap()).state==='title'){await page.click('#primary');await step()}
@@ -37,7 +37,7 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
     // Navigation auto-starts gameplay while this test owns RAF. Render the
     // destination camera before projecting aim points or checking visibility.
     await step();
-    const data=await page.evaluate(()=>Lanternfall.levelData());
+    const data=await page.evaluate(()=>Prismfall.levelData());
     // Session 4a authors the upper branch first; lower stones are an alternate
     // route, exercised independently by depth.cjs, not successive landings.
     const route=data.platforms.filter(p=>p.route!=="lower");
@@ -48,7 +48,7 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
       if(s.state==='complete'){await page.keyboard.up('Space');await page.keyboard.up('KeyD');return s}
       assert.equal(s.state,'playing','unexpected state '+s.state+' at '+data.id+' island '+current);
       if(data.world==='SOLENNE'&&frame%20===0){
-        const tower=await page.evaluate(g=>[Lanternfall.project(g.x,g.y),Lanternfall.project(g.x,g.y+6.1)],data.goal);
+        const tower=await page.evaluate(g=>[Prismfall.project(g.x,g.y),Prismfall.project(g.x,g.y+6.1)],data.goal);
         assert.ok(tower.every(p=>p.x>0&&p.x<1024&&p.y>0&&p.y<640),'SOLENNE lighthouse stays on screen');
       }
       const p=route[Math.min(current,route.length-1)];
@@ -112,15 +112,15 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
     window.__advance=(ms=50)=>{time+=ms;const batch=callbacks;callbacks=[];batch.forEach(fn=>fn(time))};
   });
   const u=new URL(base);u.searchParams.set('level','vesper-01');await fallback.goto(u.href);
-  await fallback.waitForFunction(()=>window.Lanternfall);await fallback.evaluate(()=>__advance(50));
-  await fallback.waitForFunction(()=>window.Lanternfall.snapshot().render.calls>0);await fallback.click('#primary');
+  await fallback.waitForFunction(()=>window.Prismfall);await fallback.evaluate(()=>__advance(50));
+  await fallback.waitForFunction(()=>window.Prismfall.snapshot().render.calls>0);await fallback.click('#primary');
   const savedProfile=await fallback.evaluate(()=>sessionStorage.getItem('lanternfall-profile'));
   assert.ok(savedProfile);
-  assert.equal((await fallback.evaluate(()=>Lanternfall.snapshot())).state,'playing');
+  assert.equal((await fallback.evaluate(()=>Prismfall.snapshot())).state,'playing');
   await fallback.reload();
-  await fallback.waitForFunction(()=>window.Lanternfall);await fallback.evaluate(()=>__advance(50));
-  await fallback.waitForFunction(()=>window.Lanternfall.snapshot().render.calls>0);
-  assert.ok((await fallback.evaluate(()=>Lanternfall.snapshot().profile.unlocked)).includes('vesper-01'));
+  await fallback.waitForFunction(()=>window.Prismfall);await fallback.evaluate(()=>__advance(50));
+  await fallback.waitForFunction(()=>window.Prismfall.snapshot().render.calls>0);
+  assert.ok((await fallback.evaluate(()=>Prismfall.snapshot().profile.unlocked)).includes('vesper-01'));
   assert.deepEqual(fallbackErrors,[]);await fallbackContext.close();
   console.log('Passed storage fallback');
 
@@ -132,12 +132,12 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
     window.__advance=(ms=50)=>{time+=ms;const b=callbacks;callbacks=[];b.forEach(fn=>fn(time))};
   });
   const hs=async(n=1)=>{for(let i=0;i<n;i++)await hazardPage.evaluate(()=>__advance(50))};
-  const hSnap=()=>hazardPage.evaluate(()=>Lanternfall.snapshot());
-  const hAim=async(x,y)=>{const p=await hazardPage.evaluate(([x,y])=>Lanternfall.project(x,y),[x,y]);await hazardPage.mouse.move(p.x,p.y)};
+  const hSnap=()=>hazardPage.evaluate(()=>Prismfall.snapshot());
+  const hAim=async(x,y)=>{const p=await hazardPage.evaluate(([x,y])=>Prismfall.project(x,y),[x,y]);await hazardPage.mouse.move(p.x,p.y)};
   const hu=new URL(base);hu.searchParams.set('level','solenne04');await hazardPage.goto(hu.href);
-  await hazardPage.waitForFunction(()=>window.Lanternfall);await hs();
-  await hazardPage.waitForFunction(()=>window.Lanternfall.snapshot().render.calls>0);await hazardPage.click('#primary');await hs();
-  const hData=await hazardPage.evaluate(()=>Lanternfall.levelData());
+  await hazardPage.waitForFunction(()=>window.Prismfall);await hs();
+  await hazardPage.waitForFunction(()=>window.Prismfall.snapshot().render.calls>0);await hazardPage.click('#primary');await hs();
+  const hData=await hazardPage.evaluate(()=>Prismfall.levelData());
   let c=0,j=false;await hazardPage.keyboard.down('KeyD');
   for(let frame=0;c<2&&frame<300;frame++){
     const a=await hSnap(),p=hData.platforms[c],n=hData.platforms[c+1];await hAim(a.player.x+5,a.player.y+.1);
@@ -156,9 +156,9 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
   console.log('Passed crumble hold, shader fade and collision removal');
 
   const wu=new URL(base);wu.searchParams.set('level','ember02');await hazardPage.goto(wu.href);
-  await hazardPage.waitForFunction(()=>window.Lanternfall);await hs();
-  await hazardPage.waitForFunction(()=>window.Lanternfall.snapshot().render.calls>0);await hazardPage.click('#primary');await hs();
-  const wd=await hazardPage.evaluate(()=>Lanternfall.levelData());
+  await hazardPage.waitForFunction(()=>window.Prismfall);await hs();
+  await hazardPage.waitForFunction(()=>window.Prismfall.snapshot().render.calls>0);await hazardPage.click('#primary');await hs();
+  const wd=await hazardPage.evaluate(()=>Prismfall.levelData());
   let wi=0,wj=false,wsw=false;await hazardPage.keyboard.down('KeyD');
   for(let frame=0;wi<4&&frame<600;frame++){
     const a=await hSnap(),p=wd.platforms[wi],n=wd.platforms[wi+1];await hAim(a.player.x+5,a.player.y+.1);
@@ -192,9 +192,9 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
       await route.fulfill({contentType:'application/javascript',body:'window.LANTERN_LEVELS='+JSON.stringify(levels)+';'});
     });
     const u=new URL(base);u.searchParams.set('level','vesper04');await hazardPage.goto(u.href);
-    await hazardPage.waitForFunction(()=>window.Lanternfall);await hs();
-    await hazardPage.waitForFunction(()=>window.Lanternfall.snapshot().render.calls>0);await hazardPage.click('#primary');await hs();
-    let a=await hSnap();const d=await hazardPage.evaluate(()=>Lanternfall.levelData());
+    await hazardPage.waitForFunction(()=>window.Prismfall);await hs();
+    await hazardPage.waitForFunction(()=>window.Prismfall.snapshot().render.calls>0);await hazardPage.click('#primary');await hs();
+    let a=await hSnap();const d=await hazardPage.evaluate(()=>Prismfall.levelData());
     let index=0,jumping=false;await hazardPage.keyboard.down('KeyD');
     for(let frame=0;index<2&&frame<300;frame++){
       a=await hSnap();assert.equal(a.state,'playing','wind approach must remain alive');
@@ -240,7 +240,7 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
     assert.equal(done.state,'complete');
     assert.ok(done.fuel>0,id+' must finish with fuel remaining: '+done.fuel);
     assert.equal(done.lives,s.lives,id+' clean crossing must retain lives');
-    assert.equal(done.collected,await page.evaluate(()=>Lanternfall.levelData().fireflies.length),id+' all fireflies');
+    assert.equal(done.collected,await page.evaluate(()=>Prismfall.levelData().fireflies.length),id+' all fireflies');
     console.log('Completed',id,done.collected,done.fuel.toFixed(2));
     all.push({id,fuel:+done.fuel.toFixed(2),fireflies:done.collected,elapsed:+done.elapsed.toFixed(2),render:done.render});
     if(i===0)assert.equal(done.profile.bestWorlds.VESPER,undefined,'one crossing cannot establish a world record');
@@ -275,9 +275,9 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
         // legitimate screen and still guards against real bloat.
         assert.ok(render.triangles>=1000&&render.triangles<=3200,JSON.stringify(render));
         await page.click('#next-world');
-        await page.waitForFunction(()=>window.Lanternfall?.snapshot().state==='title');
+        await page.waitForFunction(()=>window.Prismfall?.snapshot().state==='title');
         await page.click('#leaderboard-open');await screenshotPair('leaderboard');
-        const records=await page.evaluate(()=>Lanternfall.snapshot().profile);
+        const records=await page.evaluate(()=>Prismfall.snapshot().profile);
         assert.ok(records.bestWorlds.VESPER.bestScore>0&&records.bestWorlds.EMBER.bestScore>0&&records.bestWorlds.SOLENNE.bestScore>0);
         assert.ok(records.bestTotal.bestScore>0);
         assert.equal(records.bestTotal.bestScore,all.reduce((sum,l)=>sum+1500+100*l.fireflies,0));

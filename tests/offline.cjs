@@ -39,13 +39,13 @@ const assert = require("node:assert/strict");
     ).href,
   );
   await page.waitForFunction(
-    () => window.Lanternfall?.snapshot().render.calls > 0,
+    () => window.Prismfall?.snapshot().render.calls > 0,
   );
   const startup = Date.now() - start;
   assert.ok(startup < 10000, `first frame must render within 10 seconds (measured ${startup} ms)`);
   const firstFrameMemory = await page.evaluate(() => ({
     jsHeapBytes: performance.memory?.usedJSHeapSize ?? null,
-    renderer: Lanternfall.snapshot().render,
+    renderer: Prismfall.snapshot().render,
   }));
   assert.ok(firstFrameMemory.jsHeapBytes < 50 * 1024 * 1024, "first-frame JS heap must remain below 50 MB");
   await page.screenshot({ path: "artifacts/keeper-beam-offline-title.png" });
@@ -57,7 +57,7 @@ const assert = require("node:assert/strict");
   await page.waitForTimeout(150);
   await page.keyboard.up("Space");
   await page.keyboard.up("KeyD");
-  const s = await page.evaluate(() => Lanternfall.snapshot());
+  const s = await page.evaluate(() => Prismfall.snapshot());
   assert.equal(s.state, "playing");
   assert.ok(s.player.x > 0);
   assert.ok(s.player.y > 0);
@@ -69,21 +69,21 @@ const assert = require("node:assert/strict");
   assert.equal(audio.state, "running");
   assert.ok(audio.oscillators >= 3);
   await page.keyboard.press("KeyQ");
-  assert.equal((await page.evaluate(() => Lanternfall.snapshot())).lanternColor, "teal");
-  await page.waitForFunction(() => Lanternfall.snapshot().switchCooldown <= 0);
+  assert.equal((await page.evaluate(() => Prismfall.snapshot())).lanternColor, "teal");
+  await page.waitForFunction(() => Prismfall.snapshot().switchCooldown <= 0);
   await page.keyboard.press("Digit3");
-  assert.equal((await page.evaluate(() => Lanternfall.snapshot())).lanternColor, "rose");
+  assert.equal((await page.evaluate(() => Prismfall.snapshot())).lanternColor, "rose");
   await page.waitForFunction(() => document.getElementById("lantern-color").textContent === "ROSE");
   assert.equal(await page.locator("#lantern-color").textContent(), "ROSE");
   // Both packed levels and generated sign textures must also load without HTTP.
   const ember = new URL(page.url()); ember.searchParams.set("level", "ember01");
   await page.goto(ember.href);
-  await page.waitForFunction(() => window.Lanternfall?.snapshot().render.calls > 0);
+  await page.waitForFunction(() => window.Prismfall?.snapshot().render.calls > 0);
   await page.click("#primary");
   await page.keyboard.press("KeyQ");
   await page.waitForTimeout(50);
-  assert.equal((await page.evaluate(() => Lanternfall.snapshot())).level, "ember01");
-  assert.equal((await page.evaluate(() => Lanternfall.snapshot())).lanternColor, "teal");
+  assert.equal((await page.evaluate(() => Prismfall.snapshot())).level, "ember01");
+  assert.equal((await page.evaluate(() => Prismfall.snapshot())).lanternColor, "teal");
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.waitForTimeout(100);
   await page.screenshot({ path: "artifacts/keeper-beam-offline-1080p.png" });
@@ -96,7 +96,7 @@ const assert = require("node:assert/strict");
         firstFrameMemory,
         realTimeMovement: s.player,
         offlineColorSwitching: true,
-        emberRenderer: await page.evaluate(() => Lanternfall.snapshot().render),
+        emberRenderer: await page.evaluate(() => Prismfall.snapshot().render),
         webAudio: audio,
         errors,
         networkRequests: requests,

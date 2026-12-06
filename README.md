@@ -1,4 +1,4 @@
-# LANTERNFALL
+# PRISMFALL
 
 **LIGHT IS THE PATH.** A side-view, low-poly platformer about carrying a small
 light across a drowned archipelago. Stone exists only inside your lantern’s
@@ -46,7 +46,7 @@ build is also retained as requested. All meshes, effects, and sounds are procedu
 Level authoring: [levels/README.md](levels/README.md). Run
 `python3 tools/pack-levels.py` only after changing JSON content. Physics runs at
 120 Hz with 140 ms coyote time and input buffering. Browser QA uses read-only
-`Lanternfall.snapshot()` / `project()` inspection; no gameplay cheat interface.
+`Prismfall.snapshot()` / `project()` inspection; no gameplay cheat interface.
 
 See [BUILD-LOG.md](BUILD-LOG.md) for verification and remaining work.
 

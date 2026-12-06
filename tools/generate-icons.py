@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Lanternfall's install icons using only Pillow and procedural shapes."""
+"""Generate Prismfall's install icons using only Pillow and procedural shapes."""
 
 from pathlib import Path
 

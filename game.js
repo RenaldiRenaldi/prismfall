@@ -1,4 +1,4 @@
-/* LANTERNFALL — original jam implementation. World units: player feet, platform tops. */
+/* PRISMFALL — original jam implementation. World units: player feet, platform tops. */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -92,7 +92,7 @@
   } catch (e) {
     $("error").hidden = false;
     $("error").textContent =
-      "LANTERNFALL needs WebGL. Please enable hardware acceleration and reopen the game.";
+      "PRISMFALL needs WebGL. Please enable hardware acceleration and reopen the game.";
     return;
   }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
@@ -1077,7 +1077,7 @@
     const info = {
       title: [
         "A NIGHTFALL PLATFORMER",
-        "LANTERN<span>FALL</span>",
+        "PRISM<span>FALL</span>",
         "LIGHT IS THE PATH",
         "The sea took the roads.<br>Carry their light back to the lighthouse.",
         "Enter the night",
@@ -1633,7 +1633,7 @@
   }
   requestAnimationFrame(frame);
   // Read-only snapshots for reproducible browser QA. No gameplay state writes.
-  window.Lanternfall = {
+  window.Prismfall = {
     medalFor,
     snapshot: () => ({
       state,

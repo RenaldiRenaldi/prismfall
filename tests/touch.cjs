@@ -32,7 +32,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8000';
   const step = async (n = 1, ms = 50) => {
     for (let i = 0; i < n; i++) await page.evaluate(ms => __advance(ms), ms);
   };
-  const snap = () => page.evaluate(() => Lanternfall.snapshot());
+  const snap = () => page.evaluate(() => Prismfall.snapshot());
   const point = async selector => page.locator(selector).evaluate(el => {
     const r = el.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
   });
@@ -52,7 +52,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8000';
   };
   const open = async () => {
     await page.goto(base);
-    await page.waitForFunction(() => window.Lanternfall);
+    await page.waitForFunction(() => window.Prismfall);
     await step();
     assert.equal(await page.locator('body').evaluate(el => el.classList.contains('touch')), true,
       'coarse-pointer context adds touch mode');
@@ -144,7 +144,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8000';
 
   await open(); await start();
   const colorStart = await snap();
-  const drainRate = (await page.evaluate(() => Lanternfall.levelData())).fuel.drain;
+  const drainRate = (await page.evaluate(() => Prismfall.levelData())).fuel.drain;
   await tap('#touch-colour'); await step();
   assert.equal((await snap()).lanternColor, 'teal');
   assert.equal((await page.locator('#lantern-color').textContent()).trim(), 'TEAL');
@@ -213,12 +213,12 @@ const base = process.argv[2] || 'http://127.0.0.1:8000';
     window.requestAnimationFrame=fn=>callbacks.push(fn);
     window.__advance=(ms=50)=>{time+=ms;const batch=callbacks;callbacks=[];batch.forEach(fn=>fn(time));};
   });
-  await desktop.goto(base); await desktop.waitForFunction(()=>window.Lanternfall); await desktop.evaluate(()=>__advance());
+  await desktop.goto(base); await desktop.waitForFunction(()=>window.Prismfall); await desktop.evaluate(()=>__advance());
   assert.equal(await desktop.locator('body').evaluate(el=>el.classList.contains('touch')),false);
   assert.equal(await desktop.locator('#touch-controls').isVisible(),false,'touch buttons stay hidden on desktop');
   await desktop.screenshot({ path: 'artifacts/touch-play-1024.png' });
   await desktop.click('#primary'); await desktop.evaluate(()=>__advance());
-  assert.equal((await desktop.evaluate(()=>Lanternfall.snapshot())).state,'playing');
+  assert.equal((await desktop.evaluate(()=>Prismfall.snapshot())).state,'playing');
   assert.equal(await desktop.locator('#touch-controls').isVisible(),false);
   assert.deepEqual(errors, []);
   console.log('Passed desktop 1024x640: controls hidden and keyboard/mouse mode remains active');
