@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opengame.io/schema/opengame.json",
+  "title": "PRISMFALL",
+  "tagline": "auto",
+  "description": "Only the right colour of light makes the right stone solid. Guide Rey, the lighthouse keeper, across 24 levels of colour-locked stone — gold, teal and rose light reveal the path. Feed the lantern with fireflies and outrun the dark.",
+  "genre": "platformer",
+  "kind": "game",
+  "controls": "auto",
+  "players": {
+    "mode": "single"
+  }
+}

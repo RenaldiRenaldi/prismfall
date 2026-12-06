@@ -1,0 +1,6 @@
+artifacts/
+tests/
+tools/
+verify-pages-live.cjs
+BUILD-LOG.md
+ANCHOR.md
