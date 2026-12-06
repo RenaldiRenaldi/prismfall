@@ -1,0 +1,610 @@
+Passed storage fallback
+Passed crumble hold, shader fade and collision removal
+Passed wisp 15-LIGHT damage, knockback and immunity
+Passed identical-layout wind comparison {"control":{"launch":10.935972222222214,"start":11.225972222222216,"end":13.83597222222224,"wind":0},"wind":{"launch":10.935972222222214,"start":11.262430555555547,"end":14.481722222222194,"wind":1}}
+Screen render world-select { calls: 161, triangles: 2052 }
+Completed vesper-01 8 95.68
+Continue vesper-01 => vesper02
+Completed vesper02 5 96.00
+Continue vesper02 => vesper03
+Completed vesper03 5 96.05
+Continue vesper03 => vesper04
+Completed vesper04 5 96.13
+Continue vesper04 => vesper05
+Completed vesper05 5 96.27
+Continue vesper05 => vesper06
+Completed vesper06 5 95.97
+Continue vesper06 => vesper07
+Completed vesper07 5 96.27
+Continue vesper07 => vesper08
+Completed vesper08 5 95.97
+Screen render shop { calls: 128, triangles: 1930 }
+Completed ember01 4 145.33
+Continue ember01 => ember02
+Completed ember02 5 145.39
+Continue ember02 => ember03
+Completed ember03 5 145.33
+Continue ember03 => ember04
+Completed ember04 5 145.52
+Continue ember04 => ember05
+Completed ember05 5 145.47
+Continue ember05 => ember06
+Completed ember06 5 145.44
+Continue ember06 => ember07
+Completed ember07 5 145.28
+Continue ember07 => ember08
+Completed ember08 5 145.33
+Completed solenne01 5 138.30
+Continue solenne01 => solenne02
+Completed solenne02 5 122.85
+Continue solenne02 => solenne03
+Completed solenne03 5 144.34
+Continue solenne03 => solenne04
+Completed solenne04 5 122.55
+Continue solenne04 => solenne05
+Completed solenne05 5 138.53
+Continue solenne05 => solenne06
+Completed solenne06 5 138.38
+Continue solenne06 => solenne07
+Completed solenne07 4 134.93
+Continue solenne07 => solenne08
+Completed solenne08 4 135.08
+Screen render leaderboard { calls: 174, triangles: 2752 }
+PASS: campaign, hazards, economy, persistence, records {
+  "levels": 24,
+  "cleanRuns": [
+    {
+      "id": "vesper-01",
+      "fuel": 95.68,
+      "fireflies": 8,
+      "elapsed": 9.62,
+      "render": {
+        "calls": 131,
+        "triangles": 1990
+      }
+    },
+    {
+      "id": "vesper02",
+      "fuel": 96,
+      "fireflies": 5,
+      "elapsed": 6.25,
+      "render": {
+        "calls": 137,
+        "triangles": 2026
+      }
+    },
+    {
+      "id": "vesper03",
+      "fuel": 96.05,
+      "fireflies": 5,
+      "elapsed": 6.19,
+      "render": {
+        "calls": 137,
+        "triangles": 2026
+      }
+    },
+    {
+      "id": "vesper04",
+      "fuel": 96.13,
+      "fireflies": 5,
+      "elapsed": 6.3,
+      "render": {
+        "calls": 155,
+        "triangles": 2222
+      }
+    },
+    {
+      "id": "vesper05",
+      "fuel": 96.27,
+      "fireflies": 5,
+      "elapsed": 6.52,
+      "render": {
+        "calls": 155,
+        "triangles": 2222
+      }
+    },
+    {
+      "id": "vesper06",
+      "fuel": 95.97,
+      "fireflies": 5,
+      "elapsed": 6.27,
+      "render": {
+        "calls": 154,
+        "triangles": 2210
+      }
+    },
+    {
+      "id": "vesper07",
+      "fuel": 96.27,
+      "fireflies": 5,
+      "elapsed": 6.53,
+      "render": {
+        "calls": 155,
+        "triangles": 2222
+      }
+    },
+    {
+      "id": "vesper08",
+      "fuel": 95.97,
+      "fireflies": 5,
+      "elapsed": 6.24,
+      "render": {
+        "calls": 155,
+        "triangles": 2222
+      }
+    },
+    {
+      "id": "ember01",
+      "fuel": 145.33,
+      "fireflies": 4,
+      "elapsed": 5.46,
+      "render": {
+        "calls": 133,
+        "triangles": 1972
+      }
+    },
+    {
+      "id": "ember02",
+      "fuel": 145.39,
+      "fireflies": 5,
+      "elapsed": 6.27,
+      "render": {
+        "calls": 145,
+        "triangles": 2386
+      }
+    },
+    {
+      "id": "ember03",
+      "fuel": 145.33,
+      "fireflies": 5,
+      "elapsed": 6.23,
+      "render": {
+        "calls": 145,
+        "triangles": 2386
+      }
+    },
+    {
+      "id": "ember04",
+      "fuel": 145.52,
+      "fireflies": 5,
+      "elapsed": 6.49,
+      "render": {
+        "calls": 145,
+        "triangles": 2386
+      }
+    },
+    {
+      "id": "ember05",
+      "fuel": 145.47,
+      "fireflies": 5,
+      "elapsed": 6.24,
+      "render": {
+        "calls": 163,
+        "triangles": 2582
+      }
+    },
+    {
+      "id": "ember06",
+      "fuel": 145.44,
+      "fireflies": 5,
+      "elapsed": 6.43,
+      "render": {
+        "calls": 169,
+        "triangles": 2650
+      }
+    },
+    {
+      "id": "ember07",
+      "fuel": 145.28,
+      "fireflies": 5,
+      "elapsed": 6.27,
+      "render": {
+        "calls": 164,
+        "triangles": 2592
+      }
+    },
+    {
+      "id": "ember08",
+      "fuel": 145.33,
+      "fireflies": 5,
+      "elapsed": 6.25,
+      "render": {
+        "calls": 164,
+        "triangles": 2592
+      }
+    },
+    {
+      "id": "solenne01",
+      "fuel": 138.3,
+      "fireflies": 5,
+      "elapsed": 7.35,
+      "render": {
+        "calls": 184,
+        "triangles": 2924
+      }
+    },
+    {
+      "id": "solenne02",
+      "fuel": 122.85,
+      "fireflies": 5,
+      "elapsed": 7.33,
+      "render": {
+        "calls": 202,
+        "triangles": 3120
+      }
+    },
+    {
+      "id": "solenne03",
+      "fuel": 144.34,
+      "fireflies": 5,
+      "elapsed": 7.23,
+      "render": {
+        "calls": 190,
+        "triangles": 2992
+      }
+    },
+    {
+      "id": "solenne04",
+      "fuel": 122.55,
+      "fireflies": 5,
+      "elapsed": 7.52,
+      "render": {
+        "calls": 183,
+        "triangles": 2910
+      }
+    },
+    {
+      "id": "solenne05",
+      "fuel": 138.53,
+      "fireflies": 5,
+      "elapsed": 7.18,
+      "render": {
+        "calls": 204,
+        "triangles": 3130
+      }
+    },
+    {
+      "id": "solenne06",
+      "fuel": 138.38,
+      "fireflies": 5,
+      "elapsed": 7.27,
+      "render": {
+        "calls": 180,
+        "triangles": 2876
+      }
+    },
+    {
+      "id": "solenne07",
+      "fuel": 134.93,
+      "fireflies": 4,
+      "elapsed": 7.16,
+      "render": {
+        "calls": 204,
+        "triangles": 3140
+      }
+    },
+    {
+      "id": "solenne08",
+      "fuel": 135.08,
+      "fireflies": 4,
+      "elapsed": 7.12,
+      "render": {
+        "calls": 200,
+        "triangles": 3086
+      }
+    }
+  ],
+  "worldShares": {
+    "VESPER": {
+      "levels": 8,
+      "colored": 0,
+      "platforms": 59,
+      "share": 0
+    },
+    "EMBER": {
+      "levels": 8,
+      "colored": 19,
+      "platforms": 57,
+      "share": 33.3
+    },
+    "SOLENNE": {
+      "levels": 8,
+      "colored": 30,
+      "platforms": 70,
+      "share": 42.9
+    }
+  },
+  "shopBanks": [
+    43,
+    40,
+    66
+  ],
+  "fallbackStorage": true,
+  "crumble": true,
+  "wispHit": {
+    "state": "playing",
+    "level": "ember02",
+    "world": "EMBER",
+    "upgrades": {
+      "capacity": 0,
+      "radius": 0,
+      "magnet": 0
+    },
+    "effects": {
+      "capacity": 100,
+      "radius": 3.8,
+      "magnet": 0.85
+    },
+    "bank": 4,
+    "profile": {
+      "unlocked": [
+        "vesper-01"
+      ],
+      "bank": 4,
+      "banked": [
+        "ember02:0",
+        "ember02:1",
+        "ember02:2",
+        "ember02:3"
+      ],
+      "upgrades": {
+        "capacity": 0,
+        "radius": 0,
+        "magnet": 0
+      },
+      "autoAdvance": false,
+      "muted": false,
+      "bestLevels": {},
+      "bestWorlds": {},
+      "bestTotal": {
+        "bestTime": null,
+        "bestScore": 0
+      },
+      "runWorlds": {},
+      "runLevels": {},
+      "runTime": 0,
+      "runScore": 0
+    },
+    "hazards": {
+      "birds": [],
+      "wisps": [
+        {
+          "x": 21.720852030534807,
+          "y": 4.380550636820132,
+          "invulnerable": 1
+        }
+      ],
+      "winds": [],
+      "crumble": [
+        {
+          "index": 0,
+          "time": 0,
+          "crumbled": false,
+          "alpha": 1
+        },
+        {
+          "index": 1,
+          "time": 0,
+          "crumbled": false,
+          "alpha": 1
+        },
+        {
+          "index": 2,
+          "time": 0,
+          "crumbled": false,
+          "alpha": 1
+        },
+        {
+          "index": 3,
+          "time": 0,
+          "crumbled": false,
+          "alpha": 1
+        },
+        {
+          "index": 4,
+          "time": 0,
+          "crumbled": false,
+          "alpha": 1
+        },
+        {
+          "index": 5,
+          "time": 0,
+          "crumbled": false,
+          "alpha": 1
+        },
+        {
+          "index": 6,
+          "time": 0,
+          "crumbled": false,
+          "alpha": 1
+        }
+      ]
+    },
+    "lanternColor": "teal",
+    "switchCooldown": 0,
+    "solid": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "fireflies": [
+      {
+        "taken": true,
+        "locked": false
+      },
+      {
+        "taken": true,
+        "locked": true
+      },
+      {
+        "taken": true,
+        "locked": false
+      },
+      {
+        "taken": true,
+        "locked": false
+      },
+      {
+        "taken": false,
+        "locked": false
+      }
+    ],
+    "player": {
+      "x": 21.350972222222108,
+      "y": 2.9300000000000006,
+      "vx": -5.2,
+      "vy": 4.200000000000002,
+      "grounded": false,
+      "coyote": 0,
+      "buffer": 0,
+      "facing": 1,
+      "landSquash": 0
+    },
+    "fuel": 83.79999999999981,
+    "elapsed": 4.475000000000012,
+    "collected": 4,
+    "lives": 3,
+    "lit": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "pool": {
+      "x": 23.914745025937954,
+      "y": 2.704358400321407
+    },
+    "camera": {
+      "x": 24.004142615674315,
+      "y": 2.5302999355699205
+    },
+    "light": {
+      "beamTint": 60866,
+      "sourceTint": 60866,
+      "rimTint": 60866,
+      "lanternPosition": [
+        22.05728869866002,
+        4.024687708784124,
+        0.051744519992906635
+      ],
+      "beamOrigin": [
+        22.057289123535156,
+        4.024687618017197,
+        0.05174452066421509
+      ]
+    },
+    "sky": {
+      "milkyStars": 580,
+      "heroStars": 52,
+      "veils": [
+        {
+          "x": -0.13771186394086252,
+          "alpha": 0.115
+        },
+        {
+          "x": 0.1750127039519863,
+          "alpha": 0.055
+        }
+      ],
+      "clouds": [
+        {
+          "x": -0.7029882551253986,
+          "y": 0.35,
+          "depth": 0
+        },
+        {
+          "x": 0.09461328249971795,
+          "y": 0.3,
+          "depth": -0.002
+        },
+        {
+          "x": 0.7164454032046272,
+          "y": 0.38,
+          "depth": -0.004
+        }
+      ],
+      "exclusions": [
+        [
+          0.02734375,
+          0.853125,
+          0.258331298828125,
+          0.965625
+        ],
+        [
+          0.40460205078125,
+          0.81875,
+          0.65460205078125,
+          0.965625
+        ],
+        [
+          0.8008575439453125,
+          0.8890625,
+          0.97265625,
+          0.965625
+        ],
+        [
+          0.8802642822265625,
+          0.8015625,
+          0.974609375,
+          0.86875
+        ]
+      ],
+      "moonRadius": 1.35,
+      "haloRadii": [
+        5.4,
+        3.5,
+        2.1
+      ],
+      "clock": 4.405099999999965
+    },
+    "render": {
+      "calls": 147,
+      "triangles": 2194
+    }
+  },
+  "wind": {
+    "control": {
+      "launch": 10.935972222222214,
+      "start": 11.225972222222216,
+      "end": 13.83597222222224,
+      "wind": 0
+    },
+    "wind": {
+      "launch": 10.935972222222214,
+      "start": 11.262430555555547,
+      "end": 14.481722222222194,
+      "wind": 1
+    }
+  },
+  "leaderboard": true,
+  "upgradeTiers": true,
+  "screenRenders": {
+    "world-select": {
+      "calls": 161,
+      "triangles": 2052
+    },
+    "shop": {
+      "calls": 128,
+      "triangles": 1930
+    },
+    "solenne-play": {
+      "calls": 192,
+      "triangles": 3014
+    },
+    "leaderboard": {
+      "calls": 174,
+      "triangles": 2752
+    }
+  },
+  "render": {
+    "calls": 200,
+    "triangles": 3086
+  }
+}
