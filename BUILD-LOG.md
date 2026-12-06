@@ -891,3 +891,34 @@ publish/deploy/submit action was performed in this session.
   Rey's phone (steps in BUILD-LOG above).
 - All ten suites green: browser, prismatic, session3, touch, offline, sky,
   bird, pwa, depth, fps. vesper.json + ember01.json byte-identical.
+
+### Rename — LANTERNFALL → PRISMFALL (2026-12-06, Rey confirmed ~08:07 WIB)
+
+- Order: Rey confirmed the new name PRISMFALL (6 Dec ~08:07 WIB) — the old
+  name collided with a live rival entry "Lanternfall" on OpenGame.
+- Builder session 1 (01a248e8, launched ~08:09 WIB, gpt-6.1-sol) landed
+  d9519ff (in-game strings, PWA, tests) + b07a5b1 (sky fixture global) and
+  was killed by a VM restart ~09:01 WIB mid-suite-batch. 6/10 suites PASS at
+  that point (browser, prismatic, session3, touch, offline, sky).
+- Builder session 2 (01a24918, finish session, launched ~09:05 WIB) landed
+  53528bf (pwa.cjs identity/cache alignment: manifest name assertions
+  REY→PRISMFALL, cache lanternfall-v4-fps→prismfall-v1 — test-side only, no
+  assertion weakened) + 4a01ab6 (artifacts refresh) and was killed by a VM
+  restart ~10:53 WIB. No suite results survived in its log (its /tmp bird
+  log was wiped by the restart).
+- Coordinator finished in the foreground: bird, pwa, depth, fps re-run
+  sequentially — all PASS. All ten suites green.
+- Changes: index.html title "PRISMFALL — Vesper"; game.js header, WebGL
+  message, window.Prismfall global; README; manifest name/short_name
+  PRISMFALL; sw.js cache prismfall-v1 with cleanup deleting BOTH old
+  lanternfall-* and prismfall-* caches. Deliberately KEPT: localStorage /
+  sessionStorage keys lanternfall-* (progress is local, game not submitted)
+  and the sw.js cleanup filter's lanternfall-* prefix (needed to evict old
+  caches). Final grep: no other "lanternfall" in player-visible files.
+- GitHub repo renamed RenaldiRenaldi/lanternfall → RenaldiRenaldi/prismfall
+  (gh repo rename); remote updated; tip pushed. Pages:
+  https://renaldirenaldi.github.io/prismfall/ live (HTTP 200, title
+  PRISMFALL, zero Lanternfall strings in served HTML). Old Pages
+  https://renaldirenaldi.github.io/lanternfall/ returns 404 — expected,
+  accepted by Rey.
+- No gameplay / logic / level / balance change. No test weakened.
