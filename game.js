@@ -319,26 +319,33 @@
   const torso = joint(keeper, 0, .69, 0);
   box(.35, .64, .26, coat, 0, .31, 0, torso);
   box(.43, .17, .28, coat, 0, .54, 0, torso);
-  // Narrow front placket, two fastenings and a raised collar.
-  box(.025, .57, .028, dark, .155, .3, .143, torso);
-  for (const y of [.17, .39]) box(.10, .018, .025, dark, .14, y, .16, torso);
+  // Flat stitched details need no hidden box faces.
+  mesh(new T.PlaneGeometry(.025, .57), dark, .155, .3, .16, torso);
+  for (const y of [.17, .39]) mesh(new T.PlaneGeometry(.10, .018), dark, .14, y, .177, torso);
   box(.27, .12, .27, coat, 0, .65, 0, torso);
   const head = joint(torso, 0, .78, 0);
   // An open half-shell around the face, rather than a solid oversized hood.
-  const hoodGeometry = new T.SphereGeometry(.145, 8, 6, -Math.PI / 2, Math.PI);
+  const hoodGeometry = new T.SphereGeometry(.145, 4, 3, -Math.PI / 2, Math.PI);
   mesh(hoodGeometry, coat, -.025, .005, 0, head);
   box(.16, .21, .16, skin, .025, 0, .035, head);
-  box(.045, .055, .07, skin, .12, -.012, .055, head);
-  box(.13, .035, .035, dark, .035, .085, .126, head);
-  box(.035, .021, .014, dark, .074, .035, .121, head);
-  box(.014, .012, .008, eye, .082, .035, .131, head);
+  const nose = mesh(new T.TetrahedronGeometry(.045), skin, .12, -.012, .055, head);
+  nose.scale.set(.8, 1, 1);
+  mesh(new T.PlaneGeometry(.13, .035), dark, .035, .085, .145, head);
+  mesh(new T.PlaneGeometry(.035, .021), dark, .074, .035, .130, head);
+  mesh(new T.PlaneGeometry(.014, .012), eye, .082, .035, .140, head);
   const knees = [], legs = [-1, 1].map(side => {
     const hip = joint(keeper, side * .095, .70, side * .065);
     box(.115, .30, .145, dark, 0, -.15, 0, hip);
     const knee = joint(hip, 0, -.30, 0); knees.push(knee);
     box(.105, .27, .13, dark, 0, -.135, 0, knee);
-    box(.13, .13, .18, dark, .015, -.305, .015, knee);
-    box(.21, .075, .19, dark, .05, -.345, .025, knee);
+    // One closed boot profile replaces two overlapping boxes.
+    const bootShape = new T.Shape();
+    bootShape.moveTo(-.065, -.24); bootShape.lineTo(.065, -.24);
+    bootShape.lineTo(.065, -.30); bootShape.lineTo(.155, -.307);
+    bootShape.lineTo(.155, -.382); bootShape.lineTo(-.065, -.382);
+    bootShape.closePath();
+    mesh(new T.ExtrudeGeometry(bootShape, { depth: .19, bevelEnabled: false, steps: 1 }),
+      dark, 0, 0, -.07, knee);
     return hip;
   });
   const freeArm = joint(torso, -.17, .54, -.07);
@@ -351,7 +358,8 @@
   box(.30, .125, .15, coat, .25, -.17, 0, carryArm);
   box(.105, .11, .13, skin, .435, -.17, 0, carryArm);
   // Thumb curls down beside the handle. Hand, handle and lamp share a rig.
-  box(.035, .075, .045, skin, .47, -.205, .055, carryArm);
+  const thumb = mesh(new T.TetrahedronGeometry(.045), skin, .47, -.205, .055, carryArm);
+  thumb.scale.set(.5, 1, .6);
   const lantern = new T.Group();
   carryArm.add(lantern);
   lantern.position.set(.46, -.43, 0);
@@ -359,7 +367,7 @@
   box(.20, .30, .19, lanternMaterial, 0, 0, 0, lantern);
   box(.27, .055, .25, dark, 0, .18, 0, lantern);
   box(.26, .05, .24, dark, 0, -.18, 0, lantern);
-  mesh(new T.TorusGeometry(.10, .018, 4, 8), dark, 0, .25, 0, lantern);
+  mesh(new T.TorusGeometry(.10, .018, 3, 4), dark, 0, .25, 0, lantern);
 
   // Batch the small articulated pieces by material. Source joints remain the
   // rig, but only five merged surfaces draw, keeping the existing scene budget.
