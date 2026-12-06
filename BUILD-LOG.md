@@ -955,3 +955,8 @@ publish/deploy/submit action was performed in this session.
 ### Polish 1B — 3c Rey in the keeper's log (2026-12-06)
 - Verified the existing title names "REY, the lighthouse keeper". Final world log now reads "The final lamp burns steady; Rey has found the way home." Homecoming lore retained; no Wick reference.
 - All three requested implementation steps now committed separately. Final sequential ten-suite validation and reviewed motion evidence follow below.
+
+### Polish 1B — motion review checkpoint (2026-12-06)
+- Final tests/keeper.cjs PASS at 1024×640, 512×640 and 390×844. Reviewed all 22 sampled poses per size (4 idle, 6 walking, 12 jump) in artifacts/keeper-1b/poses-{1024,512,390}.jpg. Face, coat silhouette, two boots, step alternation, jump tuck/extension and fixed lantern grip read at all three sizes. These are ordered frame reviews, not human playback-at-speed approval.
+- Full-size key frames: artifacts/keeper-1b/{width}-idle-3.png, {width}-walk-2.png and {width}-jump-03.png. Recreate all captures with `node tests/keeper.cjs http://127.0.0.1:8000`, then `python3 tools/keeper-contact-sheets.py`.
+- Receipt artifacts/keeper-1b/receipt.json verifies served game.js matches disk and the entire fixed-step tick function is byte-identical to 8ca608d. All level files untouched. Ten-suite sequential run currently in progress; logs ../polish-1b-checks/final-*.log.

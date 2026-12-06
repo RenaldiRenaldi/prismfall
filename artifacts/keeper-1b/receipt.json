@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "bd2a29451c0a9e4afb4c49106b31555bf5c2c026",
+  "gameJsSha256": "55d5d7b8f29627102c3da601fd42a81b10efe5a48dec150335bb3d9e09b63075",
+  "servedMatchesDisk": true,
+  "fixedStepTickIdenticalTo": "8ca608d",
+  "motionReview": "22 sampled frames per viewport: 4 idle + 6 walk + 12 jump; read as ordered frames, not watched at speed",
+  "viewports": [
+    "1024x640",
+    "512x640",
+    "390x844"
+  ]
+}
