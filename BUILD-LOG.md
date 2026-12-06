@@ -940,3 +940,8 @@ publish/deploy/submit action was performed in this session.
 - Builders: session 01a24a55 (killed by VM restart ~13 min in; resumed; ended uncommitted after 2.9M tokens with a rollout-record error — bird rerun still going). Coordinator finished in the foreground: own-eyes screenshot review (title 1024px, teaser, hero shot, 390px pause) + bird/pwa/depth/fps reruns + commit/push.
 - Verified: ALL TEN suites green — browser, prismatic, session3, touch, offline, sky (builder fresh runs, exit 0, logs in polish-step2-checks/) + bird (24/24 clean campaign), pwa, depth, fps (coordinator foreground reruns, exit 0). No gameplay/logic/balance change beyond the teaser tags + sign positions.
 - Step 3 (keeper remodel + natural movement) NOT done — separate session (TASK-POLISH-1B.md) next.
+
+### Polish 1B — 3a human keeper remodel (2026-12-06)
+- Opened Rey's approved keeper reference before edits. Replaced cone coat and oversized hood with straight navy coat, shoulders/collar, open compact hood, warm visible face/eye, two longer jointed legs and separate boots. Visible hand/thumb grips the handle; lantern and grip share the carry-arm hierarchy.
+- Preserved colour-following cloth rim, lantern source, three-circle trail, world scale 1.22 and all simulation/collision/level/balance values. Small parts batch into five material surfaces to retain the existing scene draw budget. Previous keeper preserved in git history.
+- Validation at this checkpoint: JavaScript syntax passes; viewed 1024px gameplay capture artifacts/keeper-beam-play-gold.png. Full regression and motion/size review follow in 3b; browser regression currently running sequentially.

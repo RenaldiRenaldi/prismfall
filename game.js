@@ -304,38 +304,105 @@
       }`,
     });
   }
-  // Keeper: oversized hood, weatherproof coat, boots, and a carried lantern.
+  // Reference keeper: seven-head human proportions, an open hood, straight
+  // coat and a hand wrapped over the lantern handle. Render parts only;
+  // collision, player height and the 1.22 world scale stay independent.
   const keeper = new T.Group();
   scene.add(keeper);
-  const coat = cloth(0x080d1c),
-    gold = material(0xffffb7, { emissive: 0xffb522, emissiveIntensity: 0.9 }),
-    dark = cloth(0x030611),
-    skin = cloth(0x141a28);
-  mesh(new T.ConeGeometry(0.37, 0.85, 6), coat, 0, 0.7, 0, keeper);
-  mesh(
-    new T.IcosahedronGeometry(0.3, 0),
-    cloth(0x070b18),
-    0,
-    1.3,
-    0,
-    keeper,
-  );
-  box(0.26, 0.23, 0.1, skin, 0.07, 1.28, 0.24, keeper);
-  const legs = [
-    box(0.17, 0.38, 0.22, dark, -0.16, 0.2, 0, keeper),
-    box(0.17, 0.38, 0.22, dark, 0.16, 0.2, 0, keeper),
-  ];
-  const arm = box(0.5, 0.13, 0.15, coat, 0.35, 0.95, 0.06, keeper);
-  const coatAccent = cloth(0x101627);
-  box(0.3, 0.08, 0.2, coatAccent, 0, 0.78, 0.23, keeper);
+  const coat = cloth(0x10172a), dark = cloth(0x050914),
+    skin = new T.MeshBasicMaterial({ color: 0xd8a36a }),
+    eye = new T.MeshBasicMaterial({ color: 0xffe5a2 }),
+    gold = material(0xffffb7, { emissive: 0xffb522, emissiveIntensity: 0.9 });
+  function joint(parent, x, y, z) {
+    const g = new T.Group(); g.position.set(x, y, z); parent.add(g); return g;
+  }
+  const torso = joint(keeper, 0, .69, 0);
+  box(.35, .64, .26, coat, 0, .31, 0, torso);
+  box(.43, .17, .28, coat, 0, .54, 0, torso);
+  // Narrow front placket, two fastenings and a raised collar.
+  box(.025, .57, .028, dark, .155, .3, .143, torso);
+  for (const y of [.17, .39]) box(.10, .018, .025, dark, .14, y, .16, torso);
+  box(.27, .12, .27, coat, 0, .65, 0, torso);
+  const head = joint(torso, 0, .78, 0);
+  // An open half-shell around the face, rather than a solid oversized hood.
+  const hoodGeometry = new T.SphereGeometry(.145, 8, 6, Math.PI / 2, Math.PI);
+  mesh(hoodGeometry, coat, -.025, .005, 0, head);
+  box(.16, .21, .16, skin, .025, 0, .035, head);
+  box(.045, .055, .07, skin, .12, -.012, .055, head);
+  box(.13, .035, .035, dark, .035, .085, .126, head);
+  box(.035, .021, .014, dark, .074, .035, .121, head);
+  box(.014, .012, .008, eye, .082, .035, .131, head);
+  const knees = [], legs = [-1, 1].map(side => {
+    const hip = joint(keeper, side * .095, .70, side * .065);
+    box(.115, .30, .145, dark, 0, -.15, 0, hip);
+    const knee = joint(hip, 0, -.30, 0); knees.push(knee);
+    box(.105, .27, .13, dark, 0, -.135, 0, knee);
+    box(.13, .13, .18, dark, .015, -.305, .015, knee);
+    box(.21, .075, .19, dark, .05, -.345, .025, knee);
+    return hip;
+  });
+  const freeArm = joint(torso, -.17, .54, -.07);
+  box(.135, .28, .15, coat, 0, -.14, 0, freeArm);
+  box(.12, .24, .14, coat, .045, -.37, .01, freeArm);
+  box(.10, .12, .12, skin, .06, -.53, .01, freeArm);
+  const carryArm = joint(torso, .16, .54, .13);
+  const upperSleeve = box(.14, .30, .16, coat, .075, -.105, 0, carryArm);
+  upperSleeve.rotation.z = .62;
+  box(.30, .125, .15, coat, .25, -.17, 0, carryArm);
+  box(.105, .11, .13, skin, .435, -.17, 0, carryArm);
+  // Thumb curls down beside the handle. Hand, handle and lamp share a rig.
+  box(.035, .075, .045, skin, .47, -.205, .055, carryArm);
   const lantern = new T.Group();
-  keeper.add(lantern);
-  lantern.position.set(0.64, 0.85, 0.1);
+  carryArm.add(lantern);
+  lantern.position.set(.46, -.43, 0);
   const lanternMaterial = gold.clone();
-  box(0.2, 0.3, 0.19, lanternMaterial, 0, 0, 0, lantern);
-  box(0.27, 0.055, 0.25, dark, 0, 0.18, 0, lantern);
-  box(0.26, 0.05, 0.24, dark, 0, -0.18, 0, lantern);
-  mesh(new T.TorusGeometry(0.1, 0.02, 4, 8), dark, 0, 0.25, 0, lantern);
+  box(.20, .30, .19, lanternMaterial, 0, 0, 0, lantern);
+  box(.27, .055, .25, dark, 0, .18, 0, lantern);
+  box(.26, .05, .24, dark, 0, -.18, 0, lantern);
+  mesh(new T.TorusGeometry(.10, .018, 4, 8), dark, 0, .25, 0, lantern);
+
+  // Batch the small articulated pieces by material. Source joints remain the
+  // rig, but only five merged surfaces draw, keeping the existing scene budget.
+  const keeperBatches = new Map();
+  keeper.traverse(part => {
+    if (!part.isMesh || part.material === lanternMaterial) return;
+    const geometry = part.geometry.index ? part.geometry.toNonIndexed() : part.geometry;
+    const entry = { part, geometry, offset: 0 };
+    if (!keeperBatches.has(part.material)) keeperBatches.set(part.material, { parts: [], count: 0 });
+    const batch = keeperBatches.get(part.material);
+    entry.offset = batch.count; batch.count += geometry.attributes.position.count;
+    batch.parts.push(entry); part.visible = false;
+  });
+  for (const [mat, batch] of keeperBatches) {
+    const geometry = new T.BufferGeometry();
+    for (const key of ['position', 'normal']) geometry.setAttribute(key,
+      new T.BufferAttribute(new Float32Array(batch.count * 3), 3).setUsage(T.DynamicDrawUsage));
+    batch.mesh = new T.Mesh(geometry, mat); batch.mesh.frustumCulled = false;
+    keeper.add(batch.mesh);
+  }
+  const keeperInverse = new T.Matrix4(), partMatrix = new T.Matrix4(),
+    partNormal = new T.Matrix3(), partVertex = new T.Vector3();
+  function updateKeeperSurfaces() {
+    keeper.updateMatrixWorld(true);
+    keeperInverse.copy(keeper.matrixWorld).invert();
+    for (const batch of keeperBatches.values()) {
+      for (const { part, geometry, offset } of batch.parts) {
+        partMatrix.multiplyMatrices(keeperInverse, part.matrixWorld);
+        partNormal.getNormalMatrix(partMatrix);
+        for (const key of ['position', 'normal']) {
+          const source = geometry.attributes[key], target = batch.mesh.geometry.attributes[key];
+          for (let i = 0; i < source.count; i++) {
+            partVertex.fromBufferAttribute(source, i);
+            if (key === 'position') partVertex.applyMatrix4(partMatrix);
+            else partVertex.applyMatrix3(partNormal).normalize();
+            target.setXYZ(offset + i, partVertex.x, partVertex.y, partVertex.z);
+          }
+        }
+      }
+      batch.mesh.geometry.attributes.position.needsUpdate = true;
+      batch.mesh.geometry.attributes.normal.needsUpdate = true;
+    }
+  }
   // Black sea and scattered moonlit ripples beneath the crossing.
   const sea = mesh(
     new T.PlaneGeometry(240, 160),
@@ -1529,7 +1596,7 @@
     poolHalo.position.set(uniforms.pool.value.x, uniforms.pool.value.y, -0.4);
     poolHalo.visible = fuel > 0 || outcomePose;
     // Use the carried lantern after keeper scale, lean and facing are applied.
-    keeper.updateMatrixWorld(true);
+    updateKeeperSurfaces();
     lantern.getWorldPosition(lanternWorld);
     sourceGlow.position.copy(lanternWorld);
     sourceGlow.position.z += .2;
