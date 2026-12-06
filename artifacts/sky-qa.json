@@ -3,8 +3,8 @@
     "stars": 251,
     "oldStars": 0,
     "render": {
-      "calls": 66,
-      "triangles": 700
+      "calls": 60,
+      "triangles": 806
     },
     "oldRender": {
       "calls": 53,
@@ -27,15 +27,15 @@
     "stars": 740,
     "oldStars": 602,
     "render": {
-      "calls": 114,
-      "triangles": 1258
+      "calls": 108,
+      "triangles": 1364
     },
     "oldRender": {
       "calls": 101,
       "triangles": 1206
     },
     "stones": [
-      206.35555555555553,
+      206.4148148148148,
       80.33333333333336
     ],
     "oldStones": [
@@ -51,8 +51,8 @@
     "stars": 630,
     "oldStars": 346,
     "render": {
-      "calls": 114,
-      "triangles": 1258
+      "calls": 108,
+      "triangles": 1364
     },
     "oldRender": {
       "calls": 101,
@@ -238,14 +238,14 @@
     "total": 36553
   },
   "moon": {
-    "changed": 38977,
-    "total": 3491223
+    "changed": 38944,
+    "total": 3491032
   },
   "halo": {
-    "changed": 33675,
-    "total": 541731,
+    "changed": 33642,
+    "total": 541540,
     "falloff": {
-      "inner": 9.18554620405359,
+      "inner": 9.186276193747853,
       "outer": 0
     }
   },
