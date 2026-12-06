@@ -247,8 +247,8 @@
   {
     "id": "solenne07",
     "branch": "upper",
-    "elapsed": 7.4666666666668275,
-    "fuel": 85.90000000000214,
+    "elapsed": 7.71666666666684,
+    "fuel": 86.1250000000021,
     "lives": 3,
     "collected": 4,
     "landings": [
@@ -287,8 +287,8 @@
   {
     "id": "solenne07",
     "branch": "lower",
-    "elapsed": 8.516666666666824,
-    "fuel": 85.78750000000215,
+    "elapsed": 8.816666666666807,
+    "fuel": 85.82500000000215,
     "lives": 3,
     "collected": 3,
     "landings": [

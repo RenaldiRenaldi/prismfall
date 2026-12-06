@@ -106,13 +106,12 @@
       "phase": 2.8
     },
     {
-      "type": "bird",
-      "x1": 2,
-      "x2": 10,
-      "y": 5.4,
-      "bob": 0.16,
-      "speed": 0.65,
-      "phase": 0
+      "type": "shade",
+      "x": 13.5,
+      "y": 1.8,
+      "color": "teal",
+      "speed": 0.9,
+      "range": 6
     }
   ],
   "goal": {

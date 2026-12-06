@@ -42,6 +42,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -337,6 +338,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -632,6 +634,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -927,6 +930,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -1224,6 +1228,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -1519,6 +1524,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -1814,6 +1820,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -2109,6 +2116,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -2404,6 +2412,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -2699,6 +2708,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -3000,6 +3010,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -3295,6 +3306,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -3590,6 +3602,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -3885,6 +3898,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -4180,6 +4194,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -4475,6 +4490,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -4772,6 +4788,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -5069,6 +5086,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -5366,6 +5384,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -5664,6 +5683,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -5962,6 +5982,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -6260,6 +6281,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -6560,6 +6582,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -6855,6 +6878,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -7150,6 +7174,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -7445,6 +7470,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -7742,6 +7768,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -8037,6 +8064,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -8332,6 +8360,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -8627,6 +8656,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -8922,6 +8952,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -9217,6 +9248,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -9518,6 +9550,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -9813,6 +9846,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -10108,6 +10142,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -10403,6 +10438,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -10698,6 +10734,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -10993,6 +11030,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -11290,6 +11328,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -11587,6 +11626,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -11884,6 +11924,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -12182,6 +12223,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -12480,6 +12522,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -12778,6 +12821,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -13078,6 +13122,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -13373,6 +13418,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -13668,6 +13714,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -13963,6 +14010,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -14260,6 +14308,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -14555,6 +14604,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -14850,6 +14900,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -15145,6 +15196,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -15440,6 +15492,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -15735,6 +15788,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -16036,6 +16090,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -16331,6 +16386,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -16626,6 +16682,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -16921,6 +16978,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -17216,6 +17274,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -17511,6 +17570,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -17808,6 +17868,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -18105,6 +18166,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -18402,6 +18464,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -18700,6 +18763,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -18998,6 +19062,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [
@@ -19296,6 +19361,7 @@
         },
         "hazards": {
           "birds": [],
+          "shades": [],
           "wisps": [],
           "winds": [],
           "crumble": [

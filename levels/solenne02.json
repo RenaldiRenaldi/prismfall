@@ -113,6 +113,14 @@
       "rangeY": 0.45,
       "speed": 0.7,
       "phase": 1.4
+    },
+    {
+      "type": "shade",
+      "x": 2,
+      "y": 1.15,
+      "color": "gold",
+      "speed": 0.9,
+      "range": 6
     }
   ],
   "goal": {
@@ -128,5 +136,12 @@
       "Arrive within 55 seconds"
     ]
   },
-  "par": 8
+  "par": 8,
+  "signs": [
+    {
+      "x": 2,
+      "y": 3.6,
+      "text": "SHADES FREEZE ONLY IN THEIR OWN COLOUR"
+    }
+  ]
 }

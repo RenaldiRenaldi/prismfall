@@ -31,16 +31,14 @@
       "width": 2.0,
       "depth": 2.3,
       "color": "gold",
-      "route": "upper",
-      "crumble": true
+      "route": "upper"
     },
     {
       "x": 13.5,
       "y": 0.2,
       "width": 2.8,
       "depth": 2.3,
-      "color": "gold",
-      "crumble": true
+      "color": "gold"
     },
     {
       "x": 18,
@@ -53,8 +51,7 @@
       "y": 2.8,
       "width": 2.8,
       "depth": 2.3,
-      "color": "teal",
-      "crumble": true
+      "color": "teal"
     },
     {
       "x": 27,
@@ -136,6 +133,14 @@
       "bob": 0.16,
       "speed": 0.65,
       "phase": 0
+    },
+    {
+      "type": "shade",
+      "x": 18,
+      "y": 2.8,
+      "color": "gold",
+      "speed": 0.9,
+      "range": 6
     }
   ],
   "goal": {

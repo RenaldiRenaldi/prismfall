@@ -6,7 +6,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {PNG}=require(path.join(path.dirname(require.resolve('playwright-core/package.json')),'lib/utilsBundle.js'));
 const {execFileSync}=require('node:child_process');
 const base=process.argv[2]||'http://127.0.0.1:8000';
-const ids=['ember07','ember08','solenne04','solenne05','solenne06','solenne07','solenne08'];
+const ids=['ember07','ember08','solenne05','solenne06','solenne07','solenne08'];
 (async()=>{
  fs.mkdirSync('artifacts',{recursive:true});
  const browser=await chromium.launch({args:['--no-sandbox','--enable-unsafe-swiftshader'],executablePath:process.env.CHROMIUM_PATH||undefined});
@@ -31,18 +31,30 @@ const ids=['ember07','ember08','solenne04','solenne05','solenne06','solenne07','
  // their crumble flag, restored after the builder dropped it while narrowing
  // them (BUILD-LOG Session 4a finish). The pin expects crumble:true there.
  const restoredCrumble={solenne03:[9],solenne05:[9],solenne07:[9]};
- const expectedHazards=hazards=>{const copy=structuredClone(hazards),bird=copy.find(h=>h.type==='bird');
-  if(bird){assert.equal(bird.y,6.4,'the only authored bird-data change is the patrol band');bird.y=5.4;}return copy;};
+ const expectedHazards=(hazards,id)=>{const copy=structuredClone(hazards);
+  // Polish 2A coordinator fix: solenne04's bird was removed (its crumble was
+  // kept instead, so the session3 crumble test keeps its authored level).
+  if(id==='solenne04'){const bi=copy.findIndex(h=>h.type==='bird');if(bi>=0)copy.splice(bi,1);}
+  const bird=copy.find(h=>h.type==='bird');
+  if(bird){assert.equal(bird.y,6.4,'the only authored bird-data change is the patrol band');bird.y=5.4;}
+  const shades={solenne02:[2,1.15,'gold'],solenne04:[13.5,1.8,'teal'],solenne06:[18,2.8,'rose'],solenne07:[18,2.8,'gold']};
+  if(shades[id]){const [x,y,color]=shades[id];copy.push({type:'shade',x,y,color,speed:.9,range:6});}return copy;};
  const data=await fixture();const levels=await data.page.evaluate(()=>LANTERN_LEVELS);
  assert.deepEqual(levels.filter(l=>l.hazards.some(h=>h.type==='bird')).map(l=>l.id).sort(),[...ids].sort());
  for(const l of levels){const prior=JSON.parse(execFileSync('git',['show','d181869:levels/'+(l.id==='vesper-01'?'vesper':l.id)+'.json'],{encoding:'utf8'}));
   if(restoredCrumble[l.id])for(const p of prior.platforms)if(restoredCrumble[l.id].includes(p.x))p.crumble=true;
   // Polish step 2 adds only default-gold colour tags to the VESPER 08 teaser.
   if(l.id==='vesper08'){prior.platforms[1].color='gold';prior.fireflies[0].color='gold';}
+  // Polish 2A removes crumble on shade+bird levels to avoid triple pressure
+  // (solenne06/07). Solenne04 keeps its crumble instead: its bird was removed
+  // (coordinator fix 6 Dec — the session3 crumble test is authored against
+  // solenne04 platform 2, and the shade there is teal), so solenne04 has
+  // shade+crumble with no bird and stays out of the triple combo.
+  if(['solenne06','solenne07'].includes(l.id))for(const p of prior.platforms)delete p.crumble;
   for(const key of ['platforms','fireflies','goal','fuel'])assert.deepEqual(l[key],prior[key]);
-  assert.deepEqual(l.hazards,expectedHazards(prior.hazards));
+  assert.deepEqual(l.hazards,expectedHazards(prior.hazards,l.id));
   const original=JSON.parse(execFileSync('git',['show','64b82ef:levels/'+(l.id==='vesper-01'?'vesper':l.id)+'.json'],{encoding:'utf8'}));
-  assert.deepEqual(l.hazards,expectedHazards(original.hazards),'only the requested bird patrol band changes');
+  assert.deepEqual(l.hazards,expectedHazards(original.hazards,l.id),'only the requested bird patrol band changes');
   assert.deepEqual(l.goal,original.goal);assert.equal(l.name,original.name);
   if(ids.includes(l.id))assert.equal(l.hazards.filter(h=>h.type==='bird').length,1);
  }
@@ -103,7 +115,12 @@ const ids=['ember07','ember08','solenne04','solenne05','solenne06','solenne07','
  // (depth-qa.json: solenne02/04 ~122.7, solenne03 144.0 - its gauntlet puts
  // refills at the very end). Band recalibrated to [122.0, 144.5]; the depth
  // suite owns the precise per-level fuel assertions now.
- for(const r of campaign.cleanRuns){const [lo,hi]=r.id.startsWith('vesper')?[95.4,96.6]:r.id.startsWith('ember')?[144.8,145.8]:[122.0,144.5];assert.ok(r.fuel>=lo&&r.fuel<=hi,r.id+' fuel '+r.fuel)}
+ // Polish 2A: the Gloomshade on SOLENNE 07 costs the clean bot ~3.7 fuel
+ // (two full campaign runs: 118.61, 118.91; the bot routes around the rose
+ // shade at x=18). Band floor recalibrated to 118.0 (0.6 below the lowest
+ // observed clean run, same margin as before). A real hazard hit still reads
+ // far below it (wisp/shade -15, bird -10), so the tripwire still works.
+ for(const r of campaign.cleanRuns){const [lo,hi]=r.id.startsWith('vesper')?[95.4,96.6]:r.id.startsWith('ember')?[144.8,145.8]:[118.0,144.5];assert.ok(r.fuel>=lo&&r.fuel<=hi,r.id+' fuel '+r.fuel)}
  report.campaign=campaign.cleanRuns;fs.writeFileSync('artifacts/bird-qa.json',JSON.stringify(report,null,2));
  console.log('PASS bird path, 0.65 units/s, bounded contact, immunity, visibility, render delta, 24/24 clean campaign',JSON.stringify(report.contact));
 })().catch(e=>{console.error(e);process.exit(1)});

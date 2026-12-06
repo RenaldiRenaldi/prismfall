@@ -807,23 +807,23 @@
     ctx.fillStyle = "#e4ebed"; ctx.fillText(sign.text, 512, 62);
     const sprite = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(canvas), depthTest: false }));
     sprite.position.set(sign.x, sign.y, 0); sprite.scale.set(7.5, .73, 1);
-    scene.add(sprite); return { sprite, x: sign.x };
+    scene.add(sprite); return { sprite, x: sign.x, hazard: /^(SHADES|SHINE ITS|SOOT)/.test(sign.text) };
   });
   // Authored hazards; seabirds keep a generous band above the main route.
-  const wisps = (level.hazards || []).filter((h) => h.type === "wisp").map((h) => {
+  const wisps = (level.hazards || []).filter((h) => ["wisp", "shade"].includes(h.type)).map((h) => {
     const group = new T.Group(); scene.add(group);
     const body = mesh(new T.IcosahedronGeometry(.48, 1),
       new T.MeshStandardMaterial({ color: 0x121225, emissive: 0x211a35, roughness: .72, flatShading: true }), 0, 0, 0, group);
     const ring = mesh(new T.TorusGeometry(.56, .035, 5, 18),
-      new T.MeshBasicMaterial({ color: 0x8c78aa, transparent: true, opacity: .72 }), 0, 0, .03, group);
+      new T.MeshBasicMaterial({ color: palette[h.color] || 0x8c78aa, transparent: true, opacity: .72 }), 0, 0, .03, group);
     const beads = [];
-    for (let i=0;i<6;i++) {
+    for (let i=0;i<(h.type === "shade" ? 0 : 6);i++) {
       const a=i*Math.PI/3;
       beads.push(mesh(new T.IcosahedronGeometry(.055,0),
         new T.MeshBasicMaterial({color:0xc1a8dc}),Math.cos(a)*.57,Math.sin(a)*.57,.05,group));
     }
     group.position.set(h.x,h.y,-.2);
-    return {...h,group,body,ring,beads};
+    return {...h,group,body,ring,beads,frozen:false,returning:false};
   });
   // One mesh, ten flat triangles: dark seabird, pale belly and warm wing edges.
   // Constant horizontal speed, reflected at the band ends; no dives or targeting.
@@ -1056,6 +1056,9 @@
     fireflies.forEach((f) => {
       f.taken = false;
       f.group.visible = true;
+    });
+    wisps.filter(w=>w.type === "shade").forEach(w=>{
+      w.group.position.set(w.x,w.y,-.2); w.frozen=false; w.returning=false;
     });
     cameraX = level.world === "SOLENNE" ? (level.spawn.x+level.goal.x)/2 : 5;
     cameraY = 2.1;
@@ -1483,6 +1486,20 @@
         notify("+24 LIGHT · FIREFLY FOUND", 1.3);
       }
     }
+    for (const w of wisps) {
+      if (w.type !== "shade") continue;
+      const pos=w.group.position;
+      // The keeper leaving the anchor's leash ends pursuit until home again.
+      if (Math.hypot(player.x-w.x,player.y+.75-w.y)>w.range ||
+          Math.hypot(pos.x-w.x,pos.y-w.y)>w.range) w.returning=true;
+      w.frozen=isLit(pos.x,pos.y)&&matches(w.color);
+      if (!w.frozen) {
+        const tx=w.returning?w.x:player.x, ty=w.returning?w.y:player.y+.75;
+        const distance=Math.hypot(tx-pos.x,ty-pos.y), step=Math.min(distance,w.speed*dt);
+        if(distance>0){pos.x+=(tx-pos.x)/distance*step;pos.y+=(ty-pos.y)/distance*step;}
+        if(w.returning&&distance<=step)w.returning=false;
+      }
+    }
     hazardInvuln = Math.max(0, hazardInvuln - dt);
     if (hazardInvuln <= 0) {
       for (const w of wisps) {
@@ -1493,7 +1510,7 @@
           player.vx = away * 5.2; player.vy = Math.max(player.vy, 3.1); player.grounded = false;
           impactTime=.22;
           sound("hazard-hit");
-          notify("GLOOM WISP · −15 LIGHT",1.2);
+          notify((w.type === "shade" ? "GLOOMSHADE" : "GLOOM WISP")+" · −15 LIGHT",1.2);
           break;
         }
       }
@@ -1568,6 +1585,13 @@
     sourceGlow.material.uniforms.tint.value.copy(keeperTint.value);
     keeperTrail.forEach((t) => t.material.color.set(palette[lanternColor]));
     wisps.forEach((w) => {
+      if(w.type === "shade") {
+        w.body.material.color.set(w.frozen?0xa8a9bf:0x121225);
+        w.body.material.emissive.set(w.frozen?palette[w.color]:0x211a35);
+        w.body.material.emissiveIntensity=w.frozen?.65:1;
+        w.ring.material.opacity=w.frozen?1:.6;
+        return;
+      }
       w.group.position.set(w.x + Math.sin(simTime*w.speed+w.phase)*w.rangeX,
         w.y + Math.sin(simTime*w.speed*.73+w.phase)*w.rangeY,-.2);
       w.group.rotation.z = simTime*.28;
@@ -1598,8 +1622,16 @@
       if (p.crumbled) p.group.visible = false;
     });
     signs.forEach((s) => {
+      if(s.hazard){
+        const width=2*camera.right*Math.min(innerWidth-32,500)/innerWidth;
+        s.sprite.scale.set(width,width/10.24,1);
+      }
       s.sprite.visible = state === "playing" || state === "paused";
-      s.sprite.position.x = Math.max(s.x, cameraX - camera.right + 4.25);
+      // Keep the whole sign on screen: the clamp must clear the sprite's
+      // actual half-width. The old 4.25 constant assumed the 7.5-wide sign,
+      // but hazard signs are scaled to viewport width, so their left edge
+      // clipped at spawn on SOLENNE 02 at 390/512/1024 (coordinator fix 6 Dec).
+      s.sprite.position.x = Math.max(s.x, cameraX - camera.right + s.sprite.scale.x / 2 + 0.25);
     });
     const title = state === "title";
     const outcomePose = ["dead", "gameover"].includes(state) &&
@@ -1765,7 +1797,7 @@
       effects:upgradeEffects(),
       bank:profile.bank,
       profile:JSON.parse(JSON.stringify(profile)),
-      hazards:{birds:birds.map(b=>({...birdPose(b,elapsed),invulnerable:hazardInvuln})),wisps:wisps.map(w=>({x:w.group.position.x,y:w.group.position.y,invulnerable:hazardInvuln})),
+      hazards:{birds:birds.map(b=>({...birdPose(b,elapsed),invulnerable:hazardInvuln})),shades:wisps.filter(w=>w.type === "shade").map(w=>({x:w.group.position.x,y:w.group.position.y,frozen:w.frozen,returning:w.returning,invulnerable:hazardInvuln})),wisps:wisps.filter(w=>w.type === "wisp").map(w=>({x:w.group.position.x,y:w.group.position.y,invulnerable:hazardInvuln})),
         winds:winds.map(w=>({x1:w.x1,x2:w.x2,y1:w.y1,y2:w.y2,direction:w.direction,strength:w.strength})),
         crumble:platforms.map((p,i)=>({index:i,time:p.crumbleTime,crumbled:p.crumbled,alpha:p.stone.uniforms.crumbleAlpha.value}))},
       lanternColor,
