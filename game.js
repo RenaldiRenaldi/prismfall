@@ -931,21 +931,79 @@
   document.querySelector(".location strong").innerHTML = level.world + " <small>" + levelNumber + "</small>";
   $("footer-level").textContent = levelNumber + " — " + level.world;
   let audio = null, hum = null, ambientGain = null, ambientNoiseGain = null, muted = !!profile.muted;
+  let masterGain = null, musicGain = null, nextBeat = 0, musicStep = 0, duckUntil = 0;
+  let musicTension = 0, musicProgress = 0;
+  const score = [
+    {bpm:104, root:146.83, notes:[0,7,12,10,7,3,5,7], wave:"sine"},
+    {bpm:116, root:164.81, notes:[0,3,7,12,10,7,5,3], wave:"triangle"},
+    {bpm:124, root:196, notes:[0,7,10,14,12,7,5,2], wave:"triangle"},
+  ][worldNumber];
+  // All sequenced notes use the audio clock, with a bounded look-ahead.
+  function musicNote(hz, time, length, gain, wave="sine", endHz=hz) {
+    const oscillator=audio.createOscillator(), envelope=audio.createGain();
+    oscillator.type=wave;oscillator.frequency.setValueAtTime(hz,time);
+    oscillator.frequency.exponentialRampToValueAtTime(endHz,time+length);
+    envelope.gain.setValueAtTime(0,time);
+    envelope.gain.linearRampToValueAtTime(gain,time+.008);
+    envelope.gain.exponentialRampToValueAtTime(.0001,time+length);
+    oscillator.connect(envelope).connect(musicGain);
+    oscillator.onended=()=>{oscillator.disconnect();envelope.disconnect();};
+    oscillator.start(time);oscillator.stop(time+length+.01);
+  }
+  function updateMusic() {
+    if(!audio || audio.state!=="running")return;
+    const now=audio.currentTime, playing=state==="playing";
+    musicProgress=Math.max(0,Math.min(1,(player.x-level.spawn.x)/Math.max(1,level.goal.x-level.spawn.x)));
+    let danger=0;
+    const near=(x,y)=>Math.max(0,1-Math.hypot(player.x-x,player.y+.7-y)/4);
+    if(playing){
+      for(const w of wisps)if(!w.frozen)danger=Math.max(danger,near(w.group.position.x,w.group.position.y));
+      for(const b of birds){const p=birdPose(b,elapsed);danger=Math.max(danger,near(p.x,p.y));}
+      for(const m of moths)if(!m.sealed&&(m.out||m.telegraph))danger=Math.max(danger,near(m.x,m.y+.5));
+      for(const o of sootOrbs)danger=Math.max(danger,near(o.mesh.position.x,o.mesh.position.y));
+      for(const s of spouts)if(s.telegraph)danger=Math.max(danger,near(s.x,s.y+.6));
+      for(const w of winds)if(player.x>=w.x1&&player.x<=w.x2&&player.y>=w.y1&&player.y<=w.y2)danger=Math.max(danger,.45);
+      for(const p of platforms)if(p.crumble&&p.crumbleTime>0&&!p.crumbled)danger=Math.max(danger,near(p.x,p.y));
+    }
+    musicTension=playing?Math.max(danger,Math.max(0,Math.min(1,(30-fuel)/30))):0;
+    musicGain.gain.setTargetAtTime(now<duckUntil?.22:playing?1.05:state==="complete"?.65:.35,now,now<duckUntil?.008:.08);
+    // Do not catch up a hidden tab by emitting an overdue burst.
+    if(nextBeat<now-.12)nextBeat=now+.01;
+    while(nextBeat<now+.12){
+      const step=musicStep++%16, t=nextBeat, beat=60/score.bpm/2;
+      const hz=score.root*Math.pow(2,score.notes[step%8]/12);
+      if(state==="complete"){
+        if(step%8===0)for(const n of [0,4,7,12])musicNote(score.root*Math.pow(2,n/12),t,1.2,.012);
+      }else if(playing){
+        musicNote(hz,t,beat*.85,.028,score.wave);
+        if(step%4===0)musicNote(score.root/2,t,beat*2,.040,"triangle");
+        if(step%2===0)musicNote(110,t,.11,.026,"sine",45);
+        if(musicProgress>.28&&step%2===1)musicNote(hz*2,t,beat*.6,.012,score.wave);
+        if(musicProgress>.62&&step%4===2)musicNote(hz*1.5,t,beat*1.5,.014);
+        if(musicTension>.12)musicNote(score.root*(step%2?1.05946:1),t,.10,.024*musicTension,"triangle");
+      }else if(step%4===0)musicNote(hz,t,beat*3,.012);
+      nextBeat+=beat;
+    }
+  }
   function startAudio() {
     if (!audio) {
       try {
         audio = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain=audio.createGain();masterGain.gain.value=muted?0:1;
+        masterGain.connect(audio.destination);
+        musicGain=audio.createGain();musicGain.gain.value=.35;musicGain.connect(masterGain);
+        nextBeat=audio.currentTime+.01;
         const o=audio.createOscillator(),g=audio.createGain();
-        o.type="sine";o.frequency.value=73.42;g.gain.value=muted?0:.006;o.connect(g).connect(audio.destination);o.start();hum=g;
+        o.type="sine";o.frequency.value=73.42;g.gain.value=.006;o.connect(g).connect(musicGain);o.start();hum=g;
         const filter=audio.createBiquadFilter();filter.type="lowpass";filter.frequency.value=380;
         const wind=audio.createOscillator(),windGain=audio.createGain();
-        wind.type="triangle";wind.frequency.value=47;windGain.gain.value=muted?0:.003;
-        wind.connect(filter).connect(windGain).connect(audio.destination);wind.start();
+        wind.type="triangle";wind.frequency.value=47;windGain.gain.value=.003;
+        wind.connect(filter).connect(windGain).connect(musicGain);wind.start();
         const buffer=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate),data=buffer.getChannelData(0);
         for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
         const noise=audio.createBufferSource(),noiseFilter=audio.createBiquadFilter(),noiseGain=audio.createGain();
         noise.buffer=buffer;noise.loop=true;noiseFilter.type="bandpass";noiseFilter.frequency.value=260;noiseFilter.Q.value=.45;
-        noiseGain.gain.value=muted?0:.006;noise.connect(noiseFilter).connect(noiseGain).connect(audio.destination);noise.start();
+        noiseGain.gain.value=.006;noise.connect(noiseFilter).connect(noiseGain).connect(musicGain);noise.start();
         ambientGain=windGain;ambientNoiseGain=noiseGain;
       } catch { return; }
     }
@@ -959,6 +1017,10 @@
       death:[180,110,65],win:[392,494,587,784,988],
     }[type];
     if(!notes)return;
+    const now=audio.currentTime;
+    duckUntil=Math.max(duckUntil,now+(type==="win"?.85:type==="pickup"?.48:.32));
+    musicGain.gain.cancelScheduledValues(now);
+    musicGain.gain.setTargetAtTime(.22,now,.008);
     notes.forEach((n,i)=>{
       const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*(type==="win"?.11:.075);
       o.type=type==="jump"||type==="colour-switch"?"triangle":"sine";
@@ -966,13 +1028,16 @@
       if(type==="hazard-hit")o.frequency.exponentialRampToValueAtTime(Math.max(40,n*.62),t+.18);
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(type==="win"?.06:.05,t+.012);
       g.gain.exponentialRampToValueAtTime(.001,t+.24);
-      o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.26);
+      o.connect(g).connect(masterGain);
+      o.onended=()=>{o.disconnect();g.disconnect();};o.start(t);o.stop(t+.26);
     });
   }
   function setMuted(value) {
     muted=!!value;profile.muted=muted;saveProfile();
-    const gain=muted?0:1;
-    if(audio)[hum,ambientGain,ambientNoiseGain].forEach((g,i)=>g?.gain.setTargetAtTime(gain*[.006,.003,.006][i],audio.currentTime,.08));
+    if(masterGain){
+      masterGain.gain.cancelScheduledValues(audio.currentTime);
+      masterGain.gain.setTargetAtTime(muted?0:1,audio.currentTime,.008);
+    }
     document.querySelectorAll("#mute-button").forEach((b)=>b.textContent=muted?"Sound: off":"Sound: on");
   }
   addEventListener("pointerdown",()=>startAudio(),{once:true});
@@ -1250,8 +1315,11 @@
     $("play-footer").hidden = !playing;
     $("touch-controls").hidden = !playing;
     $("screen").hidden = playing;
-    if (hum)
-      hum.gain.setTargetAtTime(muted?0:(playing ? 0.012 : 0.004), audio.currentTime, 0.2);
+    if (hum) {
+      hum.gain.setTargetAtTime(playing ? 0.012 : 0.004, audio.currentTime, 0.2);
+      nextBeat=audio.currentTime+.01;musicStep=0;
+      updateMusic();
+    }
     nextButton.hidden = !["paused", "complete"].includes(next);
     nextButton.className=next==="complete"?"primary":"secondary";
     if (playing) { showTitleTools(false); return; }
@@ -1908,6 +1976,7 @@
         accumulator -= 1 / 120;
       }
     }
+    updateMusic();
     draw(dt);
     updateFpsMeter(now);
     requestAnimationFrame(frame);
@@ -1926,6 +1995,7 @@
       state,
       level: level.id,
       world:level.world,
+      audio:{ready:!!audio,muted,tension:musicTension,progress:musicProgress,bpm:score.bpm,step:musicStep},
       upgrades:{...runUpgrades},
       effects:upgradeEffects(),
       bank:profile.bank,
