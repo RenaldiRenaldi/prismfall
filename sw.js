@@ -1,4 +1,4 @@
-const CACHE_NAME = "prismfall-v13-records-pause";
+const CACHE_NAME = "prismfall-v14-hud-timer";
 const PRECACHE_URLS = [
   "./index.html",
   "./style.css",

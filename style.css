@@ -682,3 +682,7 @@ h1 span {
 /* Optional discoveries share the existing counter column, never HUD width. */
 .pickup-counts { display: grid; gap: 5px; }
 #secrets { color: var(--gold); font-size: 9px; letter-spacing: 0; white-space: nowrap; }
+
+/* 2e: share the existing colour row; no extra HUD column or vertical stack. */
+.fuel-readouts { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+#clock { color: #d3e4ef; font-size: 11px; letter-spacing: 0; font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }

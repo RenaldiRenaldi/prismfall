@@ -1994,7 +1994,8 @@
     $("flies").textContent = `✧ ${collected} / ${regularFireflyCount}`;
     $("secrets").textContent = `Secrets ${profile.secrets.length}/3`;
     $("lives").textContent = "Ⅰ".repeat(lives);
-    $("clock").textContent = formatTime(elapsed);
+    const tenths = Math.floor((elapsed + 1e-7) * 10);
+    $("clock").textContent = formatTime(tenths / 10) + "." + tenths % 10;
     renderer.render(scene, camera);
   }
   function frame(now) {
