@@ -39,7 +39,7 @@
   const campaignIds = campaign.flat();
   const memoryStore = {};
   const blankProfile = () => ({
-    unlocked:["vesper-01"], bank:0, banked:[], upgrades:{capacity:0,radius:0,magnet:0},
+    unlocked:["vesper-01"], bank:0, banked:[], secrets:[], upgrades:{capacity:0,radius:0,magnet:0},
     autoAdvance:false, muted:false, bestLevels:{}, bestWorlds:{}, bestTotal:{bestTime:null,bestScore:0},
     runWorlds:{}, runLevels:{}, runTime:0, runScore:0,
   });
@@ -67,6 +67,7 @@
   for (const key of ["capacity","radius","magnet"]) profile.upgrades[key]=Math.max(0,Math.min(2,Math.floor(Number(profile.upgrades[key])||0)));
   profile.unlocked = Array.isArray(profile.unlocked) ? profile.unlocked : ["vesper-01"];
   profile.banked = Array.isArray(profile.banked) ? profile.banked : [];
+  profile.secrets = ["VESPER","EMBER","SOLENNE"].filter(world => Array.isArray(profile.secrets) && profile.secrets.includes(world));
   profile.bestWorlds ||= {}; profile.runWorlds ||= {};
   const isUnlocked = (id) => id === campaignIds[0] || profile.unlocked.includes(id);
   // Apply the same lock to links/bookmarks as to the picker.
@@ -803,6 +804,8 @@
     lock.visible = false;
     return { ...f, group, core, glow, lock, taken: false, index: i };
   });
+  const regularFireflyCount = fireflies.filter(f => !f.hidden).length;
+  const secretNear = f => fuel > 0 && Math.hypot(player.x-f.x, player.y+.8-f.y) < 1.6;
   const signs = (level.signs || []).map((sign) => {
     const canvas = document.createElement("canvas");
     canvas.width = 1024; canvas.height = 100;
@@ -1391,7 +1394,7 @@
       ];
       $("results").hidden = false;
       $("results").innerHTML =
-        `<div class="stats"><div>${formatTime(elapsed)}<small>CROSSING TIME</small></div><div>${collected} / ${fireflies.length}<small>FIREFLIES</small></div><div>${earned.filter(Boolean).length} / 3<small>STAR CHARTS</small></div></div><div class="charts">${earned.map((e, i) => `<div class="chart ${e ? "earned" : ""}" title="${level.charts.descriptions[i]}" aria-label="${level.charts.descriptions[i]}: ${e ? "earned" : "not earned"}">✧</div>`).join("")}</div>`;
+        `<div class="stats"><div>${formatTime(elapsed)}<small>CROSSING TIME</small></div><div>${collected} / ${regularFireflyCount}<small>FIREFLIES</small></div><div>${earned.filter(Boolean).length} / 3<small>STAR CHARTS</small></div></div><div class="charts">${earned.map((e, i) => `<div class="chart ${e ? "earned" : ""}" title="${level.charts.descriptions[i]}" aria-label="${level.charts.descriptions[i]}: ${e ? "earned" : "not earned"}">✧</div>`).join("")}</div>`;
       const medal=medalFor(elapsed,level.par);
       $("results").insertAdjacentHTML("afterbegin",`<p class="medal ${medal||""}" id="level-medal">PAR ${formatTime(level.par)} — ${medal?medal.toUpperCase():"NO MEDAL"}</p>`);
     }
@@ -1616,9 +1619,16 @@
       }
     }
     for (const f of fireflies) {
-      if (!f.taken && matches(f.color) && Math.hypot(player.x - f.x, player.y + 0.8 - f.y) < upgradeEffects().magnet) {
+      if (!f.taken && (!f.hidden || secretNear(f)) && matches(f.color) && Math.hypot(player.x - f.x, player.y + 0.8 - f.y) < upgradeEffects().magnet) {
         f.taken = true;
         f.group.visible = false;
+        if (f.hidden) {
+          if (!profile.secrets.includes(level.world)) { profile.secrets.push(level.world); saveProfile(); }
+          spawnBurst(f.x,f.y,0xffd166);
+          sound("pickup");
+          notify("SECRET FOUND · "+profile.secrets.length+" / 3", 2);
+          continue;
+        }
         collected++;
         const bankKey=level.id+":"+f.index;
         if(!profile.banked.includes(bankKey)){profile.banked.push(bankKey);profile.bank++;saveProfile();}
@@ -1906,6 +1916,7 @@
     beamGeo.computeBoundingSphere();
     beam.visible = sourceGlow.visible = fuel > 0 || outcomePose;
     fireflies.forEach((f) => {
+      f.group.visible = !f.taken && (!f.hidden || secretNear(f));
       f.group.position.y = f.y + Math.sin(simTime * 2.2 + f.index) * 0.12;
       f.core.rotation.y = simTime;
       const locked = !matches(f.color);
@@ -1961,7 +1972,8 @@
       indicator.dataset.color = lanternColor;
       indicator.style.setProperty("--light", "#"+palette[lanternColor].toString(16).padStart(6,"0"));
     });
-    $("flies").textContent = `✧ ${collected} / ${fireflies.length}`;
+    $("flies").textContent = `✧ ${collected} / ${regularFireflyCount}`;
+    $("secrets").textContent = `Secrets ${profile.secrets.length}/3`;
     $("lives").textContent = "Ⅰ".repeat(lives);
     $("clock").textContent = formatTime(elapsed);
     renderer.render(scene, camera);
@@ -2008,7 +2020,7 @@
       airJump: {count:airJumpCount, flash:airJumpFlash, puffs:visualBursts.length},
       switchCooldown,
       solid: platforms.map((p) => isLit(p.x, p.y) && matches(p.color) && !p.crumbled),
-      fireflies: fireflies.map((f) => ({ taken: f.taken, locked: !matches(f.color) })),
+      fireflies: fireflies.map((f) => ({ taken: f.taken, locked: !matches(f.color), hidden: !!f.hidden, visible: f.group.visible })),
       player: { ...player },
       fuel,
       elapsed,

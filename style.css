@@ -660,3 +660,7 @@ h1 span {
 .level-choice .lock { font-size: 14px; opacity: 1; }
 #screen:has(#level-medal) .screen-bottom { display: none; }
 .level-choice span { padding-right: 14px; }
+
+/* Optional discoveries share the existing counter column, never HUD width. */
+.pickup-counts { display: grid; gap: 5px; }
+#secrets { color: var(--gold); font-size: 9px; letter-spacing: 0; white-space: nowrap; }

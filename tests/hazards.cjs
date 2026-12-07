@@ -12,7 +12,8 @@ const baseline='19983ba';
  const all=fs.readdirSync('levels').filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync('levels/'+f)));
  for(const f of fs.readdirSync('levels').filter(f=>/^vesper.*json$/.test(f))){
   const prior=execFileSync('git',['show',baseline+':levels/'+f],{encoding:'utf8'});
-  if(f!=='vesper08.json')assert.equal(fs.readFileSync('levels/'+f,'utf8'),prior);
+  if(f==='vesper03.json'){const expected=JSON.parse(prior);expected.fireflies.push({x:-2.35,y:.8,hidden:true});assert.deepEqual(JSON.parse(fs.readFileSync('levels/'+f)),expected);}
+  else if(f!=='vesper08.json')assert.equal(fs.readFileSync('levels/'+f,'utf8'),prior);
   else {const expected=JSON.parse(prior),actual=JSON.parse(fs.readFileSync('levels/'+f));expected.platforms[1].width=5.8;for(const p of expected.platforms.slice(2))p.x=+(p.x+2.8).toFixed(2);for(const f of expected.fireflies.slice(1))f.x=+(f.x+2.8).toFixed(2);for(const h of expected.hazards)if(h.type==='wind'){h.x1+=2.8;h.x2+=2.8;}expected.goal.x=+(expected.goal.x+2.8).toFixed(2);assert.deepEqual(actual,expected,'exact VESPER 08 bypass repair only');}
  }
  const changed=all.filter(l=>l.hazards.some(h=>['shade','moth','spout'].includes(h.type)));

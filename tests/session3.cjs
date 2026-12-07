@@ -248,7 +248,7 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
     assert.equal(done.state,'complete');
     assert.ok(done.fuel>0,id+' must finish with fuel remaining: '+done.fuel);
     assert.equal(done.lives,s.lives,id+' clean crossing must retain lives');
-    assert.equal(done.collected,await page.evaluate(()=>Prismfall.levelData().fireflies.length),id+' all fireflies');
+    assert.equal(done.collected,await page.evaluate(()=>Prismfall.levelData().fireflies.filter(f=>!f.hidden).length),id+' all fireflies');
     console.log('Completed',id,done.collected,done.fuel.toFixed(2));
     all.push({id,fuel:+done.fuel.toFixed(2),fireflies:done.collected,elapsed:+done.elapsed.toFixed(2),render:done.render});
     if(i===0)assert.equal(done.profile.bestWorlds.VESPER,undefined,'one crossing cannot establish a world record');

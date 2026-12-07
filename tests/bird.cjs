@@ -81,6 +81,7 @@ const ids=['ember07','ember08','solenne05','solenne06','solenne07','solenne08'];
     for(const f of prior.fireflies){if(f.x>=13.5)f.x+=4.5;if(f.x===27)f.y=4.65;}
     prior.goal.x+=4.5;
   }
+  if(['vesper03','ember02','solenne01'].includes(l.id))prior.fireflies.push({x:-2.35,y:.8,hidden:true});
   for(const key of ['platforms','fireflies','goal','fuel'])assert.deepEqual(l[key],prior[key]);
   assert.deepEqual(l.hazards,expectedHazards(prior.hazards,l.id));
   const original=JSON.parse(execFileSync('git',['show','64b82ef:levels/'+(l.id==='vesper-01'?'vesper':l.id)+'.json'],{encoding:'utf8'}));

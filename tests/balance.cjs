@@ -31,7 +31,7 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
   }
   await page.keyboard.up('Space');await page.keyboard.up('KeyD');assert.ok(done,id+' win');assert.equal(done.lives,3);
   const keyed=route.filter(p=>p.color&&p.color!=='any');assert.ok(keyed.every(p=>landings.some(l=>l.x===p.x&&l.y===p.y&&l.color===p.color)),id+' land on every authored colour key');
-  assert.ok(done.collected>=data.fireflies.length-1,id+' seek refills');
+  assert.ok(done.collected>=data.fireflies.filter(f=>!f.hidden).length-1,id+' seek refills');
   const noRefillUpperBound=100-done.elapsed*data.fuel.drain,refillBenefit=done.fuel-noRefillUpperBound;
   assert.ok(refillBenefit>5,id+' refills must contribute >5 fuel, got '+refillBenefit);
   // Deliberate loss uses the same second press while moving away from safety.

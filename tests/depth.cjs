@@ -128,7 +128,7 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
   for(const l of levels){
     assert.ok(Number.isInteger(l.par)&&l.par>0,l.id+' has a whole-second par');
     assert.equal(l.fuel.drain,l.world==='SOLENNE'?4.5:3.2);
-    assert.equal(l.charts.fireflyTarget,l.fireflies.length);
+    assert.equal(l.charts.fireflyTarget,l.fireflies.filter(f=>!f.hidden).length);
   }
   assert.deepEqual(await page.evaluate(()=>[10,10.001,12.5,12.501,16,16.001].map(t=>Prismfall.medalFor(t,10))),['gold','silver','silver','bronze','bronze',null]);
   await start();const win=await completeLevel();
@@ -158,7 +158,7 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
     const done=await completeLevel();
     assert.equal(done.lives,3);assert.ok(done.fuel>0,id+' must never die on fuel');
     const d=await page.evaluate(()=>Prismfall.levelData());
-    assert.equal(done.collected,d.fireflies.length,id+' clean route collects every refill');
+    assert.equal(done.collected,d.fireflies.filter(f=>!f.hidden).length,id+' clean route collects every refill');
     if(d.gauntlet)assert.ok(d.gauntlet.fireflies.every(i=>done.fireflies[i].taken&&!done.fireflies[i].locked));
     fuel.push({id,fuel:done.fuel,elapsed:done.elapsed,lives:done.lives});console.log('Fuel',fuel.at(-1));
   }
