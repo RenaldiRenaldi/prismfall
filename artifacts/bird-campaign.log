@@ -5,52 +5,52 @@ Passed identical-layout wind comparison {"control":{"launch":10.935972222222214,
 Screen render world-select { calls: 155, triangles: 2158 }
 Completed vesper-01 8 95.68
 Continue vesper-01 => vesper02
-Completed vesper02 5 95.97
+Completed vesper02 5 95.95
 Continue vesper02 => vesper03
-Completed vesper03 5 96.05
+Completed vesper03 5 96.08
 Continue vesper03 => vesper04
-Completed vesper04 5 95.95
+Completed vesper04 5 96.13
 Continue vesper04 => vesper05
-Completed vesper05 5 96.27
+Completed vesper05 5 96.21
 Continue vesper05 => vesper06
 Completed vesper06 5 95.87
 Continue vesper06 => vesper07
-Completed vesper07 5 96.27
+Completed vesper07 5 96.29
 Continue vesper07 => vesper08
-Completed vesper08 5 96.05
-Screen render shop { calls: 122, triangles: 2036 }
-Completed ember01 4 145.23
+Completed vesper08 5 96.08
+Screen render shop { calls: 123, triangles: 2056 }
+Completed ember01 4 145.47
 Continue ember01 => ember02
-Completed ember02 5 145.39
+Completed ember02 5 145.44
 Continue ember02 => ember03
 Completed ember03 5 145.33
 Continue ember03 => ember04
-Completed ember04 5 145.57
+Completed ember04 5 145.60
 Continue ember04 => ember05
-Completed ember05 5 145.31
+Completed ember05 5 145.44
 Continue ember05 => ember06
-Completed ember06 5 145.52
+Completed ember06 5 145.55
 Continue ember06 => ember07
-Completed ember07 5 145.44
+Completed ember07 5 145.28
 Continue ember07 => ember08
 Completed ember08 5 145.31
-Completed solenne01 5 138.23
+Completed solenne01 5 138.26
 Continue solenne01 => solenne02
-Completed solenne02 5 122.74
+Completed solenne02 5 122.89
 Continue solenne02 => solenne03
-Completed solenne03 5 144.30
+Completed solenne03 5 144.04
 Continue solenne03 => solenne04
-Completed solenne04 5 122.59
+Completed solenne04 5 122.66
 Continue solenne04 => solenne05
-Completed solenne05 5 138.53
+Completed solenne05 5 138.98
 Continue solenne05 => solenne06
 Completed solenne06 5 138.53
 Continue solenne06 => solenne07
-Completed solenne07 4 118.61
+Completed solenne07 4 118.65
 Continue solenne07 => solenne08
-Completed solenne08 4 135.08
+Completed solenne08 4 135.11
 Screen render keeper-log { calls: 168, triangles: 2858 }
-Screen render leaderboard { calls: 169, triangles: 2870 }
+Screen render leaderboard { calls: 168, triangles: 2858 }
 PASS: campaign, hazards, economy, persistence, records {
   "levels": 24,
   "cleanRuns": [
@@ -66,9 +66,9 @@ PASS: campaign, hazards, economy, persistence, records {
     },
     {
       "id": "vesper02",
-      "fuel": 95.97,
+      "fuel": 95.95,
       "fireflies": 5,
-      "elapsed": 6.38,
+      "elapsed": 6.27,
       "render": {
         "calls": 131,
         "triangles": 2132
@@ -76,9 +76,9 @@ PASS: campaign, hazards, economy, persistence, records {
     },
     {
       "id": "vesper03",
-      "fuel": 96.05,
+      "fuel": 96.08,
       "fireflies": 5,
-      "elapsed": 6.19,
+      "elapsed": 6.18,
       "render": {
         "calls": 131,
         "triangles": 2132
@@ -86,9 +86,9 @@ PASS: campaign, hazards, economy, persistence, records {
     },
     {
       "id": "vesper04",
-      "fuel": 95.95,
+      "fuel": 96.13,
       "fireflies": 5,
-      "elapsed": 6.31,
+      "elapsed": 6.3,
       "render": {
         "calls": 149,
         "triangles": 2328
@@ -96,9 +96,9 @@ PASS: campaign, hazards, economy, persistence, records {
     },
     {
       "id": "vesper05",
-      "fuel": 96.27,
+      "fuel": 96.21,
       "fireflies": 5,
-      "elapsed": 6.52,
+      "elapsed": 6.48,
       "render": {
         "calls": 149,
         "triangles": 2328
@@ -116,29 +116,29 @@ PASS: campaign, hazards, economy, persistence, records {
     },
     {
       "id": "vesper07",
-      "fuel": 96.27,
+      "fuel": 96.29,
       "fireflies": 5,
-      "elapsed": 6.53,
-      "render": {
-        "calls": 149,
-        "triangles": 2328
-      }
-    },
-    {
-      "id": "vesper08",
-      "fuel": 96.05,
-      "fireflies": 5,
-      "elapsed": 6.31,
+      "elapsed": 6.52,
       "render": {
         "calls": 147,
         "triangles": 2304
       }
     },
     {
+      "id": "vesper08",
+      "fuel": 96.08,
+      "fireflies": 5,
+      "elapsed": 6.78,
+      "render": {
+        "calls": 144,
+        "triangles": 2270
+      }
+    },
+    {
       "id": "ember01",
-      "fuel": 145.23,
+      "fuel": 145.47,
       "fireflies": 4,
-      "elapsed": 5.49,
+      "elapsed": 5.34,
       "render": {
         "calls": 127,
         "triangles": 2078
@@ -146,9 +146,9 @@ PASS: campaign, hazards, economy, persistence, records {
     },
     {
       "id": "ember02",
-      "fuel": 145.39,
+      "fuel": 145.44,
       "fireflies": 5,
-      "elapsed": 6.2,
+      "elapsed": 6.18,
       "render": {
         "calls": 139,
         "triangles": 2492
@@ -158,7 +158,7 @@ PASS: campaign, hazards, economy, persistence, records {
       "id": "ember03",
       "fuel": 145.33,
       "fireflies": 5,
-      "elapsed": 6.22,
+      "elapsed": 6.27,
       "render": {
         "calls": 139,
         "triangles": 2492
@@ -166,9 +166,9 @@ PASS: campaign, hazards, economy, persistence, records {
     },
     {
       "id": "ember04",
-      "fuel": 145.57,
+      "fuel": 145.6,
       "fireflies": 5,
-      "elapsed": 6.53,
+      "elapsed": 6.38,
       "render": {
         "calls": 139,
         "triangles": 2492
@@ -176,9 +176,9 @@ PASS: campaign, hazards, economy, persistence, records {
     },
     {
       "id": "ember05",
-      "fuel": 145.31,
+      "fuel": 145.44,
       "fireflies": 5,
-      "elapsed": 6.22,
+      "elapsed": 6.76,
       "render": {
         "calls": 157,
         "triangles": 2688
@@ -186,9 +186,9 @@ PASS: campaign, hazards, economy, persistence, records {
     },
     {
       "id": "ember06",
-      "fuel": 145.52,
+      "fuel": 145.55,
       "fireflies": 5,
-      "elapsed": 6.41,
+      "elapsed": 6.96,
       "render": {
         "calls": 166,
         "triangles": 2903
@@ -196,9 +196,9 @@ PASS: campaign, hazards, economy, persistence, records {
     },
     {
       "id": "ember07",
-      "fuel": 145.44,
+      "fuel": 145.28,
       "fireflies": 5,
-      "elapsed": 6.29,
+      "elapsed": 6.83,
       "render": {
         "calls": 158,
         "triangles": 2698
@@ -208,7 +208,7 @@ PASS: campaign, hazards, economy, persistence, records {
       "id": "ember08",
       "fuel": 145.31,
       "fireflies": 5,
-      "elapsed": 6.31,
+      "elapsed": 6.79,
       "render": {
         "calls": 158,
         "triangles": 2698
@@ -216,9 +216,9 @@ PASS: campaign, hazards, economy, persistence, records {
     },
     {
       "id": "solenne01",
-      "fuel": 138.23,
+      "fuel": 138.26,
       "fireflies": 5,
-      "elapsed": 7.37,
+      "elapsed": 7.78,
       "render": {
         "calls": 178,
         "triangles": 3030
@@ -226,49 +226,49 @@ PASS: campaign, hazards, economy, persistence, records {
     },
     {
       "id": "solenne02",
-      "fuel": 122.74,
+      "fuel": 122.89,
       "fireflies": 5,
-      "elapsed": 7.7,
+      "elapsed": 8.08,
       "render": {
-        "calls": 194,
-        "triangles": 3202
+        "calls": 195,
+        "triangles": 3222
       }
     },
     {
       "id": "solenne03",
-      "fuel": 144.3,
+      "fuel": 144.04,
       "fireflies": 5,
-      "elapsed": 7.11,
+      "elapsed": 7.66,
       "render": {
-        "calls": 185,
-        "triangles": 3221
+        "calls": 186,
+        "triangles": 3242
       }
     },
     {
       "id": "solenne04",
-      "fuel": 122.59,
+      "fuel": 122.66,
       "fireflies": 5,
-      "elapsed": 7.85,
+      "elapsed": 7.83,
       "render": {
-        "calls": 179,
-        "triangles": 3278
+        "calls": 180,
+        "triangles": 3290
       }
     },
     {
       "id": "solenne05",
-      "fuel": 138.53,
+      "fuel": 138.98,
       "fireflies": 5,
-      "elapsed": 7.18,
+      "elapsed": 8.03,
       "render": {
-        "calls": 200,
-        "triangles": 3380
+        "calls": 205,
+        "triangles": 3440
       }
     },
     {
       "id": "solenne06",
       "fuel": 138.53,
       "fireflies": 5,
-      "elapsed": 7.52,
+      "elapsed": 7.93,
       "render": {
         "calls": 187,
         "triangles": 3368
@@ -276,9 +276,9 @@ PASS: campaign, hazards, economy, persistence, records {
     },
     {
       "id": "solenne07",
-      "fuel": 118.61,
+      "fuel": 118.65,
       "fireflies": 4,
-      "elapsed": 7.5,
+      "elapsed": 8.01,
       "render": {
         "calls": 209,
         "triangles": 3608
@@ -286,12 +286,12 @@ PASS: campaign, hazards, economy, persistence, records {
     },
     {
       "id": "solenne08",
-      "fuel": 135.08,
+      "fuel": 135.11,
       "fireflies": 4,
-      "elapsed": 7.12,
+      "elapsed": 7.53,
       "render": {
-        "calls": 194,
-        "triangles": 3192
+        "calls": 192,
+        "triangles": 3168
       }
     }
   ],
@@ -374,8 +374,8 @@ PASS: campaign, hazards, economy, persistence, records {
       "shades": [],
       "wisps": [
         {
-          "x": 21.721337475238094,
-          "y": 4.381313913022701,
+          "x": 21.712511454326453,
+          "y": 4.365874938472301,
           "invulnerable": 1
         }
       ],
@@ -464,7 +464,7 @@ PASS: campaign, hazards, economy, persistence, records {
       }
     ],
     "player": {
-      "x": 21.350972222222108,
+      "x": 21.35097222222212,
       "y": 2.9300000000000006,
       "vx": -5.2,
       "vy": 4.200000000000002,
@@ -475,8 +475,8 @@ PASS: campaign, hazards, economy, persistence, records {
       "facing": 1,
       "landSquash": 0
     },
-    "fuel": 83.79999999999981,
-    "elapsed": 4.475000000000012,
+    "fuel": 83.74666666666647,
+    "elapsed": 4.525000000000015,
     "collected": 4,
     "lives": 3,
     "lit": [
@@ -489,26 +489,26 @@ PASS: campaign, hazards, economy, persistence, records {
       false
     ],
     "pool": {
-      "x": 23.916771976635218,
-      "y": 2.708986342521365
+      "x": 23.9095439201165,
+      "y": 2.6925858859967287
     },
     "camera": {
-      "x": 24.004142615674315,
-      "y": 2.5302999355699205
+      "x": 24.028551878943315,
+      "y": 2.5293337441187385
     },
     "light": {
       "beamTint": 60866,
       "sourceTint": 60866,
       "rimTint": 60866,
       "lanternPosition": [
-        22.006447429494557,
-        3.9218520292915855,
-        0.09362942767648832
+        22.0072384718974,
+        3.922698716665398,
+        0.09355005869639499
       ],
       "beamOrigin": [
-        22.006447792053223,
-        3.9218519032001495,
-        0.09362942725419998
+        22.007238388061523,
+        3.922698825597763,
+        0.09355005621910095
       ]
     },
     "keeper": {
@@ -519,47 +519,47 @@ PASS: campaign, hazards, economy, persistence, records {
         1.22
       ],
       "hips": [
-        1.0161996305648793,
-        0.5562002408339732
+        1.022207289838905,
+        0.556597250179091
       ],
       "knees": [
-        -1.4381091456794675,
-        -1.5022892589036956
+        -1.442808132281352,
+        -1.4965187070928938
       ],
       "arms": [
-        -0.19715565587580616,
-        -0.07026468505886667
+        -0.19093565728857664,
+        -0.0687378092866925
       ],
-      "head": 0.10687574618253275,
-      "chest": 1.0077410436797112,
-      "gaitPhase": 25.480061749865182
+      "head": 0.09409344584799172,
+      "chest": 1.0075915727304225,
+      "gaitPhase": 24.80054689442212
     },
     "sky": {
       "milkyStars": 580,
       "heroStars": 52,
       "veils": [
         {
-          "x": -0.13772533117065483,
+          "x": -0.13745276721692554,
           "alpha": 0.115
         },
         {
-          "x": 0.17503458752525036,
+          "x": 0.17458776835355805,
           "alpha": 0.055
         }
       ],
       "clouds": [
         {
-          "x": -0.7029942410648652,
+          "x": -0.7028718767336224,
           "y": 0.35,
           "depth": 0
         },
         {
-          "x": 0.09461488971822025,
+          "x": 0.09458214299171451,
           "y": 0.3,
           "depth": -0.002
         },
         {
-          "x": 0.7164471330705601,
+          "x": 0.7164116863694341,
           "y": 0.38,
           "depth": -0.004
         }
@@ -596,7 +596,7 @@ PASS: campaign, hazards, economy, persistence, records {
         3.5,
         2.1
       ],
-      "clock": 4.401300000000006
+      "clock": 4.4789999999999885
     },
     "render": {
       "calls": 141,
@@ -625,8 +625,8 @@ PASS: campaign, hazards, economy, persistence, records {
       "triangles": 2158
     },
     "shop": {
-      "calls": 122,
-      "triangles": 2036
+      "calls": 123,
+      "triangles": 2056
     },
     "solenne-play": {
       "calls": 189,
@@ -637,12 +637,12 @@ PASS: campaign, hazards, economy, persistence, records {
       "triangles": 2858
     },
     "leaderboard": {
-      "calls": 169,
-      "triangles": 2870
+      "calls": 168,
+      "triangles": 2858
     }
   },
   "render": {
-    "calls": 194,
-    "triangles": 3192
+    "calls": 192,
+    "triangles": 3168
   }
 }

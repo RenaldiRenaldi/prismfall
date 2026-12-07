@@ -2,14 +2,14 @@
   {
     "id": "ember06",
     "branch": "upper",
-    "elapsed": 6.7083333333334565,
+    "elapsed": 7.258333333333484,
     "fuel": 96.21333333333274,
     "lives": 3,
     "collected": 5,
     "landings": [
       {
         "x": 5,
-        "y": 0.6,
+        "y": 1.9,
         "color": "gold"
       },
       {
@@ -37,14 +37,14 @@
   {
     "id": "ember06",
     "branch": "lower",
-    "elapsed": 7.608333333333501,
+    "elapsed": 8.058333333333517,
     "fuel": 96.21333333333274,
     "lives": 3,
     "collected": 4,
     "landings": [
       {
         "x": 5,
-        "y": 0.6,
+        "y": 1.9,
         "color": "gold"
       },
       {
@@ -77,14 +77,14 @@
   {
     "id": "solenne03",
     "branch": "upper",
-    "elapsed": 7.5000000000001625,
-    "fuel": 95.65000000000066,
+    "elapsed": 8.000000000000187,
+    "fuel": 94.82500000000078,
     "lives": 3,
     "collected": 4,
     "landings": [
       {
         "x": 4.5,
-        "y": 0.8,
+        "y": 2.43,
         "color": "gold"
       },
       {
@@ -117,14 +117,14 @@
   {
     "id": "solenne03",
     "branch": "lower",
-    "elapsed": 8.500000000000158,
+    "elapsed": 8.900000000000135,
     "fuel": 94.82500000000078,
     "lives": 3,
     "collected": 3,
     "landings": [
       {
         "x": 4.5,
-        "y": 0.8,
+        "y": 2.43,
         "color": "gold"
       },
       {
@@ -162,38 +162,38 @@
   {
     "id": "solenne05",
     "branch": "upper",
-    "elapsed": 7.45000000000016,
-    "fuel": 89.4250000000016,
+    "elapsed": 8.350000000000167,
+    "fuel": 89.68750000000156,
     "lives": 3,
     "collected": 5,
     "landings": [
       {
         "x": 4.5,
-        "y": 0.8,
+        "y": 2.51,
         "color": "gold"
       },
       {
-        "x": 9,
+        "x": 10.3,
         "y": 1.7,
         "color": "gold"
       },
       {
-        "x": 13.5,
+        "x": 18,
         "y": 0.2,
         "color": "teal"
       },
       {
-        "x": 18,
+        "x": 22.5,
         "y": 1.8,
         "color": "rose"
       },
       {
-        "x": 22.5,
-        "y": 2.6,
+        "x": 27,
+        "y": 3.3,
         "color": "rose"
       },
       {
-        "x": 27,
+        "x": 31.5,
         "y": 0.9,
         "color": "rose"
       }
@@ -202,14 +202,14 @@
   {
     "id": "solenne05",
     "branch": "lower",
-    "elapsed": 8.500000000000158,
-    "fuel": 89.38750000000161,
+    "elapsed": 9.150000000000121,
+    "fuel": 89.68750000000156,
     "lives": 3,
     "collected": 4,
     "landings": [
       {
         "x": 4.5,
-        "y": 0.8,
+        "y": 2.51,
         "color": "gold"
       },
       {
@@ -223,22 +223,22 @@
         "color": "teal"
       },
       {
-        "x": 13.5,
+        "x": 18,
         "y": 0.2,
         "color": "teal"
       },
       {
-        "x": 18,
+        "x": 22.5,
         "y": 1.8,
         "color": "rose"
       },
       {
-        "x": 22.5,
-        "y": 2.6,
+        "x": 27,
+        "y": 3.3,
         "color": "rose"
       },
       {
-        "x": 27,
+        "x": 31.5,
         "y": 0.9,
         "color": "rose"
       }
@@ -247,14 +247,14 @@
   {
     "id": "solenne07",
     "branch": "upper",
-    "elapsed": 7.71666666666684,
-    "fuel": 86.1250000000021,
+    "elapsed": 8.266666666666838,
+    "fuel": 85.78750000000215,
     "lives": 3,
     "collected": 4,
     "landings": [
       {
         "x": 4.5,
-        "y": 0.9,
+        "y": 2.59,
         "color": "gold"
       },
       {
@@ -287,14 +287,14 @@
   {
     "id": "solenne07",
     "branch": "lower",
-    "elapsed": 8.816666666666807,
+    "elapsed": 9.216666666666784,
     "fuel": 85.82500000000215,
     "lives": 3,
     "collected": 3,
     "landings": [
       {
         "x": 4.5,
-        "y": 0.9,
+        "y": 2.59,
         "color": "gold"
       },
       {

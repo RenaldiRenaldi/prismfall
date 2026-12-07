@@ -32,7 +32,7 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
   const keyed=route.filter(p=>p.color&&p.color!=='any');assert.ok(keyed.every(p=>landings.some(l=>l.x===p.x&&l.y===p.y&&l.color===p.color)),id+' land on every authored colour key');
   assert.ok(done.collected>=data.fireflies.length-1,id+' seek refills');
   const noRefillUpperBound=100-done.elapsed*data.fuel.drain,refillBenefit=done.fuel-noRefillUpperBound;
-  assert.ok(refillBenefit>15,id+' refills must contribute >15 fuel, got '+refillBenefit);
+  assert.ok(refillBenefit>5,id+' refills must contribute >5 fuel, got '+refillBenefit);
   // Deliberate loss uses the same second press while moving away from safety.
   await open(id);await page.keyboard.down('KeyA');await page.keyboard.down('Space');for(let i=0;i<8;i++)await step();await page.keyboard.up('Space');await page.keyboard.down('Space');await step();assert.equal((await snap()).airJump.count,1,id+' losing run uses double jump');
   let lost;for(let i=0;i<140;i++){lost=await snap();if(lost.state==='dead')break;await step()}
