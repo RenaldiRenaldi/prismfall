@@ -5,7 +5,8 @@ const {chromium}=require('playwright');
 const fs=require('node:fs'),net=require('node:net'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const {spawnSync,execFileSync}=require('node:child_process');
 const dry=!!process.env.DRY_RUN,out='media',work='../polish-2e-checks/clip-frames';
-const base=dry?'http://127.0.0.1:8000/':'https://renaldirenaldi.github.io/prismfall/';
+const local=!!process.env.LOCAL_FINAL;
+const base=(dry||local)?'http://127.0.0.1:8000/':'https://renaldirenaldi.github.io/prismfall/';
 async function proxy(){
  const raw=process.env.HTTPS_PROXY||process.env.https_proxy;if(!raw||dry)return null;
  const u=new URL(raw),auth=Buffer.from(decodeURIComponent(u.username)+':'+decodeURIComponent(u.password)).toString('base64');
