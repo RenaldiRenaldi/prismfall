@@ -256,6 +256,9 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
       await page.click((await snap()).level==='solenne08'?'#next-level':'#upgrade-shop');
       await page.waitForFunction(()=>document.querySelector('#next-world'));
       const shop=await snap();
+      assert.equal(await page.locator('#screen-kicker').innerText(),'REY · KEEPER’S LOG');
+      const keeperLog=await page.locator('#screen-description').innerText();
+      assert.ok(keeperLog.includes(done.world)&&keeperLog.includes({VESPER:'gold',EMBER:'teal',SOLENNE:'rose'}[done.world]),'authored world completion opens its keeper log');
       if(i===7){
         shopBank1=shop.bank;
         assert.equal(shop.effects.capacity,100);assert.equal(shop.effects.radius,3.8);assert.equal(shop.effects.magnet,.85);
