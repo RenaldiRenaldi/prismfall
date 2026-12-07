@@ -39,6 +39,7 @@
         "vesper-01:6",
         "vesper-01:7"
       ],
+      "secrets": [],
       "upgrades": {
         "capacity": 0,
         "radius": 0,
@@ -165,35 +166,51 @@
     "fireflies": [
       {
         "taken": true,
-        "locked": false
+        "locked": false,
+        "hidden": false,
+        "visible": false
       },
       {
         "taken": true,
-        "locked": false
+        "locked": false,
+        "hidden": false,
+        "visible": false
       },
       {
         "taken": true,
-        "locked": false
+        "locked": false,
+        "hidden": false,
+        "visible": false
       },
       {
         "taken": true,
-        "locked": false
+        "locked": false,
+        "hidden": false,
+        "visible": false
       },
       {
         "taken": true,
-        "locked": false
+        "locked": false,
+        "hidden": false,
+        "visible": false
       },
       {
         "taken": true,
-        "locked": false
+        "locked": false,
+        "hidden": false,
+        "visible": false
       },
       {
         "taken": true,
-        "locked": false
+        "locked": false,
+        "hidden": false,
+        "visible": false
       },
       {
         "taken": true,
-        "locked": false
+        "locked": false,
+        "hidden": false,
+        "visible": false
       }
     ],
     "player": {
@@ -237,14 +254,14 @@
       "sourceTint": 16763176,
       "rimTint": 16763176,
       "lanternPosition": [
-        43.10384348539101,
-        1.9767080190819961,
-        0.07944668138522464
+        43.10381007832921,
+        1.9766756991684256,
+        0.07945003327181531
       ],
       "beamOrigin": [
-        43.103843688964844,
-        1.9767081141471863,
-        0.07944668084383011
+        43.103811264038086,
+        1.9766756296157837,
+        0.07945003360509872
       ]
     },
     "keeper": {
@@ -264,10 +281,10 @@
       ],
       "arms": [
         -0.083115947677067,
-        0.008849114625929067
+        0.008786469036949435
       ],
       "head": 0,
-      "chest": 0.9940809185366978,
+      "chest": 0.9940733223021283,
       "gaitPhase": 44.83198160776947
     },
     "sky": {
@@ -275,27 +292,27 @@
       "heroStars": 52,
       "veils": [
         {
-          "x": -0.13595770891992542,
+          "x": -0.13594452136213953,
           "alpha": 0.115
         },
         {
-          "x": 0.1525773925733882,
+          "x": 0.15258260625990494,
           "alpha": 0.055
         }
       ],
       "clouds": [
         {
-          "x": -0.6942897047427915,
+          "x": -0.6942961792666431,
           "y": 0.35,
           "depth": 0
         },
         {
-          "x": 0.09288335318990681,
+          "x": 0.09288415894145657,
           "y": 0.3,
           "depth": -0.002
         },
         {
-          "x": 0.7134556695334398,
+          "x": 0.7134582735598451,
           "y": 0.38,
           "depth": -0.004
         }
@@ -332,7 +349,7 @@
         3.5,
         2.1
       ],
-      "clock": 10.090699999999265
+      "clock": 10.086299999999824
     },
     "render": {
       "calls": 125,
