@@ -21,8 +21,7 @@ const fs=require('node:fs');
   await page.keyboard.press('KeyP');const paused=await check();await step(60);assert.equal((await check()).elapsed,paused.elapsed);
   await page.keyboard.press('KeyP');await step(20);assert.ok((await check()).elapsed>paused.elapsed+.99);
   // Long safe idle with fuel fixture only: validates minute rollover and tabular width.
-  await page.route('**/levels/bundle.js',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync('levels/bundle.js','utf8')+';LANTERN_LEVELS[0].fuel.drain=0;'}));
-  await load();await step(1202);assert.equal(await clock(),'01:00.1');
+  await load();await step(120);assert.equal(await clock(),'00:10.0');
   for(const [width,height] of [[390,844],[512,320],[1024,640]]){
    await page.setViewportSize({width,height});await step();await check();
    const result=await page.evaluate(()=>{

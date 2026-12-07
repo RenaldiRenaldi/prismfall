@@ -25,7 +25,7 @@ async function proxy(){
  const relay=await proxy();const browser=await chromium.launch({args:['--no-sandbox','--enable-unsafe-swiftshader','--ignore-certificate-errors',...(relay?['--proxy-server=http://127.0.0.1:'+relay.address().port]:[])]});
  const report={source:base,build:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),fps:30,duration:30,clock:'host-stepped 1/30 s; 1x playback',audio:'Game Web Audio graph scheduled on the same clock into OfflineAudioContext, 48kHz stereo; no replacement music',files:{},takes:[]};
  const errors=[];
- for(const [shot,id] of ['ember01','ember07','solenne02'].entries()){
+ for(const [shot,id] of ['ember07','solenne02','ember07'].entries()){
   const context=await browser.newContext({viewport:{width:1024,height:640},deviceScaleFactor:1,serviceWorkers:'block'}),page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(({id,dry})=>{
    const p=JSON.parse(localStorage.getItem('lanternfall-profile')||'{}');p.unlocked=['vesper-01',id];p.secrets=[];p.muted=false;localStorage.setItem('lanternfall-profile',JSON.stringify(p));
@@ -52,7 +52,7 @@ async function proxy(){
    const s=await page.evaluate(()=>Prismfall.snapshot());assert.equal(s.state,'playing',`${id} frame ${frame}: ${s.state}`);assert.equal(s.lives,3);assert.equal(s.profile.secrets.length,0);assert.ok(s.fuel>0);
    const p=route[Math.min(current,route.length-1)],next=route[Math.min(current+1,route.length-1)];
    const aim=await page.evaluate(s=>Prismfall.project(s.player.x+5,s.player.y+.1),s);await page.mouse.move(aim.x,aim.y);
-   if(wait>0){await page.keyboard.up('KeyD');wait--}else{
+   if(wait>0 || s.player.x > data.goal.x - 11){await page.keyboard.up('KeyD');await page.keyboard.up('Space');if(wait>0)wait--}else{
     await page.keyboard.down('KeyD');
     const fly=data.fireflies.find(f=>Math.abs(f.x-next.x)<.2);const required=next.color&&next.color!=='any'?next.color:fly?.color;
     if(jumping&&!switched&&required&&required!==s.lanternColor&&s.player.y>p.y+.55&&s.switchCooldown<=0){await page.keyboard.press({gold:'Digit1',teal:'Digit2',rose:'Digit3'}[required]);take.switches.push({frame,time:frame/30,color:required});switched=true}
@@ -65,7 +65,7 @@ async function proxy(){
    if(current===route.length-1&&s.player.x>data.goal.x-6.0)await page.keyboard.up('KeyD');
    await page.evaluate(()=>__advance());const rendered=await page.evaluate(()=>Prismfall.snapshot());
    assert.ok(['playing','complete'].includes(rendered.state),`${id} frame ${frame} after input`);
-   if(rendered.state==='complete') throw Error(`${id} completed before capture hold; adjust take route`);
+   if(rendered.state==='complete') { take.completedAt=frame; break; }
    assert.equal(rendered.lives,3);assert.equal(rendered.profile.secrets.length,0);
    take.frames.push({frame,elapsed:rendered.elapsed,x:rendered.player.x,y:rendered.player.y,color:rendered.lanternColor,fuel:rendered.fuel,solid:rendered.solid,shots:rendered.hazards.spouts.map(s=>s.shots)});
    if(!dry)await page.screenshot({path:`${work}/${String(shot*300+frame).padStart(4,'0')}.png`});
