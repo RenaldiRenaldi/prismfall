@@ -62,9 +62,10 @@ async function proxy(){
     if(jumping&&s.player.grounded&&s.player.x>p.x+p.width/2+.1){current++;jumping=false;await page.keyboard.up('Space');await page.keyboard.up('KeyD');wait=10}
    }
    // Stay on the final ledge, leaving victory and further crossings to the player.
-   if(current===route.length-1&&s.player.x>data.goal.x-1.8)await page.keyboard.up('KeyD');
+   if(current===route.length-1&&s.player.x>data.goal.x-6.0)await page.keyboard.up('KeyD');
    await page.evaluate(()=>__advance());const rendered=await page.evaluate(()=>Prismfall.snapshot());
-   assert.equal(rendered.state,'playing',`${id} frame ${frame} after input`);
+   assert.ok(['playing','complete'].includes(rendered.state),`${id} frame ${frame} after input`);
+   if(rendered.state==='complete') throw Error(`${id} completed before capture hold; adjust take route`);
    assert.equal(rendered.lives,3);assert.equal(rendered.profile.secrets.length,0);
    take.frames.push({frame,elapsed:rendered.elapsed,x:rendered.player.x,y:rendered.player.y,color:rendered.lanternColor,fuel:rendered.fuel,solid:rendered.solid,shots:rendered.hazards.spouts.map(s=>s.shots)});
    if(!dry)await page.screenshot({path:`${work}/${String(shot*300+frame).padStart(4,'0')}.png`});
