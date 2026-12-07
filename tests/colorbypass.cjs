@@ -5,6 +5,7 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
  const browser=await chromium.launch({args:['--no-sandbox','--enable-unsafe-swiftshader'],executablePath:process.env.CHROMIUM_PATH||undefined});
  const context=await browser.newContext({viewport:{width:1024,height:640},serviceWorkers:'block'}),page=await context.newPage(),report=[],errors=[];
  page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(require('./level-fixture.cjs'));
  await page.addInitScript(()=>{let q=[],t=0;performance.now=()=>t;requestAnimationFrame=f=>q.push(f);window.__advance=()=>{t+=50;const b=q;q=[];b.forEach(f=>f(t))}});
  const step=()=>page.evaluate(()=>__advance()),snap=()=>page.evaluate(()=>Prismfall.snapshot());
  for(const skip of [2,3,4]){

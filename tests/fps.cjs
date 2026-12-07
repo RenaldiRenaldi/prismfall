@@ -19,6 +19,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8000';
     page.on('request', r => {
       if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== new URL(base).origin) remote.push(r.url());
     });
+    await page.addInitScript(require('./level-fixture.cjs'));
     await page.addInitScript(() => {
       let callbacks = [], time = performance.now();
       window.requestAnimationFrame = fn => callbacks.push(fn);

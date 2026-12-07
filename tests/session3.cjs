@@ -16,6 +16,7 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
   const screenRenders={};
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+  await page.addInitScript(require('./level-fixture.cjs'));
   await page.addInitScript(()=>{
     let callbacks=[],time=performance.now();
     window.requestAnimationFrame=fn=>callbacks.push(fn);
@@ -86,7 +87,7 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
   const continueNext=async()=>{
     const before=await snap();
     if(before.level==='vesper08'||before.level==='ember08'){
-      await page.click('#next-level');
+      await page.click((await snap()).level==='solenne08'?'#next-level':'#upgrade-shop');
       await page.waitForFunction(()=>document.querySelector('#next-world'));return;
     }
     if(before.level==='solenne08')return;
@@ -109,6 +110,7 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
   const fallbackContext=await browser.newContext({viewport:{width:800,height:600},serviceWorkers:'block'});
   const fallback=await fallbackContext.newPage(),fallbackErrors=[];
   fallback.on('pageerror',e=>fallbackErrors.push(e.message));
+  await fallback.addInitScript(require('./level-fixture.cjs'));
   await fallback.addInitScript(()=>{
     Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new Error('storage denied')}});
     let callbacks=[],time=performance.now();
@@ -131,6 +133,7 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
   const hazardContext=await browser.newContext({viewport:{width:1024,height:640},serviceWorkers:'block'});
   const hazardPage=await hazardContext.newPage(),hazardErrors=[];
   hazardPage.on('pageerror',e=>hazardErrors.push(e.message));
+  await hazardPage.addInitScript(require('./level-fixture.cjs'));
   await hazardPage.addInitScript(()=>{
     let callbacks=[],time=performance.now();window.requestAnimationFrame=fn=>callbacks.push(fn);
     window.__advance=(ms=50)=>{time+=ms;const b=callbacks;callbacks=[];b.forEach(fn=>fn(time))};
@@ -250,7 +253,7 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
     all.push({id,fuel:+done.fuel.toFixed(2),fireflies:done.collected,elapsed:+done.elapsed.toFixed(2),render:done.render});
     if(i===0)assert.equal(done.profile.bestWorlds.VESPER,undefined,'one crossing cannot establish a world record');
     if((i+1)%8===0){
-      await page.click('#next-level');
+      await page.click((await snap()).level==='solenne08'?'#next-level':'#upgrade-shop');
       await page.waitForFunction(()=>document.querySelector('#next-world'));
       const shop=await snap();
       if(i===7){

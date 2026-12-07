@@ -26,6 +26,7 @@ const source=fs.readFileSync('game.js','utf8');
       if(hides[variant])code=code.replace('    renderer.render(scene, camera);',hides[variant]+'\n    renderer.render(scene, camera);');
       return r.fulfill({contentType:'application/javascript',body:code});
     });
+    await page.addInitScript(require('./level-fixture.cjs'));
     await page.addInitScript(()=>{
       let callbacks=[],time=null;window.requestAnimationFrame=fn=>callbacks.push(fn);
       window.__advance=()=>{if(time===null)time=performance.now();time+=50;const batch=callbacks;callbacks=[];batch.forEach(fn=>fn(time));};

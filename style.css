@@ -654,3 +654,9 @@ h1 span {
 #screen:has(#instructions:not([hidden])) #screen-rule { margin: 18px 0 14px; }
 #screen:has(#instructions:not([hidden])) .primary { margin: 14px 0 16px; }
 #screen:has(#instructions:not([hidden])) .fine { margin-top: 16px; }
+
+/* The onward action is first and stays readable on narrow results screens. */
+#screen:has(#level-medal) #next-level { margin-left: 0; margin-right: 16px; color: #0b1026; }
+.level-choice .lock { font-size: 14px; opacity: 1; }
+#screen:has(#level-medal) .screen-bottom { display: none; }
+.level-choice span { padding-right: 14px; }

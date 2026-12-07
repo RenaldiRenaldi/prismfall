@@ -23,9 +23,9 @@
     },
     {
       "id": "vesper03",
-      "fuel": 96.08,
+      "fuel": 96.05,
       "fireflies": 5,
-      "elapsed": 6.18,
+      "elapsed": 6.19,
       "render": {
         "calls": 131,
         "triangles": 2132
@@ -33,9 +33,9 @@
     },
     {
       "id": "vesper04",
-      "fuel": 96.13,
+      "fuel": 95.95,
       "fireflies": 5,
-      "elapsed": 6.3,
+      "elapsed": 6.24,
       "render": {
         "calls": 149,
         "triangles": 2328
@@ -43,9 +43,9 @@
     },
     {
       "id": "vesper05",
-      "fuel": 96.21,
+      "fuel": 96.35,
       "fireflies": 5,
-      "elapsed": 6.48,
+      "elapsed": 6.46,
       "render": {
         "calls": 149,
         "triangles": 2328
@@ -53,9 +53,9 @@
     },
     {
       "id": "vesper06",
-      "fuel": 95.87,
+      "fuel": 95.84,
       "fireflies": 5,
-      "elapsed": 6.25,
+      "elapsed": 6.28,
       "render": {
         "calls": 149,
         "triangles": 2328
@@ -63,9 +63,9 @@
     },
     {
       "id": "vesper07",
-      "fuel": 96.29,
+      "fuel": 96.16,
       "fireflies": 5,
-      "elapsed": 6.52,
+      "elapsed": 6.51,
       "render": {
         "calls": 147,
         "triangles": 2304
@@ -85,7 +85,7 @@
       "id": "ember01",
       "fuel": 145.47,
       "fireflies": 4,
-      "elapsed": 5.34,
+      "elapsed": 5.35,
       "render": {
         "calls": 127,
         "triangles": 2078
@@ -93,7 +93,7 @@
     },
     {
       "id": "ember02",
-      "fuel": 145.44,
+      "fuel": 145.41,
       "fireflies": 5,
       "elapsed": 6.18,
       "render": {
@@ -113,9 +113,9 @@
     },
     {
       "id": "ember04",
-      "fuel": 145.6,
+      "fuel": 145.57,
       "fireflies": 5,
-      "elapsed": 6.38,
+      "elapsed": 6.45,
       "render": {
         "calls": 139,
         "triangles": 2492
@@ -135,7 +135,7 @@
       "id": "ember06",
       "fuel": 145.55,
       "fireflies": 5,
-      "elapsed": 6.96,
+      "elapsed": 6.94,
       "render": {
         "calls": 166,
         "triangles": 2903
@@ -145,7 +145,7 @@
       "id": "ember07",
       "fuel": 145.28,
       "fireflies": 5,
-      "elapsed": 6.83,
+      "elapsed": 6.78,
       "render": {
         "calls": 158,
         "triangles": 2698
@@ -153,9 +153,9 @@
     },
     {
       "id": "ember08",
-      "fuel": 145.31,
+      "fuel": 145.41,
       "fireflies": 5,
-      "elapsed": 6.79,
+      "elapsed": 6.81,
       "render": {
         "calls": 158,
         "triangles": 2698
@@ -163,9 +163,9 @@
     },
     {
       "id": "solenne01",
-      "fuel": 138.26,
+      "fuel": 138.3,
       "fireflies": 5,
-      "elapsed": 7.78,
+      "elapsed": 7.82,
       "render": {
         "calls": 178,
         "triangles": 3030
@@ -173,29 +173,29 @@
     },
     {
       "id": "solenne02",
-      "fuel": 122.89,
+      "fuel": 122.78,
       "fireflies": 5,
-      "elapsed": 8.08,
+      "elapsed": 8.06,
       "render": {
-        "calls": 195,
-        "triangles": 3222
+        "calls": 196,
+        "triangles": 3226
       }
     },
     {
       "id": "solenne03",
       "fuel": 144.04,
       "fireflies": 5,
-      "elapsed": 7.66,
+      "elapsed": 7.67,
       "render": {
-        "calls": 186,
-        "triangles": 3242
+        "calls": 184,
+        "triangles": 3218
       }
     },
     {
       "id": "solenne04",
-      "fuel": 122.66,
+      "fuel": 122.63,
       "fireflies": 5,
-      "elapsed": 7.83,
+      "elapsed": 7.84,
       "render": {
         "calls": 180,
         "triangles": 3290
@@ -213,29 +213,29 @@
     },
     {
       "id": "solenne06",
-      "fuel": 138.53,
+      "fuel": 138.38,
       "fireflies": 5,
-      "elapsed": 7.93,
+      "elapsed": 8.02,
       "render": {
-        "calls": 187,
-        "triangles": 3368
+        "calls": 186,
+        "triangles": 3364
       }
     },
     {
       "id": "solenne07",
-      "fuel": 118.65,
+      "fuel": 118.8,
       "fireflies": 4,
-      "elapsed": 8.01,
+      "elapsed": 7.88,
       "render": {
-        "calls": 209,
-        "triangles": 3608
+        "calls": 211,
+        "triangles": 3632
       }
     },
     {
       "id": "solenne08",
-      "fuel": 135.11,
+      "fuel": 134.93,
       "fireflies": 4,
-      "elapsed": 7.53,
+      "elapsed": 7.62,
       "render": {
         "calls": 192,
         "triangles": 3168
@@ -286,7 +286,9 @@
     "bank": 4,
     "profile": {
       "unlocked": [
-        "vesper-01"
+        "vesper-01",
+        "solenne04",
+        "ember02"
       ],
       "bank": 4,
       "banked": [
@@ -321,8 +323,8 @@
       "shades": [],
       "wisps": [
         {
-          "x": 21.712511454326453,
-          "y": 4.365874938472301,
+          "x": 21.719233009919865,
+          "y": 4.377945703764999,
           "invulnerable": 1
         }
       ],
@@ -436,8 +438,8 @@
       false
     ],
     "pool": {
-      "x": 23.9095439201165,
-      "y": 2.6925858859967287
+      "x": 23.90976129847641,
+      "y": 2.693074996650309
     },
     "camera": {
       "x": 24.028551878943315,
@@ -448,14 +450,14 @@
       "sourceTint": 60866,
       "rimTint": 60866,
       "lanternPosition": [
-        22.0072384718974,
-        3.922698716665398,
-        0.09355005869639499
+        22.00617052907705,
+        3.921536015065658,
+        0.09365721038908054
       ],
       "beamOrigin": [
-        22.007238388061523,
-        3.922698825597763,
-        0.09355005621910095
+        22.00617027282715,
+        3.921536087989807,
+        0.09365721046924591
       ]
     },
     "keeper": {
@@ -475,10 +477,10 @@
       ],
       "arms": [
         -0.19093565728857664,
-        -0.0687378092866925
+        -0.07080136602886435
       ],
-      "head": 0.09409344584799172,
-      "chest": 1.0075915727304225,
+      "head": 0.10407618502939896,
+      "chest": 1.0077214794312621,
       "gaitPhase": 24.80054689442212
     },
     "sky": {
@@ -486,27 +488,27 @@
       "heroStars": 52,
       "veils": [
         {
-          "x": -0.13745276721692554,
+          "x": -0.13766589820433797,
           "alpha": 0.115
         },
         {
-          "x": 0.17458776835355805,
+          "x": 0.1749378629695346,
           "alpha": 0.055
         }
       ],
       "clouds": [
         {
-          "x": -0.7028718767336224,
+          "x": -0.7029677781373703,
           "y": 0.35,
           "depth": 0
         },
         {
-          "x": 0.09458214299171451,
+          "x": 0.09460778855642499,
           "y": 0.3,
           "depth": -0.002
         },
         {
-          "x": 0.7164116863694341,
+          "x": 0.7164394823691287,
           "y": 0.38,
           "depth": -0.004
         }
@@ -543,7 +545,7 @@
         3.5,
         2.1
       ],
-      "clock": 4.4789999999999885
+      "clock": 4.418099999999616
     },
     "render": {
       "calls": 141,

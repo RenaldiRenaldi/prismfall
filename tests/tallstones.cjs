@@ -12,6 +12,7 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
  for(const width of [1024,512,390]){
   const context=await browser.newContext({viewport:{width,height:width===390?844:640},serviceWorkers:'block'});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(require('./level-fixture.cjs'));
   await page.addInitScript(()=>{let q=[],t=0;performance.now=()=>t;requestAnimationFrame=f=>q.push(f);window.__advance=()=>{t+=20;const b=q;q=[];b.forEach(f=>f(t))}});
   const step=()=>page.evaluate(()=>__advance()),snap=()=>page.evaluate(()=>Prismfall.snapshot());
   for(const world of ['ember','solenne'])for(let n=1;n<=8;n++){

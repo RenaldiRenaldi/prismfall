@@ -17,6 +17,7 @@ const assert = require("node:assert/strict");
   page.on("request", (r) => {
     if (/^https?:/.test(r.url())) requests.push(r.url());
   });
+  await page.addInitScript(require('./level-fixture.cjs'));
   await page.addInitScript(() => {
     const Original = window.AudioContext;
     window.AudioContext = class extends Original {

@@ -13,6 +13,7 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
   let landings=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+  await page.addInitScript(require('./level-fixture.cjs'));
   await page.addInitScript(()=>{
     if(new URLSearchParams(location.search).get('storage')==='session')
       Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new Error('storage denied')}});

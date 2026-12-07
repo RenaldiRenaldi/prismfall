@@ -31,16 +31,12 @@
   }
   const requested = new URLSearchParams(location.search).get("level");
   const requestedId=requested==="vesper01"?"vesper-01":requested;
-  const level = window.LANTERN_LEVELS.find((l) => l.id === requestedId) || window.LANTERN_LEVELS[0];
-  const prismatic = level.world !== "VESPER";
   const campaign = [
     ["vesper-01", ...Array.from({length:7},(_,i)=>"vesper"+String(i+2).padStart(2,"0"))],
     Array.from({length:8},(_,i)=>"ember"+String(i+1).padStart(2,"0")),
     Array.from({length:8},(_,i)=>"solenne"+String(i+1).padStart(2,"0")),
   ];
   const campaignIds = campaign.flat();
-  const campaignIndex = campaignIds.indexOf(level.id);
-  const worldNumber = campaign.findIndex((list)=>list.includes(level.id));
   const memoryStore = {};
   const blankProfile = () => ({
     unlocked:["vesper-01"], bank:0, banked:[], upgrades:{capacity:0,radius:0,magnet:0},
@@ -72,7 +68,17 @@
   profile.unlocked = Array.isArray(profile.unlocked) ? profile.unlocked : ["vesper-01"];
   profile.banked = Array.isArray(profile.banked) ? profile.banked : [];
   profile.bestWorlds ||= {}; profile.runWorlds ||= {};
-  const isUnlocked = (id) => profile.unlocked.includes(id);
+  const isUnlocked = (id) => id === campaignIds[0] || profile.unlocked.includes(id);
+  // Apply the same lock to links/bookmarks as to the picker.
+  const level = window.LANTERN_LEVELS.find(l => l.id === requestedId && isUnlocked(l.id)) || window.LANTERN_LEVELS[0];
+  if (requestedId && requestedId !== level.id) {
+    const url = new URL(location.href); url.searchParams.set("level", level.id);
+    history.replaceState(null, "", url);
+    sessionRemove("lanternfall-autostart"); sessionRemove("lanternfall-continue-run");
+  }
+  const prismatic = level.world !== "VESPER";
+  const campaignIndex = campaignIds.indexOf(level.id);
+  const worldNumber = campaign.findIndex(list => list.includes(level.id));
   function saveProfile(){ writeStored("lanternfall-profile",profile); }
   function sessionGet(key) { try{return sessionStorage.getItem(key)}catch{return memoryStore[key]??null} }
   function sessionSet(key,value) { try{sessionStorage.setItem(key,String(value))}catch{memoryStore[key]=String(value)} }
@@ -912,9 +918,13 @@
   nextButton.onclick = () => {
     if (state === "paused") { showLevelSelect(); return; }
     if (state !== "complete") return;
-    if ((campaignIndex + 1) % 8 === 0) { showShop(); return; }
+    if (campaignIndex === campaignIds.length - 1) { showShop(); return; }
     navigateTo(campaignIds[campaignIndex + 1], true, true);
   };
+  const shopButton = document.createElement("button");
+  shopButton.id = "upgrade-shop"; shopButton.className = "secondary"; shopButton.hidden = true;
+  shopButton.textContent = "Open the upgrade shop →";
+  nextButton.after(shopButton); shopButton.onclick = showShop;
   const worldNames = ["VESPER / THE DROWNED SHORE","EMBER / THE PRISMATIC CROSSING","SOLENNE / THE LAST NIGHT"];
   const levelNumber = String((campaignIndex % 8) + 1).padStart(2,"0");
   document.querySelector(".location .eyebrow").textContent = "WORLD 0" + (worldNumber+1) + " / " + worldNames[worldNumber].split(" / ")[1];
@@ -1150,6 +1160,7 @@
     saveProfile();
   }
   function navigateTo(id,carryLives=false,continueRun=false) {
+    if (!isUnlocked(id)) return;
     if(carryLives)sessionSet("lanternfall-next-lives",lives);
     if(continueRun){sessionSet("lanternfall-continue-run","1");sessionSet("lanternfall-autostart","1");}
     const url=new URL(location.href);url.searchParams.set("level",id);location.href=url.href;
@@ -1165,6 +1176,7 @@
     $("instructions").hidden=true;$("screen-note").hidden=true;
     $("results").hidden=false;$("results").innerHTML=html;
     document.querySelector(".intro-line").hidden=true;showTitleTools(false);
+    nextButton.hidden=true; shopButton.hidden=true;
   }
   function returnToTitle(){setState("title");showTitleTools(true);}
   function showLevelSelect() {
@@ -1173,7 +1185,7 @@
     const groups=worlds.map(([world,ids],wi)=>'<section class="level-world"><h3>0'+(wi+1)+' · '+world+'</h3><div class="level-grid">'+ids.map((id,i)=>{
       const data=window.LANTERN_LEVELS.find((l)=>l.id===id),unlocked=isUnlocked(id);
       const medal=profile.bestLevels?.[id]?.medal;
-      return '<button class="level-choice '+(unlocked?"":"locked")+'" data-level="'+id+'" '+(unlocked?"":"disabled")+'><b>'+String(i+1).padStart(2,"0")+'</b><span>'+data.name+'</span>'+(medal?'<i class="medal '+medal+'" aria-label="'+medal+' medal">◆</i>':unlocked?"":"<i>LOCKED</i>")+'</button>';
+      return '<button class="level-choice '+(unlocked?"":"locked")+'" data-level="'+id+'" '+(unlocked?"":"disabled")+'><b>'+String(i+1).padStart(2,"0")+'</b><span>'+data.name+'</span>'+(medal?'<i class="medal '+medal+'" aria-label="'+medal+' medal">◆</i>':unlocked?"":"<i class=\"lock\" aria-label=\"Locked\">&#128274;</i>")+'</button>';
     }).join("")+'</div></section>').join("");
     showMenu("CHOOSE A<span> CROSSING</span>","WORLD / LEVEL SELECT","The route opens one crossing at a time.",groups+'<button class="secondary" data-back>Back to the night</button>');
     $("results").querySelectorAll("[data-level]").forEach((b)=>b.onclick=()=>navigateTo(b.dataset.level));
@@ -1215,6 +1227,8 @@
   let autoAdvanceTimer=null;
   function setState(next) {
     if(autoAdvanceTimer){clearTimeout(autoAdvanceTimer);autoAdvanceTimer=null;}
+    shopButton.hidden=true;
+    $("primary").className=next==="complete"?"secondary":"primary";
     const previousState=state;
     state = next;
     if(next==="complete"&&previousState!=="complete")recordCompletion();
@@ -1239,6 +1253,7 @@
     if (hum)
       hum.gain.setTargetAtTime(muted?0:(playing ? 0.012 : 0.004), audio.currentTime, 0.2);
     nextButton.hidden = !["paused", "complete"].includes(next);
+    nextButton.className=next==="complete"?"primary":"secondary";
     if (playing) { showTitleTools(false); return; }
     showTitleTools(next === "title");
     $("toast").style.opacity = 0;
@@ -1294,7 +1309,10 @@
     $("screen-description").innerHTML = info[3];
     $("primary").innerHTML = info[4] + " <span>→</span>";
     if (next === "complete") {
-      nextButton.textContent=(campaignIndex+1)%8===0?"Open the upgrade shop →":"Next crossing →";
+      nextButton.textContent=campaignIndex===23?"Journey complete →":"Next crossing →";
+      nextButton.className="primary";
+      $("primary").before(nextButton);
+      shopButton.hidden=(campaignIndex+1)%8!==0 || campaignIndex===23;
       $("primary").textContent="Replay this crossing";
       $("secondary").textContent="World / level select";
       $("secondary").hidden=false;

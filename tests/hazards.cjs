@@ -26,6 +26,7 @@ const baseline='19983ba';
  async function fixture(id='solenne02',hazard=null,width=1024){
   const context=await browser.newContext({viewport:{width,height:width===390?844:width===512?320:640},serviceWorkers:'block',hasTouch:width===390,isMobile:width===390});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(require('./level-fixture.cjs'));
   await page.addInitScript(()=>{let callbacks=[],time=0;performance.now=()=>time;requestAnimationFrame=f=>callbacks.push(f);window.__advance=(ms=50)=>{time+=ms;const b=callbacks;callbacks=[];b.forEach(f=>f(time))}});
   if(hazard)await page.route('**/bundle.js',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync('levels/bundle.js','utf8')+'\n{const l=LANTERN_LEVELS.find(l=>l.id==='+JSON.stringify(id)+');l.platforms=[{x:0,y:0,width:80,depth:3}];l.fireflies=[];l.hazards=[{type:"sea",y:-5},'+JSON.stringify(hazard)+'];}'}));
   await page.goto(base+'?level='+id);await page.waitForFunction(()=>window.Prismfall);
