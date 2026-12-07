@@ -598,7 +598,25 @@ h1 span {
   #screen:has(#level-medal) .secondary { padding: 5px 0; font-size: 11px; }
   #screen:has(#level-medal) .screen-bottom { display: none; }
 }
-.level-choice .medal { font-size: 12px; }
+.level-choice .medal { font-size: 8px; letter-spacing: 0; }
+#results .level-best { color: #d3e4ef; font-size: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: 0; margin-top: 0; }
+#pause-controls { max-width: 430px; margin: 0; font-size: 11px; line-height: 1.5; }
+#pause-controls > div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 3px 0; }
+#pause-controls dt { color: var(--gold); }
+#pause-controls dd { margin: 0; color: #d3e4ef; }
+#screen:has(#pause-controls) { overflow-y: auto; }
+@media (max-width: 700px), (max-height: 520px) {
+  #screen:has(#pause-controls) { justify-content: flex-start; padding-top: 14px; padding-bottom: 24px; }
+  #screen:has(#pause-controls) h1 { font-size: 30px; margin: 6px 0; }
+  #screen:has(#pause-controls) #screen-rule { margin: 6px 0; }
+  #screen:has(#pause-controls) #screen-description { margin: 6px 0; font-size: 11px; }
+  #screen:has(#pause-controls) #results { margin: 8px 0; }
+  #pause-controls { font-size: 10px; }
+  #pause-controls > div { grid-template-columns: 110px 1fr; gap: 8px; padding: 2px 0; }
+  #screen:has(#pause-controls) .primary { min-width: 180px; padding: 10px 14px; margin: 6px 0; }
+  #screen:has(#pause-controls) .secondary { padding: 5px 0; }
+  #screen:has(#pause-controls) .screen-bottom { display: none; }
+}
 
 @media (max-width: 480px) {
   .fuel-block { width: 155px; flex-shrink: 0; }

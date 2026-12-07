@@ -1252,8 +1252,9 @@
     const worlds=[["VESPER",campaign[0]],["EMBER",campaign[1]],["SOLENNE",campaign[2]]];
     const groups=worlds.map(([world,ids],wi)=>'<section class="level-world"><h3>0'+(wi+1)+' · '+world+'</h3><div class="level-grid">'+ids.map((id,i)=>{
       const data=window.LANTERN_LEVELS.find((l)=>l.id===id),unlocked=isUnlocked(id);
-      const medal=profile.bestLevels?.[id]?.medal;
-      return '<button class="level-choice '+(unlocked?"":"locked")+'" data-level="'+id+'" '+(unlocked?"":"disabled")+'><b>'+String(i+1).padStart(2,"0")+'</b><span>'+data.name+'</span>'+(medal?'<i class="medal '+medal+'" aria-label="'+medal+' medal">◆</i>':unlocked?"":"<i class=\"lock\" aria-label=\"Locked\">&#128274;</i>")+'</button>';
+      const best=profile.bestLevels?.[id],medal=best?.medal;
+      const time=Number.isFinite(best?.bestTime)?'<small class="level-best" aria-label="Best time '+formatTime(best.bestTime)+'">BEST '+formatTime(best.bestTime)+'</small>':"";
+      return '<button class="level-choice '+(unlocked?"":"locked")+'" data-level="'+id+'" '+(unlocked?"":"disabled")+'><b>'+String(i+1).padStart(2,"0")+'</b><span>'+data.name+'</span>'+time+(medal?'<i class="medal '+medal+'" aria-label="'+medal+' medal">◆ '+medal.toUpperCase()+'</i>':unlocked?"":"<i class=\"lock\" aria-label=\"Locked\">&#128274;</i>")+'</button>';
     }).join("")+'</div></section>').join("");
     showMenu("CHOOSE A<span> CROSSING</span>","WORLD / LEVEL SELECT","The route opens one crossing at a time.",groups+'<button class="secondary" data-back>Back to the night</button>');
     $("results").querySelectorAll("[data-level]").forEach((b)=>b.onclick=()=>navigateTo(b.dataset.level));
@@ -1329,6 +1330,7 @@
     }
     nextButton.hidden = !["paused", "complete"].includes(next);
     nextButton.className=next==="complete"?"primary":"secondary";
+    $("results").innerHTML = "";
     if (playing) { showTitleTools(false); return; }
     showTitleTools(next === "title");
     $("toast").style.opacity = 0;
@@ -1383,6 +1385,19 @@
     $("screen-rule").textContent = info[2];
     $("screen-description").innerHTML = info[3];
     $("primary").innerHTML = info[4] + " <span>→</span>";
+    if (next === "paused") {
+      const controls=touchDevice ? [
+        ["Move","◀ / ▶"],["Jump / double jump","JUMP · tap again in air"],
+        ["Aim light","Drag on the world"],["Switch colour","COLOUR button"],
+        ["Mute","Sound button"],["Pause / resume","Ⅱ / Continue crossing"],
+      ] : [
+        ["Move","A / D or ← / →"],["Jump / double jump","SPACE / W / ↑ · press again in air"],
+        ["Aim light","Mouse"],["Switch colour","Q or 1 / 2 / 3"],
+        ["Mute","Sound button"],["Pause / resume","ESC / P"],
+      ];
+      $("results").hidden=false;
+      $("results").innerHTML='<dl id="pause-controls" aria-label="Controls">'+controls.map(([action,input])=>'<div><dt>'+action+'</dt><dd>'+input+'</dd></div>').join("")+'</dl>';
+    }
     if (next === "complete") {
       nextButton.textContent=campaignIndex===23?"Journey complete →":"Next crossing →";
       nextButton.className="primary";
