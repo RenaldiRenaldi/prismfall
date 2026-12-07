@@ -5,6 +5,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0,
+          "bpm": 104,
+          "step": 7
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -310,6 +318,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0,
+          "bpm": 104,
+          "step": 12
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -615,6 +631,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0,
+          "bpm": 104,
+          "step": 18
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -920,6 +944,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0,
+          "bpm": 104,
+          "step": 23
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -1227,6 +1259,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.0019315673289183226,
+          "bpm": 104,
+          "step": 24
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -1532,6 +1572,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.00820916114790287,
+          "bpm": 104,
+          "step": 26
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -1837,6 +1885,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.016596149129261713,
+          "bpm": 104,
+          "step": 28
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -2142,6 +2198,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.025131837135148393,
+          "bpm": 104,
+          "step": 30
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -2447,6 +2511,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.033667525141035076,
+          "bpm": 104,
+          "step": 33
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -2752,6 +2824,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.042203213146921756,
+          "bpm": 104,
+          "step": 35
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -3063,6 +3143,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.05800374049546235,
+          "bpm": 104,
+          "step": 39
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -3368,6 +3456,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.06861969585479519,
+          "bpm": 104,
+          "step": 42
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -3673,6 +3769,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.07928930586215355,
+          "bpm": 104,
+          "step": 44
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -3978,6 +4082,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.08995891586951188,
+          "bpm": 104,
+          "step": 45
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -4283,6 +4395,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.10062852587687013,
+          "bpm": 104,
+          "step": 47
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -4588,6 +4708,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.11129813588422839,
+          "bpm": 104,
+          "step": 49
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -4893,6 +5021,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.12196774589158664,
+          "bpm": 104,
+          "step": 51
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -5200,6 +5336,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.1326373558989449,
+          "bpm": 104,
+          "step": 53
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -5507,6 +5651,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.14330696590630315,
+          "bpm": 104,
+          "step": 54
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -5815,6 +5967,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.1529096149129256,
+          "bpm": 104,
+          "step": 56
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -6123,6 +6283,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.16357922492028384,
+          "bpm": 104,
+          "step": 58
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -6431,6 +6599,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.1742488349276421,
+          "bpm": 104,
+          "step": 60
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -6743,6 +6919,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0,
+          "bpm": 104,
+          "step": 6
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -7048,6 +7232,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0,
+          "bpm": 104,
+          "step": 12
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -7353,6 +7545,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0,
+          "bpm": 104,
+          "step": 17
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -7658,6 +7858,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0,
+          "bpm": 104,
+          "step": 23
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -7965,6 +8173,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.0019315673289183226,
+          "bpm": 104,
+          "step": 25
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -8270,6 +8486,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.00820916114790287,
+          "bpm": 104,
+          "step": 27
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -8575,6 +8799,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.016596149129261713,
+          "bpm": 104,
+          "step": 28
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -8880,6 +9112,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.025131837135148393,
+          "bpm": 104,
+          "step": 30
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -9185,6 +9425,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.033667525141035076,
+          "bpm": 104,
+          "step": 32
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -9490,6 +9738,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.042203213146921756,
+          "bpm": 104,
+          "step": 35
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -9801,6 +10057,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.05800374049546235,
+          "bpm": 104,
+          "step": 40
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -10106,6 +10370,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.06861969585479519,
+          "bpm": 104,
+          "step": 43
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -10411,6 +10683,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.07928930586215355,
+          "bpm": 104,
+          "step": 45
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -10716,6 +10996,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.08995891586951188,
+          "bpm": 104,
+          "step": 47
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -11021,6 +11309,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.10062852587687013,
+          "bpm": 104,
+          "step": 49
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -11326,6 +11622,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.11129813588422839,
+          "bpm": 104,
+          "step": 51
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -11631,6 +11935,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.12196774589158664,
+          "bpm": 104,
+          "step": 54
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -11938,6 +12250,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.1326373558989449,
+          "bpm": 104,
+          "step": 55
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -12245,6 +12565,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.14330696590630315,
+          "bpm": 104,
+          "step": 57
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -12553,6 +12881,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.1529096149129256,
+          "bpm": 104,
+          "step": 59
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -12861,6 +13197,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.16357922492028384,
+          "bpm": 104,
+          "step": 61
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -13169,6 +13513,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.1742488349276421,
+          "bpm": 104,
+          "step": 63
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -13481,6 +13833,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0,
+          "bpm": 104,
+          "step": 14
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -13786,6 +14146,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0,
+          "bpm": 104,
+          "step": 24
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -14091,6 +14459,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0,
+          "bpm": 104,
+          "step": 34
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -14396,6 +14772,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0,
+          "bpm": 104,
+          "step": 43
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -14703,6 +15087,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.0019315673289183226,
+          "bpm": 104,
+          "step": 44
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -15008,6 +15400,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.00820916114790287,
+          "bpm": 104,
+          "step": 46
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -15313,6 +15713,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.016596149129261713,
+          "bpm": 104,
+          "step": 49
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -15618,6 +16026,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.025131837135148393,
+          "bpm": 104,
+          "step": 52
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -15923,6 +16339,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.033667525141035076,
+          "bpm": 104,
+          "step": 54
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -16228,6 +16652,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.042203213146921756,
+          "bpm": 104,
+          "step": 57
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -16539,6 +16971,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.05800374049546235,
+          "bpm": 104,
+          "step": 62
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -16844,6 +17284,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.06861969585479519,
+          "bpm": 104,
+          "step": 65
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -17149,6 +17597,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.07928930586215355,
+          "bpm": 104,
+          "step": 68
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -17454,6 +17910,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.08995891586951188,
+          "bpm": 104,
+          "step": 71
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -17759,6 +18223,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.10062852587687013,
+          "bpm": 104,
+          "step": 74
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -18064,6 +18536,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.11129813588422839,
+          "bpm": 104,
+          "step": 77
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -18369,6 +18849,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.12196774589158664,
+          "bpm": 104,
+          "step": 80
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -18676,6 +19164,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.1326373558989449,
+          "bpm": 104,
+          "step": 84
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -18983,6 +19479,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.14330696590630315,
+          "bpm": 104,
+          "step": 88
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -19291,6 +19795,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.1529096149129256,
+          "bpm": 104,
+          "step": 91
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -19599,6 +20111,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.16357922492028384,
+          "bpm": 104,
+          "step": 94
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
@@ -19907,6 +20427,14 @@
         "state": "playing",
         "level": "vesper-01",
         "world": "VESPER",
+        "audio": {
+          "ready": true,
+          "muted": false,
+          "tension": 0,
+          "progress": 0.1742488349276421,
+          "bpm": 104,
+          "step": 97
+        },
         "upgrades": {
           "capacity": 0,
           "radius": 0,
