@@ -11,7 +11,7 @@
           "tension": 0,
           "progress": 0,
           "bpm": 104,
-          "step": 9
+          "step": 7
         },
         "upgrades": {
           "capacity": 0,
@@ -341,7 +341,7 @@
           "tension": 0,
           "progress": 0,
           "bpm": 104,
-          "step": 14
+          "step": 12
         },
         "upgrades": {
           "capacity": 0,
@@ -1001,7 +1001,7 @@
           "tension": 0,
           "progress": 0,
           "bpm": 104,
-          "step": 23
+          "step": 24
         },
         "upgrades": {
           "capacity": 0,
@@ -2323,7 +2323,7 @@
           "tension": 0,
           "progress": 0.025131837135148393,
           "bpm": 104,
-          "step": 31
+          "step": 30
         },
         "upgrades": {
           "capacity": 0,
@@ -3319,7 +3319,7 @@
           "tension": 0,
           "progress": 0.05800374049546235,
           "bpm": 104,
-          "step": 36
+          "step": 37
         },
         "upgrades": {
           "capacity": 0,
@@ -3649,7 +3649,7 @@
           "tension": 0,
           "progress": 0.06861969585479519,
           "bpm": 104,
-          "step": 38
+          "step": 39
         },
         "upgrades": {
           "capacity": 0,
@@ -3979,7 +3979,7 @@
           "tension": 0,
           "progress": 0.07928930586215355,
           "bpm": 104,
-          "step": 40
+          "step": 42
         },
         "upgrades": {
           "capacity": 0,
@@ -4309,7 +4309,7 @@
           "tension": 0,
           "progress": 0.08995891586951188,
           "bpm": 104,
-          "step": 42
+          "step": 44
         },
         "upgrades": {
           "capacity": 0,
@@ -4639,7 +4639,7 @@
           "tension": 0,
           "progress": 0.10062852587687013,
           "bpm": 104,
-          "step": 44
+          "step": 47
         },
         "upgrades": {
           "capacity": 0,
@@ -4969,7 +4969,7 @@
           "tension": 0,
           "progress": 0.11129813588422839,
           "bpm": 104,
-          "step": 46
+          "step": 49
         },
         "upgrades": {
           "capacity": 0,
@@ -5299,7 +5299,7 @@
           "tension": 0,
           "progress": 0.12196774589158664,
           "bpm": 104,
-          "step": 48
+          "step": 51
         },
         "upgrades": {
           "capacity": 0,
@@ -5631,7 +5631,7 @@
           "tension": 0,
           "progress": 0.1326373558989449,
           "bpm": 104,
-          "step": 50
+          "step": 53
         },
         "upgrades": {
           "capacity": 0,
@@ -5963,7 +5963,7 @@
           "tension": 0,
           "progress": 0.14330696590630315,
           "bpm": 104,
-          "step": 53
+          "step": 55
         },
         "upgrades": {
           "capacity": 0,
@@ -6296,7 +6296,7 @@
           "tension": 0,
           "progress": 0.1529096149129256,
           "bpm": 104,
-          "step": 55
+          "step": 58
         },
         "upgrades": {
           "capacity": 0,
@@ -6629,7 +6629,7 @@
           "tension": 0,
           "progress": 0.16357922492028384,
           "bpm": 104,
-          "step": 58
+          "step": 60
         },
         "upgrades": {
           "capacity": 0,
@@ -6962,7 +6962,7 @@
           "tension": 0,
           "progress": 0.1742488349276421,
           "bpm": 104,
-          "step": 61
+          "step": 62
         },
         "upgrades": {
           "capacity": 0,
@@ -7629,7 +7629,7 @@
           "tension": 0,
           "progress": 0,
           "bpm": 104,
-          "step": 13
+          "step": 12
         },
         "upgrades": {
           "capacity": 0,
@@ -7959,7 +7959,7 @@
           "tension": 0,
           "progress": 0,
           "bpm": 104,
-          "step": 19
+          "step": 17
         },
         "upgrades": {
           "capacity": 0,
@@ -8289,7 +8289,7 @@
           "tension": 0,
           "progress": 0,
           "bpm": 104,
-          "step": 25
+          "step": 22
         },
         "upgrades": {
           "capacity": 0,
@@ -8621,7 +8621,7 @@
           "tension": 0,
           "progress": 0.0019315673289183226,
           "bpm": 104,
-          "step": 27
+          "step": 23
         },
         "upgrades": {
           "capacity": 0,
@@ -8951,7 +8951,7 @@
           "tension": 0,
           "progress": 0.00820916114790287,
           "bpm": 104,
-          "step": 28
+          "step": 25
         },
         "upgrades": {
           "capacity": 0,
@@ -9281,7 +9281,7 @@
           "tension": 0,
           "progress": 0.016596149129261713,
           "bpm": 104,
-          "step": 30
+          "step": 27
         },
         "upgrades": {
           "capacity": 0,
@@ -9611,7 +9611,7 @@
           "tension": 0,
           "progress": 0.025131837135148393,
           "bpm": 104,
-          "step": 32
+          "step": 29
         },
         "upgrades": {
           "capacity": 0,
@@ -9941,7 +9941,7 @@
           "tension": 0,
           "progress": 0.033667525141035076,
           "bpm": 104,
-          "step": 33
+          "step": 31
         },
         "upgrades": {
           "capacity": 0,
@@ -10271,7 +10271,7 @@
           "tension": 0,
           "progress": 0.042203213146921756,
           "bpm": 104,
-          "step": 35
+          "step": 33
         },
         "upgrades": {
           "capacity": 0,
@@ -10937,7 +10937,7 @@
           "tension": 0,
           "progress": 0.06861969585479519,
           "bpm": 104,
-          "step": 40
+          "step": 41
         },
         "upgrades": {
           "capacity": 0,
@@ -11267,7 +11267,7 @@
           "tension": 0,
           "progress": 0.07928930586215355,
           "bpm": 104,
-          "step": 42
+          "step": 43
         },
         "upgrades": {
           "capacity": 0,
@@ -11597,7 +11597,7 @@
           "tension": 0,
           "progress": 0.08995891586951188,
           "bpm": 104,
-          "step": 44
+          "step": 45
         },
         "upgrades": {
           "capacity": 0,
@@ -11927,7 +11927,7 @@
           "tension": 0,
           "progress": 0.10062852587687013,
           "bpm": 104,
-          "step": 46
+          "step": 47
         },
         "upgrades": {
           "capacity": 0,
@@ -12257,7 +12257,7 @@
           "tension": 0,
           "progress": 0.11129813588422839,
           "bpm": 104,
-          "step": 48
+          "step": 49
         },
         "upgrades": {
           "capacity": 0,
@@ -12587,7 +12587,7 @@
           "tension": 0,
           "progress": 0.12196774589158664,
           "bpm": 104,
-          "step": 50
+          "step": 52
         },
         "upgrades": {
           "capacity": 0,
@@ -12919,7 +12919,7 @@
           "tension": 0,
           "progress": 0.1326373558989449,
           "bpm": 104,
-          "step": 52
+          "step": 54
         },
         "upgrades": {
           "capacity": 0,
@@ -13251,7 +13251,7 @@
           "tension": 0,
           "progress": 0.14330696590630315,
           "bpm": 104,
-          "step": 55
+          "step": 56
         },
         "upgrades": {
           "capacity": 0,
@@ -13584,7 +13584,7 @@
           "tension": 0,
           "progress": 0.1529096149129256,
           "bpm": 104,
-          "step": 57
+          "step": 59
         },
         "upgrades": {
           "capacity": 0,
@@ -13917,7 +13917,7 @@
           "tension": 0,
           "progress": 0.16357922492028384,
           "bpm": 104,
-          "step": 59
+          "step": 61
         },
         "upgrades": {
           "capacity": 0,
@@ -14250,7 +14250,7 @@
           "tension": 0,
           "progress": 0.1742488349276421,
           "bpm": 104,
-          "step": 61
+          "step": 65
         },
         "upgrades": {
           "capacity": 0,
@@ -14917,7 +14917,7 @@
           "tension": 0,
           "progress": 0,
           "bpm": 104,
-          "step": 20
+          "step": 19
         },
         "upgrades": {
           "capacity": 0,
@@ -15247,7 +15247,7 @@
           "tension": 0,
           "progress": 0,
           "bpm": 104,
-          "step": 29
+          "step": 27
         },
         "upgrades": {
           "capacity": 0,
@@ -15577,7 +15577,7 @@
           "tension": 0,
           "progress": 0,
           "bpm": 104,
-          "step": 37
+          "step": 35
         },
         "upgrades": {
           "capacity": 0,
@@ -15909,7 +15909,7 @@
           "tension": 0,
           "progress": 0.0019315673289183226,
           "bpm": 104,
-          "step": 39
+          "step": 37
         },
         "upgrades": {
           "capacity": 0,
@@ -16239,7 +16239,7 @@
           "tension": 0,
           "progress": 0.00820916114790287,
           "bpm": 104,
-          "step": 41
+          "step": 39
         },
         "upgrades": {
           "capacity": 0,
@@ -16569,7 +16569,7 @@
           "tension": 0,
           "progress": 0.016596149129261713,
           "bpm": 104,
-          "step": 43
+          "step": 41
         },
         "upgrades": {
           "capacity": 0,
@@ -16899,7 +16899,7 @@
           "tension": 0,
           "progress": 0.025131837135148393,
           "bpm": 104,
-          "step": 46
+          "step": 43
         },
         "upgrades": {
           "capacity": 0,
@@ -17229,7 +17229,7 @@
           "tension": 0,
           "progress": 0.033667525141035076,
           "bpm": 104,
-          "step": 48
+          "step": 46
         },
         "upgrades": {
           "capacity": 0,
@@ -17559,7 +17559,7 @@
           "tension": 0,
           "progress": 0.042203213146921756,
           "bpm": 104,
-          "step": 51
+          "step": 49
         },
         "upgrades": {
           "capacity": 0,
@@ -17895,7 +17895,7 @@
           "tension": 0,
           "progress": 0.05800374049546235,
           "bpm": 104,
-          "step": 58
+          "step": 57
         },
         "upgrades": {
           "capacity": 0,
@@ -18225,7 +18225,7 @@
           "tension": 0,
           "progress": 0.06861969585479519,
           "bpm": 104,
-          "step": 61
+          "step": 60
         },
         "upgrades": {
           "capacity": 0,
@@ -18555,7 +18555,7 @@
           "tension": 0,
           "progress": 0.07928930586215355,
           "bpm": 104,
-          "step": 65
+          "step": 63
         },
         "upgrades": {
           "capacity": 0,
@@ -18885,7 +18885,7 @@
           "tension": 0,
           "progress": 0.08995891586951188,
           "bpm": 104,
-          "step": 68
+          "step": 66
         },
         "upgrades": {
           "capacity": 0,
@@ -19215,7 +19215,7 @@
           "tension": 0,
           "progress": 0.10062852587687013,
           "bpm": 104,
-          "step": 71
+          "step": 69
         },
         "upgrades": {
           "capacity": 0,
@@ -19545,7 +19545,7 @@
           "tension": 0,
           "progress": 0.11129813588422839,
           "bpm": 104,
-          "step": 74
+          "step": 72
         },
         "upgrades": {
           "capacity": 0,
@@ -19875,7 +19875,7 @@
           "tension": 0,
           "progress": 0.12196774589158664,
           "bpm": 104,
-          "step": 77
+          "step": 75
         },
         "upgrades": {
           "capacity": 0,
@@ -20207,7 +20207,7 @@
           "tension": 0,
           "progress": 0.1326373558989449,
           "bpm": 104,
-          "step": 80
+          "step": 78
         },
         "upgrades": {
           "capacity": 0,
@@ -20539,7 +20539,7 @@
           "tension": 0,
           "progress": 0.14330696590630315,
           "bpm": 104,
-          "step": 83
+          "step": 81
         },
         "upgrades": {
           "capacity": 0,
@@ -20872,7 +20872,7 @@
           "tension": 0,
           "progress": 0.1529096149129256,
           "bpm": 104,
-          "step": 86
+          "step": 84
         },
         "upgrades": {
           "capacity": 0,
@@ -21205,7 +21205,7 @@
           "tension": 0,
           "progress": 0.16357922492028384,
           "bpm": 104,
-          "step": 89
+          "step": 88
         },
         "upgrades": {
           "capacity": 0,
@@ -21538,7 +21538,7 @@
           "tension": 0,
           "progress": 0.1742488349276421,
           "bpm": 104,
-          "step": 92
+          "step": 91
         },
         "upgrades": {
           "capacity": 0,
