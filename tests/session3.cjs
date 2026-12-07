@@ -285,7 +285,7 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
         // of magnitude as the 2,032-triangle title; the cap covers the heaviest
         // legitimate screen and still guards against real bloat.
         assert.ok(render.triangles>=1000&&render.triangles<=3200,JSON.stringify(render));
-        assert.match(await page.locator("#screen-description").innerText(), /Rey has found the way home/);
+        assert.match(await page.locator("#screen-description").innerText(), /Gold, teal and rose now burn together/);
         await screenshotPair("keeper-log");
         await page.click('#next-world');
         await page.waitForFunction(()=>window.Prismfall?.snapshot().state==='title');
