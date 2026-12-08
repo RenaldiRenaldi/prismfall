@@ -694,3 +694,9 @@ h1 span {
     background: linear-gradient(0deg, #101938f5 0%, #101938bd 42%, transparent 65%);
   }
 }
+
+/* Menus reserve the top edge for Sound, rather than covering menu copy/cards. */
+@media (max-width: 700px) {
+  body:has(#screen:not([hidden])) #mute-button { top: 12px; right: 18px; }
+  #screen:has(.level-world), #screen:has(.leaderboard), #screen:has(.upgrade-shop) { padding-top: 60px; }
+}
