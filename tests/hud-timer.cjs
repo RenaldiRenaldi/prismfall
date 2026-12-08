@@ -13,15 +13,15 @@ const fs=require('node:fs');
   if(process.env.TIMER_NEGATIVE)await page.route('**/game.js',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync('game.js','utf8').replace('formatTime(tenths / 10) + "." + tenths % 10','"00:00.0"')}));
   const step=async(n=1,ms=50)=>page.evaluate(([n,ms])=>{for(let i=0;i<n;i++)__advance(ms)},[n,ms]);
   const snap=()=>page.evaluate(()=>Prismfall.snapshot());
-  const clock=()=>page.locator('#clock').textContent({timeout:5000});
+  const clock=()=>page.evaluate(()=>document.querySelector('#clock').textContent);
   const check=async()=>{const s=await snap(),t=Math.floor((s.elapsed+1e-7)*10);assert.equal(await clock(),`${String(Math.floor(t/600)).padStart(2,'0')}:${String(Math.floor(t/10)%60).padStart(2,'0')}.${t%10}`);return s};
-  const load=async()=>{await page.goto('http://127.0.0.1:8000/');await page.waitForFunction(()=>window.Prismfall);await step();await page.click('#primary');await step()};
+  const load=async()=>{await page.goto('http://127.0.0.1:8000/');await page.waitForFunction(()=>window.Prismfall,undefined,{polling:100});await step();await page.click('#primary');await step()};
   await load();await step(240,1000/120);
   const timed=await check();assert.ok(Math.abs(timed.elapsed-2.05)<.009,JSON.stringify(timed.elapsed));
   await page.keyboard.press('KeyP');const paused=await check();await step(60);assert.equal((await check()).elapsed,paused.elapsed);
   await page.keyboard.press('KeyP');await step(20);assert.ok((await check()).elapsed>paused.elapsed+.99);
-  // Long safe idle with fuel fixture only: validates minute rollover and tabular width.
-  await load();await step(120);assert.equal(await clock(),'00:10.0');
+  // Long safe idle with fuel fixture only: 120 steps of 50ms = 6.0s on the clock.
+  await load();await step(120);assert.equal(await clock(),'00:06.0');
   for(const [width,height] of [[390,844],[512,320],[1024,640]]){
    await page.setViewportSize({width,height});await step();await check();
    const result=await page.evaluate(()=>{
@@ -53,7 +53,7 @@ const fs=require('node:fs');
   await load();await page.keyboard.down('KeyD');await step(10);await page.keyboard.up('KeyD');
   const won=await check();assert.equal(won.state,'complete');assert.equal(won.profile.bestLevels[won.level].bestTime,won.elapsed,'timer shares recorded medal time');
   await step(40);assert.equal((await check()).elapsed,won.elapsed);
-  await page.click('#next-level');await step();const next=await check();assert.notEqual(next.level,won.level);assert.ok(next.elapsed<.051,'next level starts fresh');
+  await page.click('#next-level');await page.waitForFunction(()=>window.Prismfall,undefined,{polling:100});await step();const next=await check();assert.notEqual(next.level,won.level);assert.ok(next.elapsed<.051,'next level starts fresh');
   await context.close();
  }
  assert.deepEqual(errors,[]);await browser.close();console.log('PASS hud-timer: accuracy, minute rollover, pause/resume, win/dead/gameover freeze, retry/next reset; keyboard + touch at 390/512/1024');
