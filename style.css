@@ -686,3 +686,11 @@ h1 span {
 /* 2e: share the existing colour row; no extra HUD column or vertical stack. */
 .fuel-readouts { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 #clock { color: #d3e4ef; font-size: 11px; letter-spacing: 0; font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
+
+/* Keep the paused world's teaching strip clear of the portrait control sheet. */
+@media (max-width: 480px) and (min-height: 600px) {
+  #screen:has(#pause-controls) {
+    justify-content: flex-end;
+    background: linear-gradient(0deg, #101938f5 0%, #101938bd 42%, transparent 65%);
+  }
+}
