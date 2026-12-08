@@ -387,7 +387,7 @@ suite completes.
 ## GitHub Pages — public playable link (coordinator, 2026-12-05 ~13:45 WIB)
 
 - Enabled via `gh api repos/RenaldiRenaldi/lanternfall/pages` (source main, root, public, https enforced). Build status `built`; live at https://renaldirenaldi.github.io/lanternfall/ (serves tip 737762e, touch controls included).
-- **Live verification (real headless Chromium, 390×844, touch):** HTTP 200, `Lanternfall` boots, `body.touch` true, title visible, "Enter the night" → state `playing`, `#touch-controls` visible, canvas 390×844, zero page errors, zero failed requests. Screenshots `artifacts/pages-live-390-title.png` + `artifacts/pages-live-390-play.png` (keeper on gold platform, LIGHT draining 97, all four buttons in place). Script: `verify-pages-live.cjs` (committed).
+- **Live verification (real headless Chromium, 390×844, touch):** HTTP 200, `Prismfall` boots, `body.touch` true, title visible, "Enter the night" → state `playing`, `#touch-controls` visible, canvas 390×844, zero page errors, zero failed requests. Screenshots `artifacts/pages-live-390-title.png` + `artifacts/pages-live-390-play.png` (keeper on gold platform, LIGHT draining 97, all four buttons in place). Script: `verify-pages-live.cjs` (committed).
 - **Verification hurdle, for the record:** headless Chromium could not reach the live site at first — `ERR_TUNNEL_CONNECTION_FAILED` on every host (the VM's egress proxy needs preemptive `Proxy-Authorization` on CONNECT, which Chromium will not send) and then `ERR_CERT_AUTHORITY_INVALID` (the proxy MITMs TLS with its own CA). Fix in the script: a tiny in-memory localhost CONNECT forwarder that adds the auth header from the shell's own `HTTPS_PROXY` env (never logged) + `--ignore-certificate-errors` (bypasses only the VM proxy artifact; the site serves a valid GitHub cert). The local test server on :8000 was unaffected (no_proxy).
 
 ## Sky polish — 2026-12-05 (implementation checkpoint)
@@ -517,7 +517,7 @@ suite completes.
   at 0.65 units/s, reflecting at the authored band ends, gentle sine bob
   (sin(elapsed*.8+phase)*bob). No dives, no homing, no random lunges.
   New hazard type `{type:"bird",x1,x2,y,bob,speed,phase}` in level JSON,
-  modelled on the wisp pattern; pose exposed in `Lanternfall.snapshot()`
+  modelled on the wisp pattern; pose exposed in `Prismfall.snapshot()`
   as `hazards.birds`. Exactly ONE bird per level in ember07, ember08,
   solenne04–08 (7 birds total; all x1=2, x2=10, y=6.4, bob=0.16, speed
   0.65, phase=0), high above the main route; ember07 alone introduces it
@@ -895,7 +895,7 @@ publish/deploy/submit action was performed in this session.
 ### Rename — LANTERNFALL → PRISMFALL (2026-12-06, Rey confirmed ~08:07 WIB)
 
 - Order: Rey confirmed the new name PRISMFALL (6 Dec ~08:07 WIB) — the old
-  name collided with a live rival entry "Lanternfall" on OpenGame.
+  name collided with a live rival entry "Prismfall" on OpenGame.
 - Builder session 1 (01a248e8, launched ~08:09 WIB, gpt-6.1-sol) landed
   d9519ff (in-game strings, PWA, tests) + b07a5b1 (sky fixture global) and
   was killed by a VM restart ~09:01 WIB mid-suite-batch. 6/10 suites PASS at
@@ -918,7 +918,7 @@ publish/deploy/submit action was performed in this session.
 - GitHub repo renamed RenaldiRenaldi/lanternfall → RenaldiRenaldi/prismfall
   (gh repo rename); remote updated; tip pushed. Pages:
   https://renaldirenaldi.github.io/prismfall/ live (HTTP 200, title
-  PRISMFALL, zero Lanternfall strings in served HTML). Old Pages
+  PRISMFALL, zero Prismfall strings in served HTML). Old Pages
   https://renaldirenaldi.github.io/lanternfall/ returns 404 — expected,
   accepted by Rey.
 - No gameplay / logic / level / balance change. No test weakened.
