@@ -29,7 +29,7 @@ async function proxy(){
  for(const [shot,id] of ['ember07','solenne02','ember07'].entries()){
   const context=await browser.newContext({viewport:{width:1024,height:640},deviceScaleFactor:1,serviceWorkers:'block'}),page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(({id,dry})=>{
-   const p=JSON.parse(localStorage.getItem('lanternfall-profile')||'{}');p.unlocked=['vesper-01',id];p.secrets=[];p.muted=false;localStorage.setItem('lanternfall-profile',JSON.stringify(p));
+   const p=JSON.parse(localStorage.getItem('prismfall-profile')||'{}');p.unlocked=['vesper-01',id];p.secrets=[];p.muted=false;localStorage.setItem('prismfall-profile',JSON.stringify(p));
    let queue=[],time=0;performance.now=()=>time;requestAnimationFrame=f=>queue.push(f);
    window.__advance=()=>{time+=1000/30;const batch=queue;queue=[];batch.forEach(f=>f(time))};
    let audioStart=0;window.__filmTime=()=>Math.max(0,time/1000-audioStart);

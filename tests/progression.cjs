@@ -103,7 +103,7 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
   await page.click('#select-open');
   assert.equal(await page.locator('[data-level="vesper03"]:not(:disabled)').count(),1);
   // Use an explicit saved-progress fixture for the world-boundary navigation check.
-  await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('lanternfall-profile'));p.unlocked.push('vesper08');localStorage.setItem('lanternfall-profile',JSON.stringify(p))});
+  await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('prismfall-profile'));p.unlocked.push('vesper08');localStorage.setItem('prismfall-profile',JSON.stringify(p))});
   await openLevel('vesper08');await start();await completeLevel();
   assert.ok(await page.locator('#upgrade-shop').isVisible());
   await Promise.all([page.waitForURL(/level=ember01/),page.click('#next-level')]);

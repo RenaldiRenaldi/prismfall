@@ -143,15 +143,15 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
   await completeLevel();
   await page.reload();await page.waitForFunction(()=>window.Prismfall);await step();
   assert.equal((await snap()).profile.bestLevels['vesper-01'].medal,'gold');
-  assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('lanternfall-profile')).bestLevels['vesper-01'].medal),'gold');
+  assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('prismfall-profile')).bestLevels['vesper-01'].medal),'gold');
   const fuel=[];
   for(let i=1;i<=8;i++){
     const id='solenne'+String(i).padStart(2,'0');
     await openLevel(id);
     await page.evaluate(()=>{
-      const p=JSON.parse(localStorage.getItem('lanternfall-profile')||'{}');
-      p.upgrades={capacity:2,radius:2,magnet:2};localStorage.setItem('lanternfall-profile',JSON.stringify(p));
-      sessionStorage.setItem('lanternfall-continue-run','1');
+      const p=JSON.parse(localStorage.getItem('prismfall-profile')||'{}');
+      p.upgrades={capacity:2,radius:2,magnet:2};localStorage.setItem('prismfall-profile',JSON.stringify(p));
+      sessionStorage.setItem('prismfall-continue-run','1');
     });
     await page.reload();await page.waitForFunction(()=>window.Prismfall);await step();await start();
     assert.equal((await snap()).effects.capacity,150);

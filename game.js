@@ -62,7 +62,7 @@
     }
     return false;
   }
-  const profile = Object.assign(blankProfile(), readStored("lanternfall-profile",{}));
+  const profile = Object.assign(blankProfile(), readStored("prismfall-profile",{}));
   profile.upgrades = Object.assign({capacity:0,radius:0,magnet:0},profile.upgrades||{});
   for (const key of ["capacity","radius","magnet"]) profile.upgrades[key]=Math.max(0,Math.min(2,Math.floor(Number(profile.upgrades[key])||0)));
   profile.unlocked = Array.isArray(profile.unlocked) ? profile.unlocked : ["vesper-01"];
@@ -75,12 +75,12 @@
   if (requestedId && requestedId !== level.id) {
     const url = new URL(location.href); url.searchParams.set("level", level.id);
     history.replaceState(null, "", url);
-    sessionRemove("lanternfall-autostart"); sessionRemove("lanternfall-continue-run");
+    sessionRemove("prismfall-autostart"); sessionRemove("prismfall-continue-run");
   }
   const prismatic = level.world !== "VESPER";
   const campaignIndex = campaignIds.indexOf(level.id);
   const worldNumber = campaign.findIndex(list => list.includes(level.id));
-  function saveProfile(){ writeStored("lanternfall-profile",profile); }
+  function saveProfile(){ writeStored("prismfall-profile",profile); }
   function sessionGet(key) { try{return sessionStorage.getItem(key)}catch{return memoryStore[key]??null} }
   function sessionSet(key,value) { try{sessionStorage.setItem(key,String(value))}catch{memoryStore[key]=String(value)} }
   function sessionRemove(key) { try{sessionStorage.removeItem(key)}catch{} delete memoryStore[key]; }
@@ -1229,8 +1229,8 @@
   }
   function navigateTo(id,carryLives=false,continueRun=false) {
     if (!isUnlocked(id)) return;
-    if(carryLives)sessionSet("lanternfall-next-lives",lives);
-    if(continueRun){sessionSet("lanternfall-continue-run","1");sessionSet("lanternfall-autostart","1");}
+    if(carryLives)sessionSet("prismfall-next-lives",lives);
+    if(continueRun){sessionSet("prismfall-continue-run","1");sessionSet("prismfall-autostart","1");}
     const url=new URL(location.href);url.searchParams.set("level",id);location.href=url.href;
   }
   function showTitleTools(visible) {
@@ -1331,9 +1331,10 @@
     nextButton.hidden = !["paused", "complete"].includes(next);
     nextButton.className=next==="complete"?"primary":"secondary";
     $("results").innerHTML = "";
-    if (playing) { showTitleTools(false); return; }
+    if (playing) { showTitleTools(false); $("toast").hidden = false; return; }
     showTitleTools(next === "title");
     $("toast").style.opacity = 0;
+    $("toast").hidden = true;
     toastTime = 0;
     $("results").hidden = true;
     $("primary").hidden = false;
@@ -1427,9 +1428,9 @@
     }
     const startingTitle=state==="title";
     const startingNewRun=startingTitle||state==="gameover";
-    const continuingRun=startingTitle&&sessionGet("lanternfall-continue-run")==="1";
+    const continuingRun=startingTitle&&sessionGet("prismfall-continue-run")==="1";
     if(startingNewRun){
-      sessionRemove("lanternfall-continue-run");
+      sessionRemove("prismfall-continue-run");
       if(!continuingRun){
         profile.bank=0;profile.banked=[];profile.upgrades={capacity:0,radius:0,magnet:0};
         profile.runWorlds={};profile.runLevels={};profile.runTime=0;profile.runScore=0;
@@ -1438,9 +1439,9 @@
     }
     resetLevel(state !== "dead");
     if(startingTitle){
-      const carried=Number(sessionGet("lanternfall-next-lives"));
+      const carried=Number(sessionGet("prismfall-next-lives"));
       if(carried>=1&&carried<=3)lives=carried;
-      sessionRemove("lanternfall-next-lives");
+      sessionRemove("prismfall-next-lives");
     }
     setState("playing");
     notify("AIM AT THE STONE. JUMP INTO THE LIGHT.", 4);
@@ -2015,8 +2016,8 @@
   }
   resetLevel(true);
   setState("title");
-  if(sessionGet("lanternfall-autostart")==="1"){
-    sessionRemove("lanternfall-autostart");
+  if(sessionGet("prismfall-autostart")==="1"){
+    sessionRemove("prismfall-autostart");
     setTimeout(()=>$("primary").click(),80);
   }
   requestAnimationFrame(frame);

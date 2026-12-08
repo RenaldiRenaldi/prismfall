@@ -120,7 +120,7 @@ const campaign=['vesper-01',...Array.from({length:7},(_,i)=>'vesper'+String(i+2)
   const u=new URL(base);u.searchParams.set('level','vesper-01');await fallback.goto(u.href);
   await fallback.waitForFunction(()=>window.Prismfall);await fallback.evaluate(()=>__advance(50));
   await fallback.waitForFunction(()=>window.Prismfall.snapshot().render.calls>0);await fallback.click('#primary');
-  const savedProfile=await fallback.evaluate(()=>sessionStorage.getItem('lanternfall-profile'));
+  const savedProfile=await fallback.evaluate(()=>sessionStorage.getItem('prismfall-profile'));
   assert.ok(savedProfile);
   assert.equal((await fallback.evaluate(()=>Prismfall.snapshot())).state,'playing');
   await fallback.reload();

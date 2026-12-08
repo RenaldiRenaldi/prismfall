@@ -40,10 +40,10 @@ const evidence='../polish-2e-checks';
   assert.equal(await page.locator('[data-level="vesper02"] .level-best').count(),0,'unplayed unlocked level remains empty');
   // Stress the existing 24-card grid with records of every medal and a no-medal finish.
   await page.evaluate(()=>{
-   const p=JSON.parse(localStorage.getItem('lanternfall-profile'));
+   const p=JSON.parse(localStorage.getItem('prismfall-profile'));
    p.unlocked=LANTERN_LEVELS.map(l=>l.id);
    p.bestLevels=Object.fromEntries(LANTERN_LEVELS.map((l,i)=>[l.id,{bestTime:62+i,medal:['gold','silver','bronze',null][i%4]}]));
-   localStorage.setItem('lanternfall-profile',JSON.stringify(p));
+   localStorage.setItem('prismfall-profile',JSON.stringify(p));
   });
   await load();await select();
   for(const [width,height] of [[390,844],[512,320],[1024,640]]){
