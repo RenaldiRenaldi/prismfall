@@ -102,7 +102,8 @@
       "PRISMFALL needs WebGL. Please enable hardware acceleration and reopen the game.";
     return;
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  let pixelRatio = Math.min(devicePixelRatio || 1, 1.75);
+  renderer.setPixelRatio(pixelRatio);
   renderer.setClearColor(0x0b1026);
   renderer.outputColorSpace = T.SRGBColorSpace;
   $("game").appendChild(renderer.domElement);
@@ -1777,6 +1778,12 @@
       if (toastTime <= 0) $("toast").style.opacity = 0;
     }
   }
+  const hudEls = { bar:$("fuel-bar"), num:$("fuel-number"), label:$("fuel-label"), status:$("fuel-status"),
+    flies:$("flies"), secrets:$("secrets"), lives:$("lives"), clock:$("clock"),
+    indicators:[...document.querySelectorAll(".color-indicator")] };
+  const hudCache = {};
+  const setHud = (key, el, prop, value) => { if (hudCache[key] !== value) { hudCache[key] = value; el[prop] = value; } };
+  const fogSolenne = new T.Color(0x10152e), fogNight = new T.Color(0x18244d), fogDawn = new T.Color(0x9a91b8);
   function draw(dt) {
     simTime += dt;
     uniforms.clock.value = simTime;
@@ -1973,37 +1980,44 @@
     ambient.intensity = 2.1 + dawn * 1.2;
     scene.background = null;
     const solenne = level.world === "SOLENNE";
-    scene.fog.color.set(solenne?0x10152e:0x18244d).lerp(new T.Color(0x9a91b8), solenne?0:dawn*.65);
+    scene.fog.color.copy(solenne?fogSolenne:fogNight).lerp(fogDawn, solenne?0:dawn*.65);
     scene.fog.density = solenne ? .021 : .015;
 
-    $("fuel-bar").style.width = (100 * fuel / upgradeEffects().capacity) + "%";
-    $("fuel-number").textContent = Math.ceil(fuel);
-    $("fuel-number").dataset.capacity = String(upgradeEffects().capacity);
-    $("fuel-label").textContent = "✦ LIGHT / " + upgradeEffects().capacity;
-    $("fuel-bar").style.background = fuel < 20 ? "#ef826f" : "#ffd166";
-    $("fuel-status").textContent =
-      fuel === 0
-        ? "THE FLAME IS OUT"
-        : fuel < 20
-          ? "LOW LIGHT — SEEK FIREFLIES"
-          : "YOUR LANTERN MAKES STONE REAL";
-    document.querySelectorAll(".color-indicator").forEach(indicator => {
-      indicator.textContent = lanternColor.toUpperCase();
-      indicator.dataset.color = lanternColor;
-      indicator.style.setProperty("--light", "#"+palette[lanternColor].toString(16).padStart(6,"0"));
-    });
-    $("flies").textContent = `✧ ${collected} / ${regularFireflyCount}`;
-    $("secrets").textContent = `Secrets ${profile.secrets.length}/3`;
-    $("lives").textContent = "Ⅰ".repeat(lives);
+    const capacity = upgradeEffects().capacity;
+    const barWidth = Math.round(1000 * fuel / capacity) / 10 + "%";
+    if (hudCache.barWidth !== barWidth) { hudCache.barWidth = barWidth; hudEls.bar.style.width = barWidth; }
+    setHud("num", hudEls.num, "textContent", String(Math.ceil(fuel)));
+    if (hudCache.capacity !== capacity) { hudCache.capacity = capacity; hudEls.num.dataset.capacity = String(capacity); }
+    setHud("label", hudEls.label, "textContent", "✦ LIGHT / " + capacity);
+    const barBg = fuel < 20 ? "#ef826f" : "#ffd166";
+    if (hudCache.barBg !== barBg) { hudCache.barBg = barBg; hudEls.bar.style.background = barBg; }
+    setHud("status", hudEls.status, "textContent",
+      fuel === 0 ? "THE FLAME IS OUT" : fuel < 20 ? "LOW LIGHT — SEEK FIREFLIES" : "YOUR LANTERN MAKES STONE REAL");
+    if (hudCache.color !== lanternColor) {
+      hudCache.color = lanternColor;
+      for (const indicator of hudEls.indicators) {
+        indicator.textContent = lanternColor.toUpperCase();
+        indicator.dataset.color = lanternColor;
+        indicator.style.setProperty("--light", "#"+palette[lanternColor].toString(16).padStart(6,"0"));
+      }
+    }
+    setHud("flies", hudEls.flies, "textContent", `✧ ${collected} / ${regularFireflyCount}`);
+    setHud("secrets", hudEls.secrets, "textContent", `Secrets ${profile.secrets.length}/3`);
+    setHud("lives", hudEls.lives, "textContent", "Ⅰ".repeat(lives));
     const tenths = Math.floor((elapsed + 1e-7) * 10);
-    $("clock").textContent = formatTime(tenths / 10) + "." + tenths % 10;
+    setHud("clock", hudEls.clock, "textContent", formatTime(tenths / 10) + "." + tenths % 10);
     renderer.render(scene, camera);
   }
+  let slowFrames = 0, fastFrames = 0;
   function frame(now) {
-    const dt = Math.min((now - last) / 1000, 0.05);
+    const rawDt = (now - last) / 1000;
+    const dt = Math.min(rawDt, 0.05);
     last = now;
+    // Adaptive resolution: weak GPUs step down fast, recover slowly.
+    if (rawDt > 0.024 && rawDt < 0.5) { if (++slowFrames >= 12 && pixelRatio > 0.6) { pixelRatio = Math.max(0.6, pixelRatio - 0.25); renderer.setPixelRatio(pixelRatio); resize(); slowFrames = 0; } fastFrames = 0; }
+    else if (rawDt > 0 && rawDt < 0.012) { if (++fastFrames >= 240 && pixelRatio < Math.min(devicePixelRatio || 1, 1.75)) { pixelRatio = Math.min(Math.min(devicePixelRatio || 1, 1.75), pixelRatio + 0.25); renderer.setPixelRatio(pixelRatio); resize(); fastFrames = 0; } slowFrames = 0; }
     if (state === "playing") {
-      accumulator += dt;
+      accumulator = Math.min(accumulator + dt, 6 / 120);
       while (accumulator >= 1 / 120) {
         tick(1 / 120);
         accumulator -= 1 / 120;
