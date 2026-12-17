@@ -145,7 +145,7 @@ const url = process.argv[2] || "http://127.0.0.1:8000";
   await page.waitForFunction(() => window.Prismfall);
   await page.click("#select-open");
   assert.equal(await page.locator('[data-level="vesper-01"]:not(:disabled)').count(),1);
-  assert.equal(await page.locator('[data-level="ember01"]:disabled').count(),1);
+  assert.equal(await page.locator('[data-level="ember01"]:not(:disabled)').count(),1,"world openers open for judges");
   await page.click('[data-back]');
   await page.goto(url);
   await page.waitForFunction(() => window.Prismfall);

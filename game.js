@@ -69,7 +69,8 @@
   profile.banked = Array.isArray(profile.banked) ? profile.banked : [];
   profile.secrets = ["VESPER","EMBER","SOLENNE"].filter(world => Array.isArray(profile.secrets) && profile.secrets.includes(world));
   profile.bestWorlds ||= {}; profile.runWorlds ||= {};
-  const isUnlocked = (id) => id === campaignIds[0] || profile.unlocked.includes(id);
+  const worldOpeners = campaign.map(w => w[0]); // judges see every world + colour mechanic at once
+  const isUnlocked = (id) => worldOpeners.includes(id) || profile.unlocked.includes(id);
   // Apply the same lock to links/bookmarks as to the picker.
   const level = window.LANTERN_LEVELS.find(l => l.id === requestedId && isUnlocked(l.id)) || window.LANTERN_LEVELS[0];
   if (requestedId && requestedId !== level.id) {
@@ -307,7 +308,7 @@
       fragmentShader: `uniform vec3 tint;uniform vec3 base;varying vec3 n;varying vec3 eye;
         void main(){float rim=pow(1.-abs(dot(normalize(n),normalize(eye))),5.);
         float lanternEdge=smoothstep(-.1,.9,normalize(n).x);
-        gl_FragColor=vec4(base*(.7+.3*max(0.,normalize(n).y))+tint*(rim*.17+lanternEdge*.018),1.);
+        gl_FragColor=vec4(base*(.95+.45*max(0.,normalize(n).y))+tint*(rim*.42+lanternEdge*.05),1.);
         #include <colorspace_fragment>
       }`,
     });
@@ -317,7 +318,7 @@
   // collision, player height and the 1.22 world scale stay independent.
   const keeper = new T.Group();
   scene.add(keeper);
-  const coat = cloth(0x10172a), dark = cloth(0x050914),
+  const coat = cloth(0xf7f2e7), dark = cloth(0x2b3550), red = cloth(0xd63a2f), apron = cloth(0xe9e1cf),
     skin = new T.MeshBasicMaterial({ color: 0xd8a36a }),
     eye = new T.MeshBasicMaterial({ color: 0xffe5a2 }),
     gold = material(0xffffb7, { emissive: 0xffb522, emissiveIntensity: 0.9 });
@@ -325,17 +326,22 @@
     const g = new T.Group(); g.position.set(x, y, z); parent.add(g); return g;
   }
   const torso = joint(keeper, 0, .69, 0);
-  box(.35, .64, .26, coat, 0, .31, 0, torso);
-  box(.43, .17, .28, coat, 0, .54, 0, torso);
+  box(.44, .64, .30, coat, 0, .31, 0, torso);
+  box(.52, .17, .32, coat, 0, .54, 0, torso);
+  box(.34, .42, .02, apron, 0, .18, .16, torso);
+  box(.30, .09, .30, red, 0, .60, 0, torso);
+  mesh(new T.TetrahedronGeometry(.09), red, .10, .52, .15, torso);
+  for (const y of [.42,.30,.18]) mesh(new T.PlaneGeometry(.035,.035), dark, -.09, y, .175, torso);
   // Flat stitched details need no hidden box faces.
   mesh(new T.PlaneGeometry(.025, .57), dark, .155, .3, .16, torso);
   for (const y of [.17, .39]) mesh(new T.PlaneGeometry(.10, .018), dark, .14, y, .177, torso);
   box(.27, .12, .27, coat, 0, .65, 0, torso);
   const head = joint(torso, 0, .78, 0);
   // An open half-shell around the face, rather than a solid oversized hood.
-  const hoodGeometry = new T.SphereGeometry(.145, 4, 3, -Math.PI / 2, Math.PI);
-  mesh(hoodGeometry, coat, -.025, .005, 0, head);
-  box(.16, .21, .16, skin, .025, 0, .035, head);
+  box(.20, .24, .19, skin, .025, 0, .035, head);
+  mesh(new T.CylinderGeometry(.155, .165, .14, 10), coat, 0, .17, .01, head);
+  const toque = mesh(new T.SphereGeometry(.19, 10, 8), coat, 0, .34, .01, head);
+  toque.scale.set(1, .82, 1);
   const nose = mesh(new T.TetrahedronGeometry(.045), skin, .12, -.012, .055, head);
   nose.scale.set(.8, 1, 1);
   mesh(new T.PlaneGeometry(.13, .035), dark, .035, .085, .145, head);
@@ -1901,7 +1907,7 @@
     keeper.rotation.z = state === "playing" ? -player.vx * 0.015 : 0;
     if (player.landSquash > 0) player.landSquash = Math.max(0, player.landSquash - dt);
     const squash = player.landSquash ? 1 - Math.sin((player.landSquash / 0.14) * Math.PI) * 0.14 : 1;
-    keeper.scale.set(1.22 + (1 - squash) * 0.35, 1.22 * squash, 1.22);
+    keeper.scale.set(1.45 + (1 - squash) * 0.35, 1.45 * squash, 1.45);
     poseKeeper(dt, state === "playing");
     warm.position.set(displayX + 0.5, displayY + 1, 1.5);
     lantern.children[0].material.emissiveIntensity =
@@ -2014,7 +2020,7 @@
     const dt = Math.min(rawDt, 0.05);
     last = now;
     // Adaptive resolution: weak GPUs step down fast, recover slowly.
-    if (rawDt > 0.024 && rawDt < 0.5) { if (++slowFrames >= 12 && pixelRatio > 0.6) { pixelRatio = Math.max(0.6, pixelRatio - 0.25); renderer.setPixelRatio(pixelRatio); resize(); slowFrames = 0; } fastFrames = 0; }
+    if (rawDt > 0.024 && rawDt < 0.5) { if (++slowFrames >= 12 && pixelRatio > 0.75) { pixelRatio = Math.max(0.75, pixelRatio - 0.25); renderer.setPixelRatio(pixelRatio); resize(); slowFrames = 0; } fastFrames = 0; }
     else if (rawDt > 0 && rawDt < 0.012) { if (++fastFrames >= 240 && pixelRatio < Math.min(devicePixelRatio || 1, 1.75)) { pixelRatio = Math.min(Math.min(devicePixelRatio || 1, 1.75), pixelRatio + 0.25); renderer.setPixelRatio(pixelRatio); resize(); fastFrames = 0; } slowFrames = 0; }
     if (state === "playing") {
       accumulator = Math.min(accumulator + dt, 6 / 120);
