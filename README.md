@@ -4,10 +4,11 @@
 light across a drowned archipelago. Stone exists only inside your lantern’s
 light. Fireflies refill it. Reach the lighthouse.
 
-Built from scratch for OpenGame Game Jam #1. Includes **VESPER 01 — The drowned
-shore** and the short **EMBER 01** prismatic-light test crossing. Enter EMBER via
-Next after VESPER, the pause menu, or `?level=ember01`. The title screen stays the
-same; the HUD identifies the selected world after entering the night.
+Built from scratch for OpenGame Game Jam #1. **24 levels across 3 worlds**
+(Vesper, Ember, Solenne): an adventurer with a wide-brim hat, cloak and
+backpack carries a three-colour lantern — gold, teal and rose light each make
+only matching stone solid. Fireflies refill the lantern, star charts reward
+fast, thorough crossings, and each world's first level is open from the start.
 
 ## Play locally
 

@@ -2,7 +2,7 @@
   "$schema": "https://opengame.io/schema/opengame.json",
   "title": "PRISMFALL",
   "tagline": "Lantern light makes stone solid. Wrong colour, no floor.",
-  "description": "Only the right colour of light makes the right stone solid. Guide Rey, the lighthouse keeper, across 24 levels of colour-locked stone \u2014 gold, teal and rose light reveal the path. Feed the lantern with fireflies and outrun the dark.",
+  "description": "Only the right colour of light makes the right stone solid. Guide Rey, a lantern-carrying adventurer, across 24 levels in 3 worlds of colour-locked stone — gold, teal and rose light reveal the path, wrong colour means no floor. Feed the lantern with fireflies, earn star charts, and outrun the dark.",
   "genre": "platformer",
   "kind": "game",
   "controls": "A/D or arrows move, Space jump, mouse aims the lantern, Q or 1/2/3 switches light colour, Esc pauses.",

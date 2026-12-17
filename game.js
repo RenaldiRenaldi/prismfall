@@ -313,12 +313,13 @@
       }`,
     });
   }
-  // Reference keeper: seven-head human proportions, an open hood, straight
-  // coat and a hand wrapped over the lantern handle. Render parts only;
-  // collision, player height and the 1.22 world scale stay independent.
+  // Adventurer explorer: wide-brim hat, teal cloak, mustard scarf, backpack
+  // with bedroll, belt and boots, hand wrapped over the lantern handle.
+  // Render parts only; collision and player height stay independent.
   const keeper = new T.Group();
   scene.add(keeper);
-  const coat = cloth(0xf7f2e7), dark = cloth(0x2b3550), red = cloth(0xd63a2f), apron = cloth(0xe9e1cf),
+  const coat = cloth(0x1f7a6d), dark = cloth(0x4a3220), red = cloth(0xe8a33d),
+    pack = cloth(0x8a5a2b), cloak = cloth(0x14665a), cream = cloth(0xf2e3c2),
     skin = new T.MeshBasicMaterial({ color: 0xd8a36a }),
     eye = new T.MeshBasicMaterial({ color: 0xffe5a2 }),
     gold = material(0xffffb7, { emissive: 0xffb522, emissiveIntensity: 0.9 });
@@ -326,22 +327,38 @@
     const g = new T.Group(); g.position.set(x, y, z); parent.add(g); return g;
   }
   const torso = joint(keeper, 0, .69, 0);
+  // Cloak sweeping behind the back (-x is behind; the face looks +x).
+  const cloakBack = box(.10, .78, .40, cloak, -.27, .22, 0, torso);
+  cloakBack.rotation.z = -.10;
+  const cloakHem = box(.16, .20, .44, cloak, -.33, -.14, 0, torso);
+  cloakHem.rotation.z = -.18;
   box(.44, .64, .30, coat, 0, .31, 0, torso);
-  box(.52, .17, .32, coat, 0, .54, 0, torso);
-  box(.34, .42, .02, apron, 0, .18, .16, torso);
-  box(.30, .09, .30, red, 0, .60, 0, torso);
-  mesh(new T.TetrahedronGeometry(.09), red, .10, .52, .15, torso);
-  for (const y of [.42,.30,.18]) mesh(new T.PlaneGeometry(.035,.035), dark, -.09, y, .175, torso);
-  // Flat stitched details need no hidden box faces.
-  mesh(new T.PlaneGeometry(.025, .57), dark, .155, .3, .16, torso);
-  for (const y of [.17, .39]) mesh(new T.PlaneGeometry(.10, .018), dark, .14, y, .177, torso);
-  box(.27, .12, .27, coat, 0, .65, 0, torso);
+  box(.52, .17, .32, cloak, 0, .54, 0, torso);
+  // Cream shirt front, crossed chest strap and belt with brass buckle.
+  box(.30, .44, .02, cream, 0, .26, .16, torso);
+  const strap = box(.09, .58, .02, pack, 0, .30, .175, torso);
+  strap.rotation.z = .55;
+  box(.46, .10, .32, dark, 0, .02, 0, torso);
+  box(.11, .07, .02, red, .08, .02, .17, torso);
+  // Mustard scarf with a tail over the shoulder.
+  box(.30, .10, .30, red, 0, .61, 0, torso);
+  const scarfTail = box(.12, .30, .03, red, -.10, .42, .17, torso);
+  scarfTail.rotation.z = .12;
+  // Backpack with flap, bedroll on top and a side pouch.
+  box(.24, .48, .38, pack, -.34, .34, 0, torso);
+  box(.26, .16, .40, dark, -.34, .52, 0, torso);
+  const bedroll = mesh(new T.CylinderGeometry(.10, .10, .44, 10), red, -.34, .68, 0, torso);
+  bedroll.rotation.x = Math.PI / 2;
+  box(.16, .20, .10, cream, -.36, .20, .24, torso);
+  box(.27, .12, .27, cloak, 0, .65, 0, torso);
   const head = joint(torso, 0, .78, 0);
-  // An open half-shell around the face, rather than a solid oversized hood.
   box(.20, .24, .19, skin, .025, 0, .035, head);
-  mesh(new T.CylinderGeometry(.155, .165, .14, 10), coat, 0, .17, .01, head);
-  const toque = mesh(new T.SphereGeometry(.19, 10, 8), coat, 0, .34, .01, head);
-  toque.scale.set(1, .82, 1);
+  // Hair under the hat, then a wide-brim explorer hat with a band.
+  box(.22, .10, .21, dark, -.01, .10, .02, head);
+  const brim = mesh(new T.CylinderGeometry(.30, .32, .035, 14), pack, 0, .16, .01, head);
+  brim.rotation.z = -.06;
+  mesh(new T.CylinderGeometry(.155, .175, .17, 12), pack, 0, .25, .01, head);
+  mesh(new T.CylinderGeometry(.180, .185, .055, 12), red, 0, .185, .01, head);
   const nose = mesh(new T.TetrahedronGeometry(.045), skin, .12, -.012, .055, head);
   nose.scale.set(.8, 1, 1);
   mesh(new T.PlaneGeometry(.13, .035), dark, .035, .085, .145, head);
@@ -519,11 +536,14 @@
   const skyRand = () => ((skySeed = (skySeed * 1664525 + 1013904223) >>> 0) / 4294967296);
   const skyClock = { value: 0 };
   const skyBlocks = { value:Array.from({length:4},()=>new T.Vector4(-2,-2,-1,-1)) };
+  const skyResolution = { value:new T.Vector2(1,1) };
   let skyLayoutKey="";
-  const skyMaskShader=`uniform vec4 skyBlocks[4];
-    float clearSky(vec2 p){float a=1.;for(int i=0;i<4;i++){
-      vec4 b=skyBlocks[i];a*=1.-step(b.x,p.x)*step(p.x,b.z)*step(b.y,p.y)*step(p.y,b.w);
-    }return a;}`;
+  const skyBlockUniforms={skyBlock0:{value:skyBlocks.value[0]},skyBlock1:{value:skyBlocks.value[1]},
+    skyBlock2:{value:skyBlocks.value[2]},skyBlock3:{value:skyBlocks.value[3]}};
+  const skyMaskShader=`uniform vec4 skyBlock0;uniform vec4 skyBlock1;uniform vec4 skyBlock2;uniform vec4 skyBlock3;
+    float skyHit(vec4 b,vec2 p){return step(b.x-.012,p.x)*step(p.x,b.z+.012)*step(b.y-.02,p.y)*step(p.y,b.w+.02);}
+    float clearSky(vec2 p){return 1.-max(max(skyHit(skyBlock0,p),skyHit(skyBlock1,p)),
+      max(skyHit(skyBlock2,p),skyHit(skyBlock3,p)));}`;
   const skyLayer = new T.Group();
   scene.add(skyLayer);
   const skyVertex = `varying vec2 uvv;varying vec2 screenUV;
@@ -533,22 +553,23 @@
     const m = mesh(new T.PlaneGeometry(w,h),new T.ShaderMaterial({
       transparent:additive,depthWrite:!additive,depthTest:true,fog:false,
       blending:additive?T.AdditiveBlending:T.NormalBlending,
-      uniforms:{clock:skyClock,skyBlocks,...extra},vertexShader:skyVertex,
-      fragmentShader:`varying vec2 uvv;varying vec2 screenUV;uniform float clock;
+      uniforms:{clock:skyClock,...skyBlockUniforms,skyResolution,...extra},vertexShader:skyVertex,
+      fragmentShader:`varying vec2 uvv;varying vec2 screenUV;uniform float clock;uniform vec2 skyResolution;
         ${skyMaskShader}
         ${additive?fragment.replace("void main()","void skyFragment()"):fragment}
-        ${additive?"void main(){skyFragment();gl_FragColor.a*=clearSky(screenUV);}":""}`,
+        ${additive?"void main(){skyFragment();gl_FragColor.a*=clearSky(gl_FragCoord.xy/skyResolution);}":""}`,
     }),x,y,0,skyLayer);
     m.frustumCulled=false;m.renderOrder=order;
     return m;
   }
   const skyGradient = skyQuad(2,2,0,0,`
     void main(){float y=screenUV.y;
-      vec3 indigo=vec3(.0431,.0627,.1490),violet=vec3(.1647,.1294,.3137);
-      vec3 rose=vec3(.4196,.2275,.3686),gold=vec3(.7882,.5412,.2941);
-      vec3 c=mix(violet,indigo,smoothstep(.68,1.,y));
-      c=mix(c,rose*.53,exp(-pow((y-.68)/.12,2.)));
-      c=mix(c,gold*.38,exp(-pow((y-.625)/.025,2.))*.72);
+      vec3 indigo=vec3(.030,.045,.135),violet=vec3(.235,.145,.455);
+      vec3 rose=vec3(.640,.255,.460),gold=vec3(.960,.620,.280);
+      vec3 c=mix(violet,indigo,smoothstep(.70,1.,y));
+      c=mix(c,rose*.62,exp(-pow((y-.685)/.115,2.)));
+      c=mix(c,gold*.52,exp(-pow((y-.628)/.030,2.))*.80);
+      c+=vec3(.10,.16,.22)*exp(-pow((y-.80)/.10,2.));
       c=mix(vec3(.026,.043,.094),c,smoothstep(.48,.63,y));
       gl_FragColor=vec4(c,1.);
     }`,{},false);
@@ -556,9 +577,9 @@
   const milkyGlow = skyQuad(2,.46,0,.44,`
     void main(){float d=(uvv.y-.5-(uvv.x-.5)*.38)*4.;
       float dust=.62+.22*sin(uvv.x*27.)+.16*sin(uvv.x*63.+uvv.y*18.);
-      float a=exp(-d*d*8.)*dust*.065;
+      float a=exp(-d*d*8.)*dust*.115;
       a*=(1.-smoothstep(.76,.80,screenUV.y))*smoothstep(.63,.68,screenUV.y);
-      gl_FragColor=vec4(vec3(.42,.46,.67),a);
+      gl_FragColor=vec4(vec3(.55,.60,.85),a);
     }`);
   function skyPoints(count,heroes) {
     const pos=[],tints=[],sizes=[],phases=[];
@@ -567,14 +588,14 @@
       const y=heroes ? .18+skyRand()*.43 : .44+x*.085+(skyRand()+skyRand()+skyRand()-1.5)*.065;
       pos.push(x,y,0);
       const c=new T.Color([0xf4eedb,0xd5e4ef,0xa6d5d7][i%3]);
-      tints.push(c.r,c.g,c.b);sizes.push(heroes?1.8+skyRand()*.8:.6+skyRand());
+      tints.push(c.r,c.g,c.b);sizes.push(heroes?2.3+skyRand()*1.1:.75+skyRand()*1.1);
       phases.push(heroes&&i<7?skyRand()*6.28:-10);
     }
     const geo=new T.BufferGeometry();
     for(const [key,values,n] of [['position',pos,3],['tint',tints,3],['size',sizes,1],['phase',phases,1]])
       geo.setAttribute(key,new T.Float32BufferAttribute(values,n));
     const points=new T.Points(geo,new T.ShaderMaterial({
-      transparent:true,depthWrite:false,uniforms:{clock:skyClock,skyBlocks,pixelRatio:{value:Math.min(devicePixelRatio,1.75)},resolution:{value:new T.Vector2(1,1)}},
+      transparent:true,depthWrite:false,uniforms:{clock:skyClock,...skyBlockUniforms,pixelRatio:{value:Math.min(devicePixelRatio,1.75)},resolution:{value:new T.Vector2(1,1)}},
       vertexShader:`attribute vec3 tint;attribute float size;attribute float phase;uniform float pixelRatio;
         varying vec3 color;varying vec2 screenUV;varying float twinkle;varying float glow;uniform float clock;
         void main(){color=tint;screenUV=position.xy*.5+.5;glow=phase<0.?0.:1.;twinkle=phase<0.?1.:.94+.06*sin(clock*.65+phase);
@@ -603,15 +624,15 @@
       mask*=smoothstep(.60,.65,screenUV.y)*(1.-smoothstep(.78,.81,screenUV.y));
       gl_FragColor=vec4(tint,veil*mask*alpha);
       #include <colorspace_fragment>
-    }`,{tint:{value:new T.Color(color)},phase:{value:i*2.4},alpha:{value:i?.055:.115}},true,-97));
+    }`,{tint:{value:new T.Color(color)},phase:{value:i*2.4},alpha:{value:i?.09:.12}},true,-97));
   // Three broad scalloped puffs, lit above with a dark belly. Each costs one quad.
   const skyClouds=[[-.71,.35,.88,.23,.0016], [.12,.30,.73,.21,-.0011], [.70,.38,.66,.22,.0008]].map(([x,y,w,h,speed],i)=>{
     const m=skyQuad(w,h,x,y,`
       void main(){vec2 p=uvv;
         float d=min(length((p-vec2(.25,.45))/vec2(.25,.31)),
           min(length((p-vec2(.48,.55))/vec2(.28,.39)),length((p-vec2(.74,.43))/vec2(.25,.28))));
-        float a=(1.-smoothstep(.50,1.,d))*.145;
-        vec3 c=mix(vec3(.11,.14,.28),vec3(.682,.729,.867),smoothstep(.33,.70,p.y));
+        float a=(1.-smoothstep(.50,1.,d))*.20;
+        vec3 c=mix(vec3(.16,.13,.32),vec3(.85,.72,.78),smoothstep(.30,.72,p.y));c+=vec3(.28,.16,.05)*pow(smoothstep(.55,.95,p.y),2.);
         gl_FragColor=vec4(c,a);
         #include <colorspace_fragment>
       }`,{},true,-96);
@@ -628,17 +649,17 @@
   const moonHalos=[ [5.4,.045], [3.5,.085], [2.1,.18] ].map(([radius,alpha])=>
     mesh(new T.PlaneGeometry(radius*2,radius*2),new T.ShaderMaterial({
       transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-      uniforms:{alpha:{value:alpha},skyBlocks},vertexShader:moonSkyVertex,
-      fragmentShader:`varying vec2 uvv;varying vec2 screenUV;uniform float alpha;${skyMaskShader}
+      uniforms:{alpha:{value:alpha},...skyBlockUniforms,skyResolution},vertexShader:moonSkyVertex,
+      fragmentShader:`varying vec2 uvv;varying vec2 screenUV;uniform float alpha;uniform vec2 skyResolution;${skyMaskShader}
       void main(){float r=length((uvv-.5)*2.);
-        gl_FragColor=vec4(.52,.63,.88,pow(max(0.,1.-r),2.)*alpha*clearSky(screenUV));
+        gl_FragColor=vec4(.52,.63,.88,pow(max(0.,1.-r),2.)*alpha*clearSky(gl_FragCoord.xy/skyResolution));
         #include <colorspace_fragment>
       }`,
     }),39,8.2,-27));
   const moonDisc=mesh(new T.CircleGeometry(1.35,32),new T.ShaderMaterial({
-    transparent:true,uniforms:{skyBlocks},vertexShader:moonSkyVertex,
-    fragmentShader:`varying vec2 screenUV;${skyMaskShader}
-      void main(){float a=clearSky(screenUV);if(a<.5)discard;gl_FragColor=vec4(.894,.898,.957,.94);}`,
+    transparent:true,uniforms:{...skyBlockUniforms,skyResolution},vertexShader:moonSkyVertex,
+    fragmentShader:`varying vec2 screenUV;varying vec2 uvv;uniform vec2 skyResolution;${skyMaskShader}
+      void main(){float a=clearSky(gl_FragCoord.xy/skyResolution);if(a<.5)discard;vec2 q=uvv-.5;float crater=smoothstep(.16,.05,length(q-vec2(-.14,.10)))*.10+smoothstep(.11,.03,length(q-vec2(.16,-.06)))*.08+smoothstep(.08,.02,length(q-vec2(.02,.22)))*.07;float shade=.92+.14*uvv.x-crater;gl_FragColor=vec4(vec3(.93,.94,.99)*shade,.96);}`,
   }),39,8.2,-26.8);
   moonDisc.frustumCulled=false;
   moonHalos.forEach(m=>{m.frustumCulled=false;});
@@ -1426,6 +1447,8 @@
       $("results").insertAdjacentHTML("afterbegin",`<p class="medal ${medal||""}" id="level-medal">PAR ${formatTime(level.par)} — ${medal?medal.toUpperCase():"NO MEDAL"}</p>`);
     }
     if(next==="complete"&&profile.autoAdvance&&campaignIndex<23)autoAdvanceTimer=setTimeout(()=>nextButton.click(),3200);
+    // Instant respawn: a fall costs a life, not a menu trip.
+    if(next==="dead")autoAdvanceTimer=setTimeout(()=>{if(state==="dead")$("primary").click();},1600);
   }
   $("primary").onclick = () => {
     startAudio();
@@ -1486,6 +1509,7 @@
       return;
     }
     if (e.repeat) return;
+    if (state === "dead" && ["Space","KeyR","Enter"].includes(e.code)) { $("primary").click(); return; }
     if (e.code === "Escape" || e.code === "KeyP") {
       pause();
       return;
@@ -1803,12 +1827,12 @@
       [".location",".fuel-block",".counters","#mute-button"].forEach((selector,i)=>{
         const el=document.querySelector(selector),r=el.getBoundingClientRect();
         const visible=r.width>0&&r.height>0;
-        skyBlocks.value[i].set(visible?(r.left-8)/innerWidth:-2,visible?1-(r.bottom+8)/innerHeight:-2,
-          visible?(r.right+8)/innerWidth:-1,visible?1-(r.top-8)/innerHeight:-1);
+        skyBlocks.value[i].set(visible?(r.left-18)/innerWidth:-2,visible?1-(r.bottom+18)/innerHeight:-2,
+          visible?(r.right+18)/innerWidth:-1,visible?1-(r.top-18)/innerHeight:-1);
       });
-      const pr=Math.min(devicePixelRatio,1.75);
-      for(const pts of [milkyStars,heroStars])pts.material.uniforms.resolution.value.set(innerWidth*pr,innerHeight*pr);
     }
+    skyResolution.value.set(renderer.domElement.width,renderer.domElement.height);
+    for(const pts of [milkyStars,heroStars])pts.material.uniforms.resolution.value.copy(skyResolution.value);
     auroras.forEach((veil,i)=>{veil.position.x=(i?.18:-.16)+Math.sin(skyClock.value*.209+i*2.4)*.028;});
     skyClouds.forEach(cloud=>{cloud.mesh.position.x=cloud.x+Math.sin(skyClock.value*.04+cloud.phase)*cloud.speed/.04;});
     uniforms.activeMode.value = colors.indexOf(lanternColor) + 1;
