@@ -236,6 +236,9 @@ h1 span {
 #flies {
   color: var(--teal);
 }
+#points {
+  color: var(--gold);
+}
 #lives {
   color: var(--gold);
   letter-spacing: 6px;
@@ -270,7 +273,7 @@ h1 span {
 }
 #toast {
   position: absolute;
-  bottom: 13vh;
+  bottom: 19vh;
   left: 50%;
   transform: translateX(-50%);
   color: var(--gold);

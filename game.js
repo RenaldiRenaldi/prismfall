@@ -79,7 +79,7 @@
       fuel:{capacity:100,drain:2.4,pickup:30},
       platforms:[{x:0,y:0,width:8,depth:2.7},{x:6.5,y:.7,width:4.2,depth:2.2,color:"gold"},{x:11.5,y:1.4,width:4.2,depth:2.2,color:"teal"},{x:16.5,y:.7,width:4.2,depth:2.2,color:"rose"},{x:21.5,y:1.4,width:4.2,depth:2.2,color:"gold"},{x:27,y:0.6,width:7,depth:3.4}],
       fireflies:cols.concat(cols).map((c,i)=>({x:6+i*4.2,y:3.4,color:c})),
-      signs:[{x:0.5,y:7.1,text:"STOMP FROM ABOVE! SIDE TOUCH = HURT"}],
+      signs:[{x:0.5,y:7.1,text:"STOMP = +LIGHT +100 PTS · 3 STOMPS = +1 LIFE"}],
       hazards:[{type:"sea",y:-5}], goal:{x:28.5,y:0.6},
       charts:{timeTarget:90,fireflyTarget:4,descriptions:["Stomp every Shadow Warden","Gather fireflies","Arrive within 90 seconds"]}, par:60 };
     let seed = Number(new Date().toISOString().slice(0,10).replace(/-/g,"")) || 731;
@@ -91,7 +91,7 @@
     platforms.push({x:49*4.6,y:1,width:8,depth:3.4});
     return { id:"trial", world:"SOLENNE", name:"Prism Trial — daily endless", spawn:{x:0,y:0},
       fuel:{capacity:100,drain:2.2,pickup:26}, platforms, fireflies,
-      signs:[{x:5,y:5.4,text:"PRISM TRIAL — STOMP WARDENS · Q SWITCH COLOUR"}],
+      signs:[{x:5,y:5.4,text:"STOMP = +LIGHT +100 PTS · 3 STOMPS = +1 LIFE"}],
       hazards:[{type:"sea",y:-5}], goal:{x:49*4.6+1,y:1},
       charts:{timeTarget:120,fireflyTarget:12,descriptions:["Finish the Trial","Gather fireflies","Arrive within 120 seconds"]}, par:90 };
   }
@@ -881,46 +881,71 @@
     orbTimer:0, hitFlash:0, dead:false, group:new T.Group() };
   const bossOrbs = [];
   const walkers = [];
+  // Stomp rewards (Rey): +light +points every stomp, +1 life every
+  // 3rd stomp, lives capped. Each warden pays out once per run so
+  // death-respawn revives cannot be farmed for lives.
+  const STOMP_LIGHT = 15, STOMP_POINTS = 100, MAX_LIVES = 5;
+  let stompCount = 0, stompPoints = 0;
+  // One warden builder for gameplay patrols and the title scene.
+  const wardenCloak = material(0x232e4a,{emissive:0x101830,emissiveIntensity:.95});
+  const wardenDark = material(0x11172a,{emissive:0x070b16,emissiveIntensity:.95});
+  const wardenTrim = new T.MeshBasicMaterial({color:0x8fa3c8});
+  function buildWarden(color) {
+    const g = new T.Group();
+    const eyeMat = new T.MeshBasicMaterial({color:palette[color||"gold"]});
+    const body = mesh(new T.ConeGeometry(.46,.92,10), wardenCloak, 0,.46,0,g);
+    body.scale.z=.78;
+    mesh(new T.SphereGeometry(.34,12,10), wardenCloak, 0,.86,0,g).scale.set(1,.92,.82);
+    mesh(new T.SphereGeometry(.25,12,10), wardenDark, 0,.84,.16,g).scale.set(.92,.95,.6);
+    const eyes=[-.11,.11].map(x=>mesh(new T.SphereGeometry(.07,8,8),eyeMat,x,.88,.36,g));
+    for (let i=-1;i<=1;i++) {
+      const sp=mesh(new T.ConeGeometry(.07,.30,6),wardenTrim,i*.17,1.22,-.02,g);
+      sp.rotation.z=-i*.35;
+    }
+    mesh(new T.TorusGeometry(.34,.035,6,20),wardenTrim,0,.42,.05,g).rotation.x=Math.PI/2.3;
+    const arms=[-1,1].map(side=>{
+      const a=box(.13,.42,.13,wardenCloak,side*.44,.55,.05,g); a.rotation.z=side*.5; return a; });
+    const feet=[-1,1].map(side=>box(.24,.13,.34,wardenDark,side*.18,.065,.08,g));
+    return { group:g, feet, arms, eyes };
+  }
   if (mode !== "campaign") {
-    const cloak = material(0x1c2438,{emissive:0x0d1220,emissiveIntensity:.95});
-    const cloakDark = material(0x11172a,{emissive:0x070b16,emissiveIntensity:.95});
-    const trim = new T.MeshBasicMaterial({color:0x8fa3c8});
     const spots = mode==="boss"
       ? platforms.slice(1).map(pl=>({pl}))
       : platforms.filter((pl,i)=>i>0 && i%6===3).map(pl=>({pl}));
     for (const {pl} of spots) {
-      const g = new T.Group(); scene.add(g);
-      const eyeMat = new T.MeshBasicMaterial({color:palette[pl.color||"gold"]});
-      // Hooded cloak body (cone), shoulders, hood, shadow face.
-      const body = mesh(new T.ConeGeometry(.46,.92,10), cloak, 0,.46,0,g);
-      body.scale.z=.78;
-      mesh(new T.SphereGeometry(.34,12,10), cloak, 0,.86,0,g).scale.set(1,.92,.82);
-      mesh(new T.SphereGeometry(.25,12,10), cloakDark, 0,.84,.16,g).scale.set(.92,.95,.6);
-      // Glowing eyes in the platform colour (lantern must match to land).
-      const eyes=[-.11,.11].map(x=>mesh(new T.SphereGeometry(.055,8,8),eyeMat,x,.88,.36,g));
-      // Crown spikes + belt trim + little arms.
-      for (let i=-1;i<=1;i++) {
-        const sp=mesh(new T.ConeGeometry(.07,.30,6),trim,i*.17,1.22,-.02,g);
-        sp.rotation.z=-i*.35;
-      }
-      mesh(new T.TorusGeometry(.34,.035,6,20),trim,0,.42,.05,g).rotation.x=Math.PI/2.3;
-      const arms=[-1,1].map(side=>{
-        const a=box(.13,.42,.13,cloak,side*.44,.55,.05,g); a.rotation.z=side*.5; return a; });
-      // Feet that shuffle while patrolling.
-      const feet=[-1,1].map(side=>box(.24,.13,.34,cloakDark,side*.18,.065,.08,g));
+      const built = buildWarden(pl.color||"gold");
+      scene.add(built.group);
       const w = { x:pl.x, y:pl.y, dir:-1, speed:mode==="boss"?1.15:1.35,
         min:pl.x-pl.width/2+.48, max:pl.x+pl.width/2-.48,
-        color:pl.color||"gold", alive:true, squash:0, group:g, feet, arms, eyes,
+        color:pl.color||"gold", alive:true, squash:0, rewarded:false, ...built,
         home:pl.x, phase:Math.random()*6.28 };
-      g.position.set(w.x,w.y,.18);
+      built.group.position.set(w.x,w.y,.18);
       walkers.push(w);
     }
     boss.hp = walkers.length;
     if (walkers[0]) { boss.x=walkers[0].x; boss.y=walkers[0].y; boss.weak=walkers[0].color; }
   }
-  function resetWalkers() {
+  // Title composition: three patrol wardens on colour islands fill
+  // the empty bottom band under keeper + lighthouse (title only).
+  const titleGroup = new T.Group(); scene.add(titleGroup);
+  const titleWardens = [["gold",31.2],["teal",35.4],["rose",39.6]].map(([color,hx],i)=>{
+    const island = mesh(new T.ConeGeometry(1.9,2.6,7),
+      material(0x2a3554,{emissive:0x111a30,emissiveIntensity:.8,flatShading:true}),
+      hx,-4.75,-.4,titleGroup);
+    island.rotation.x=Math.PI; island.scale.z=.55;
+    const top = box(3.4,.22,1.5,new T.MeshBasicMaterial({color:palette[color]}),hx,-3.42,-.2,titleGroup);
+    top.material.transparent=true; top.material.opacity=.85;
+    const built = buildWarden(color);
+    built.group.scale.setScalar(1.3);
+    titleGroup.add(built.group);
+    return { ...built, color, home:hx, y:-3.31, range:1.05,
+      speed:.55+i*.13, phase:i*2.1, x:hx, dir:1 };
+  });
+  function resetWalkers(clearRewards=false) {
+    if (clearRewards) { stompCount=0; stompPoints=0; }
     for (const w of walkers) {
       w.x=w.home; w.dir=-1; w.alive=true; w.squash=0;
+      if (clearRewards) w.rewarded=false;
       w.group.visible=true; w.group.scale.set(1,1,1);
       w.group.position.set(w.x,w.y,.18);
     }
@@ -930,7 +955,7 @@
   // stomps (squash + bounce); any side contact hurts the player.
   function updateWalkers(dt) {
     if (mode==="campaign") return;
-    let alive=0;
+    let alive=walkers.filter(w=>w.alive).length;
     for (const w of walkers) {
       if (!w.alive) {
         if (w.squash>0) { w.squash-=dt;
@@ -938,7 +963,6 @@
           if (w.squash<=0) w.group.visible=false; }
         continue;
       }
-      alive++;
       if (Math.abs(player.x-w.x)<14) { // wake when near, like Mario
         w.x += w.dir*w.speed*dt;
         if (w.x<=w.min) { w.x=w.min; w.dir=1; }
@@ -957,8 +981,18 @@
           player.y=topY; player.vy=keys.has("Space")?11.5:8.6;
           player.grounded=false; player.airJumpAvailable=true;
           spawnBurst(w.x,w.y+.6,palette[w.color],2); sound("hazard-hit");
-          notify(alive>0 ? "STOMPED! "+alive+" WARDEN"+(alive>1?"S":"")+" LEFT"
-                         : "ALL WARDENS STOMPED — REACH THE LIGHTHOUSE →",2.6);
+          let rewardMsg="";
+          if (!w.rewarded) {
+            w.rewarded=true; stompCount++; stompPoints+=STOMP_POINTS;
+            const gained=Math.round(Math.min(upgradeEffects().capacity,fuel+STOMP_LIGHT)-fuel);
+            fuel+=gained;
+            rewardMsg=" +"+STOMP_LIGHT+" LIGHT · +"+STOMP_POINTS+" PTS";
+            if (stompCount%3===0)
+              rewardMsg += lives<MAX_LIVES ? " · +1 LIFE ♥" : " · LIVES MAX ♥";
+            if (stompCount%3===0 && lives<MAX_LIVES) lives++;
+          }
+          notify(alive>0 ? "STOMPED!"+rewardMsg+" · "+alive+" WARDEN"+(alive>1?"S":"")+" LEFT"
+                         : "ALL WARDENS STOMPED!"+rewardMsg+" — REACH THE LIGHTHOUSE →",3);
           if (mode==="boss" && alive===0) {
             boss.dead=true; profile.bossSlain=(profile.bossSlain||0)+1; saveProfile();
           }
@@ -975,8 +1009,8 @@
     if (bar) { bar.hidden=false;
       $("boss-fill").style.width=(walkers.length?alive/walkers.length*100:0)+"%";
       $("boss-label").textContent = mode==="boss"
-        ? "☠ WARDENS LEFT: "+alive+" · STOMP FROM ABOVE!"
-        : "☠ STOMP WARDENS FROM ABOVE · SIDE TOUCH = HURT"; }
+        ? "☠ WARDENS LEFT: "+alive+" · STOMP = +LIGHT +100 PTS · 3 = +1 LIFE"
+        : "☠ STOMP = +LIGHT +100 PTS · 3 STOMPS = +1 LIFE · SIDE = HURT"; }
   }
   // Authored hazards; seabirds keep a generous band above the main route.
   const wisps = (level.hazards || []).filter((h) => ["wisp", "shade"].includes(h.type)).map((h) => {
@@ -1344,7 +1378,7 @@
     });
     while(sootOrbs.length)removeSootOrb(sootOrbs.length-1);
     spouts.forEach(s=>{s.shots=0;s.telegraph=false;s.mouth.material.opacity=.35;s.glow.material.opacity=.15;});
-    resetWalkers();
+    resetWalkers(newRun);
     moths.forEach(m=>{m.cycle=-1;m.sealed=false;m.out=false;m.telegraph=false;m.warned=false;m.hit=false;m.body.visible=false;});
     cameraX = level.world === "SOLENNE" ? (level.spawn.x+level.goal.x)/2 : 5;
     cameraY = 2.1;
@@ -1358,7 +1392,7 @@
   function scoreForLevel() {
     const target=level.charts.timeTarget;
     const timePoints=Math.round(500*Math.max(0,Math.min(1,2-elapsed/target)));
-    return 1000+timePoints+collected*100;
+    return 1000+timePoints+collected*100+stompPoints;
   }
   const medalFor = (time, par) => time <= par ? "gold" : time <= par * 1.25 ? "silver" : time <= par * 1.6 ? "bronze" : null;
   function recordCompletion() {
@@ -1611,11 +1645,11 @@
     resetLevel(state !== "dead");
     if(startingTitle){
       const carried=Number(sessionGet("prismfall-next-lives"));
-      if(carried>=1&&carried<=3)lives=carried;
+      if(carried>=1&&carried<=MAX_LIVES)lives=carried;
       sessionRemove("prismfall-next-lives");
     }
     setState("playing");
-    notify(mode==="boss" ? "STOMP WARDENS FROM ABOVE! SIDE TOUCH = HURT · SPACE JUMP" : "AIM AT THE STONE. JUMP INTO THE LIGHT.", mode==="boss"?6:4);
+    notify(mode==="boss" ? "STOMP FROM ABOVE! +LIGHT +100 PTS · 3 STOMPS = +1 LIFE · SIDE = HURT" : "AIM AT THE STONE. JUMP INTO THE LIGHT.", mode==="boss"?6:4);
   };
   $("secondary").onclick = () => {
     if(state==="complete"||state==="paused"){showLevelSelect();return;}
@@ -1960,7 +1994,7 @@
     }
   }
   const hudEls = { bar:$("fuel-bar"), num:$("fuel-number"), label:$("fuel-label"), status:$("fuel-status"),
-    flies:$("flies"), secrets:$("secrets"), lives:$("lives"), clock:$("clock"),
+    flies:$("flies"), secrets:$("secrets"), lives:$("lives"), clock:$("clock"), points:$("points"),
     indicators:[...document.querySelectorAll(".color-indicator")] };
   const hudCache = {};
   const setHud = (key, el, prop, value) => { if (hudCache[key] !== value) { hudCache[key] = value; el[prop] = value; } };
@@ -2048,6 +2082,17 @@
       s.sprite.position.x = Math.max(s.x, cameraX - camera.right + s.sprite.scale.x / 2 + 0.25);
     });
     const title = state === "title";
+    titleGroup.visible = title;
+    if (title) for (const w of titleWardens) {
+      const t = simTime*w.speed+w.phase;
+      w.x = w.home + Math.sin(t)*w.range;
+      w.dir = Math.cos(t) >= 0 ? 1 : -1;
+      const step = Math.sin(simTime*10+w.phase);
+      w.group.position.set(w.x, w.y+Math.abs(step)*.04, .18);
+      w.group.rotation.y = w.dir*.35;
+      w.feet[0].position.z=.08+step*.13; w.feet[1].position.z=.08-step*.13;
+      w.arms[0].rotation.x=step*.7; w.arms[1].rotation.x=-step*.7;
+    }
     const outcomePose = ["dead", "gameover"].includes(state) &&
       player.y < level.hazards.find((h) => h.type === "sea").y;
     const titlePlatform = title ? level.platforms.reduce((best, p) =>
@@ -2185,6 +2230,7 @@
     setHud("flies", hudEls.flies, "textContent", `✧ ${collected} / ${regularFireflyCount}`);
     setHud("secrets", hudEls.secrets, "textContent", `Secrets ${profile.secrets.length}/3`);
     setHud("lives", hudEls.lives, "textContent", "Ⅰ".repeat(lives));
+    if (hudEls.points) setHud("points", hudEls.points, "textContent", "★ "+stompPoints+" PTS");
     const tenths = Math.floor((elapsed + 1e-7) * 10);
     setHud("clock", hudEls.clock, "textContent", formatTime(tenths / 10) + "." + tenths % 10);
     renderer.render(scene, camera);
@@ -2233,7 +2279,9 @@
         winds:winds.map(w=>({x1:w.x1,x2:w.x2,y1:w.y1,y2:w.y2,direction:w.direction,strength:w.strength})),
         crumble:platforms.map((p,i)=>({index:i,time:p.crumbleTime,crumbled:p.crumbled,alpha:p.stone.uniforms.crumbleAlpha.value}))},
       lanternColor, mode, boss:{hp:boss.hp,weak:boss.weak,dead:boss.dead,x:boss.x,y:boss.y,orbs:0},
-      walkers:walkers.map(w=>({x:w.x,y:w.y,dir:w.dir,alive:w.alive,color:w.color,min:w.min,max:w.max})),
+      walkers:walkers.map(w=>({x:w.x,y:w.y,dir:w.dir,alive:w.alive,color:w.color,min:w.min,max:w.max,rewarded:w.rewarded})),
+      stomp:{count:stompCount,points:stompPoints,maxLives:MAX_LIVES},
+      titleWardens:titleWardens.map(w=>({x:w.x,y:w.y,dir:w.dir,color:w.color,visible:titleGroup.visible})),
       airJump: {count:airJumpCount, flash:airJumpFlash, puffs:visualBursts.length},
       switchCooldown,
       solid: platforms.map((p) => isLit(p.x, p.y) && matches(p.color) && !p.crumbled),
