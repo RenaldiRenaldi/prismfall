@@ -75,13 +75,13 @@
   const mode = requestedId === "boss" ? "boss" : requestedId === "trial" ? "trial" : "campaign";
   function syntheticLevel() {
     const cols = ["gold","teal","rose"];
-    if (mode === "boss") return { id:"boss", world:"EMBER", name:"The Dark Warden", spawn:{x:0,y:0},
+    if (mode === "boss") return { id:"boss", world:"EMBER", name:"Shadow Warden Patrol", spawn:{x:0,y:0},
       fuel:{capacity:100,drain:2.4,pickup:30},
       platforms:[{x:0,y:0,width:8,depth:2.7},{x:6.5,y:.7,width:4.2,depth:2.2,color:"gold"},{x:11.5,y:1.4,width:4.2,depth:2.2,color:"teal"},{x:16.5,y:.7,width:4.2,depth:2.2,color:"rose"},{x:21.5,y:1.4,width:4.2,depth:2.2,color:"gold"},{x:27,y:0.6,width:7,depth:3.4}],
       fireflies:cols.concat(cols).map((c,i)=>({x:6+i*4.2,y:3.4,color:c})),
-      signs:[{x:0.5,y:7.1,text:"⚠ THE DARK WARDEN — BURN IT WITH ITS WEAK COLOUR"}],
+      signs:[{x:0.5,y:7.1,text:"STOMP FROM ABOVE! SIDE TOUCH = HURT"}],
       hazards:[{type:"sea",y:-5}], goal:{x:28.5,y:0.6},
-      charts:{timeTarget:90,fireflyTarget:4,descriptions:["Slay the Dark Warden","Gather fireflies","Arrive within 90 seconds"]}, par:60 };
+      charts:{timeTarget:90,fireflyTarget:4,descriptions:["Stomp every Shadow Warden","Gather fireflies","Arrive within 90 seconds"]}, par:60 };
     let seed = Number(new Date().toISOString().slice(0,10).replace(/-/g,"")) || 731;
     const rnd = () => { seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; };
     const platforms=[{x:0,y:0,width:7,depth:2.7}], fireflies=[]; let y=0;
@@ -91,7 +91,7 @@
     platforms.push({x:49*4.6,y:1,width:8,depth:3.4});
     return { id:"trial", world:"SOLENNE", name:"Prism Trial — daily endless", spawn:{x:0,y:0},
       fuel:{capacity:100,drain:2.2,pickup:26}, platforms, fireflies,
-      signs:[{x:5,y:5.4,text:"PRISM TRIAL — OUTRUN THE WARDEN · Q SWITCH COLOUR"}],
+      signs:[{x:5,y:5.4,text:"PRISM TRIAL — STOMP WARDENS · Q SWITCH COLOUR"}],
       hazards:[{type:"sea",y:-5}], goal:{x:49*4.6+1,y:1},
       charts:{timeTarget:120,fireflyTarget:12,descriptions:["Finish the Trial","Gather fireflies","Arrive within 120 seconds"]}, par:90 };
   }
@@ -872,100 +872,111 @@
     sprite.position.set(sign.x, sign.y, 0); sprite.scale.set(7.5, .73, 1);
     scene.add(sprite); return { sprite, x: sign.x, hazard: /^(SHADES|SHINE ITS|SOOT)/.test(sign.text) };
   });
-  // --- THE DARK WARDEN (monster boss / trial chaser) ---
-  const boss = { hp: mode==="boss" ? 100 : 999, weak:"gold", phase:0, x: mode==="boss"?8.6:-14, y:3.45,
-    orbTimer:2.2, hitFlash:0, dead:false, group:new T.Group() };
+  // --- SHADOW WARDENS: ground patrol enemies, Mario mechanics ---
+  // Patrol back-and-forth on their platform, turn at the edges.
+  // Stomp from above = enemy squashed + player bounces.
+  // Side touch = player hurt (lose a life). Size ~ player height,
+  // like a Goomba next to Mario; look is a hooded shadow warden.
+  const boss = { hp: 0, weak:"gold", phase:0, x:8.6, y:0,
+    orbTimer:0, hitFlash:0, dead:false, group:new T.Group() };
   const bossOrbs = [];
+  const walkers = [];
   if (mode !== "campaign") {
-    scene.add(boss.group);
-    // HUGE, BRIGHT, FULL-BODY monster (Rey could not see the old dark blob
-    // cropped at top-right): vivid violet/magenta emissive surfaces, ivory
-    // horns/claws/fangs, glowing weak-colour eyes + core, halo ring behind.
-    // Local span ~9.2 wide (wingtips) x ~6.4 tall (horns to feet); the arena
-    // code anchors it centre-right of the player so it is never cropped.
-    const hide = material(0x6d28d9,{emissive:0x7c3aed,emissiveIntensity:.95});
-    const hideBright = material(0x8b5cf6,{emissive:0xa855f7,emissiveIntensity:1.0});
-    const bellyMat = material(0xd8b4fe,{emissive:0xc084fc,emissiveIntensity:.75});
-    const wingMat = material(0xc026d3,{emissive:0xd946ef,emissiveIntensity:.85});
-    const wingInner = material(0xf472b6,{emissive:0xec4899,emissiveIntensity:.8});
-    const ivory = new T.MeshBasicMaterial({color:0xfff7d6});
-    const weakMat = () => new T.MeshBasicMaterial({color:palette.gold});
-    // Halo disc + ring so the silhouette pops against the dark sky.
-    mesh(new T.CircleGeometry(3.25,40),
-      new T.MeshBasicMaterial({color:0x7c3aed,transparent:true,opacity:.20,depthWrite:false}),
-      0,.15,-.85,boss.group);
-    boss.halo = mesh(new T.TorusGeometry(3.25,.075,8,48), weakMat(), 0,.15,-.8,boss.group);
-    // Wings (outer magenta + inner rose), flapped in tick().
-    const wingL = mesh(new T.ConeGeometry(1.75,4.3,4), wingMat, -2.75,1.15,-.45,boss.group);
-    wingL.scale.z=.20;
-    const wingR = mesh(new T.ConeGeometry(1.75,4.3,4), wingMat, 2.75,1.15,-.45,boss.group);
-    wingR.scale.z=.20; boss.wings=[wingL,wingR];
-    const innerL = mesh(new T.ConeGeometry(1.05,3.0,4), wingInner, -2.35,.85,-.30,boss.group);
-    innerL.scale.z=.16;
-    const innerR = mesh(new T.ConeGeometry(1.05,3.0,4), wingInner, 2.35,.85,-.30,boss.group);
-    innerR.scale.z=.16; boss.wingInners=[innerL,innerR];
-    // Tail with ivory spade tip.
-    const tail = mesh(new T.ConeGeometry(.55,2.6,6), hide, 0,-2.15,-.55,boss.group);
-    tail.rotation.x=Math.PI; tail.scale.z=.55;
-    mesh(new T.ConeGeometry(.42,.95,4), ivory, 0,-3.15,-.55,boss.group).rotation.x=Math.PI;
-    // Legs, feet and toe claws — full body down to the feet.
-    for (const side of [-1,1]) {
-      const leg = box(.62,1.55,.62, hide, side*.82,-1.95,.05,boss.group);
-      leg.rotation.z=side*-.14;
-      box(1.0,.42,.95, hideBright, side*.95,-2.82,.22,boss.group);
+    const cloak = material(0x1c2438,{emissive:0x0d1220,emissiveIntensity:.95});
+    const cloakDark = material(0x11172a,{emissive:0x070b16,emissiveIntensity:.95});
+    const trim = new T.MeshBasicMaterial({color:0x8fa3c8});
+    const spots = mode==="boss"
+      ? platforms.slice(1).map(pl=>({pl}))
+      : platforms.filter((pl,i)=>i>0 && i%6===3).map(pl=>({pl}));
+    for (const {pl} of spots) {
+      const g = new T.Group(); scene.add(g);
+      const eyeMat = new T.MeshBasicMaterial({color:palette[pl.color||"gold"]});
+      // Hooded cloak body (cone), shoulders, hood, shadow face.
+      const body = mesh(new T.ConeGeometry(.46,.92,10), cloak, 0,.46,0,g);
+      body.scale.z=.78;
+      mesh(new T.SphereGeometry(.34,12,10), cloak, 0,.86,0,g).scale.set(1,.92,.82);
+      mesh(new T.SphereGeometry(.25,12,10), cloakDark, 0,.84,.16,g).scale.set(.92,.95,.6);
+      // Glowing eyes in the platform colour (lantern must match to land).
+      const eyes=[-.11,.11].map(x=>mesh(new T.SphereGeometry(.055,8,8),eyeMat,x,.88,.36,g));
+      // Crown spikes + belt trim + little arms.
       for (let i=-1;i<=1;i++) {
-        const claw = mesh(new T.ConeGeometry(.15,.62,5), ivory, side*.95+i*.34,-2.92,.78,boss.group);
-        claw.rotation.x=Math.PI/2.25;
+        const sp=mesh(new T.ConeGeometry(.07,.30,6),trim,i*.17,1.22,-.02,g);
+        sp.rotation.z=-i*.35;
+      }
+      mesh(new T.TorusGeometry(.34,.035,6,20),trim,0,.42,.05,g).rotation.x=Math.PI/2.3;
+      const arms=[-1,1].map(side=>{
+        const a=box(.13,.42,.13,cloak,side*.44,.55,.05,g); a.rotation.z=side*.5; return a; });
+      // Feet that shuffle while patrolling.
+      const feet=[-1,1].map(side=>box(.24,.13,.34,cloakDark,side*.18,.065,.08,g));
+      const w = { x:pl.x, y:pl.y, dir:-1, speed:mode==="boss"?1.15:1.35,
+        min:pl.x-pl.width/2+.48, max:pl.x+pl.width/2-.48,
+        color:pl.color||"gold", alive:true, squash:0, group:g, feet, arms, eyes,
+        home:pl.x, phase:Math.random()*6.28 };
+      g.position.set(w.x,w.y,.18);
+      walkers.push(w);
+    }
+    boss.hp = walkers.length;
+    if (walkers[0]) { boss.x=walkers[0].x; boss.y=walkers[0].y; boss.weak=walkers[0].color; }
+  }
+  function resetWalkers() {
+    for (const w of walkers) {
+      w.x=w.home; w.dir=-1; w.alive=true; w.squash=0;
+      w.group.visible=true; w.group.scale.set(1,1,1);
+      w.group.position.set(w.x,w.y,.18);
+    }
+    boss.hp=walkers.length; boss.dead=false;
+  }
+  // Mario rules, exactly: patrol + edge turn; falling onto the top
+  // stomps (squash + bounce); any side contact hurts the player.
+  function updateWalkers(dt) {
+    if (mode==="campaign") return;
+    let alive=0;
+    for (const w of walkers) {
+      if (!w.alive) {
+        if (w.squash>0) { w.squash-=dt;
+          w.group.scale.y=Math.max(.18,w.squash*2.2);
+          if (w.squash<=0) w.group.visible=false; }
+        continue;
+      }
+      alive++;
+      if (Math.abs(player.x-w.x)<14) { // wake when near, like Mario
+        w.x += w.dir*w.speed*dt;
+        if (w.x<=w.min) { w.x=w.min; w.dir=1; }
+        if (w.x>=w.max) { w.x=w.max; w.dir=-1; }
+      }
+      const step=Math.sin(elapsed*10+w.phase);
+      w.group.position.set(w.x,w.y+Math.abs(step)*.035,.18);
+      w.group.rotation.y=w.dir*.35;
+      w.feet[0].position.z=.08+step*.13; w.feet[1].position.z=.08-step*.13;
+      w.arms[0].rotation.x=step*.7; w.arms[1].rotation.x=-step*.7;
+      // Collision: player feet vs warden body (~.85 wide, ~1.0 tall).
+      const dx=player.x-w.x, feetY=player.y, topY=w.y+1.0;
+      if (Math.abs(dx)<.58 && feetY<topY && feetY>w.y-.55) {
+        if (player.vy<0 && feetY>w.y+.45) { // STOMP from above
+          w.alive=false; w.squash=.45; alive--;
+          player.y=topY; player.vy=keys.has("Space")?11.5:8.6;
+          player.grounded=false; player.airJumpAvailable=true;
+          spawnBurst(w.x,w.y+.6,palette[w.color],2); sound("hazard-hit");
+          notify(alive>0 ? "STOMPED! "+alive+" WARDEN"+(alive>1?"S":"")+" LEFT"
+                         : "ALL WARDENS STOMPED — REACH THE LIGHTHOUSE →",2.6);
+          if (mode==="boss" && alive===0) {
+            boss.dead=true; profile.bossSlain=(profile.bossSlain||0)+1; saveProfile();
+          }
+        } else if (hazardInvuln<=0) { // SIDE TOUCH = hurt
+          notify("SIDE TOUCH! STOMP WARDENS FROM ABOVE",2.2);
+          loseLife(); return;
+        }
       }
     }
-    // Torso + bright belly.
-    const torso = mesh(new T.SphereGeometry(1.5,14,12), hide, 0,-.35,0,boss.group);
-    torso.scale.set(1.08,1.28,.78);
-    const belly = mesh(new T.SphereGeometry(1.0,14,12), bellyMat, 0,-.62,.58,boss.group);
-    belly.scale.set(.84,1.08,.48);
-    // Arms with clawed hands.
-    for (const side of [-1,1]) {
-      const arm = box(.55,1.9,.55, hideBright, side*1.78,-.55,.18,boss.group);
-      arm.rotation.z=side*.52;
-      mesh(new T.SphereGeometry(.46,10,8), hideBright, side*2.28,-1.42,.35,boss.group);
-      for (let i=-1;i<=1;i++) {
-        const claw = mesh(new T.ConeGeometry(.14,.72,5), ivory, side*2.28+i*.30,-1.98,.48,boss.group);
-        claw.rotation.x=Math.PI;
-      }
-    }
-    // Head: bright, with brow, snout, ears and big ivory horns.
-    const head = mesh(new T.SphereGeometry(1.22,16,12), hideBright, 0,1.48,.08,boss.group);
-    head.scale.set(1.14,1.0,.84);
-    box(1.7,.34,.5, hide, 0,2.02,.72,boss.group); // brow ridge
-    const snout = mesh(new T.SphereGeometry(.72,12,10), bellyMat, 0,1.02,.72,boss.group);
-    snout.scale.set(1.05,.72,.72);
-    for (const side of [-1,1]) {
-      const horn = mesh(new T.ConeGeometry(.44,2.15,7), ivory, side*1.08,2.72,-.05,boss.group);
-      horn.rotation.z=side*-.48;
-      const ear = mesh(new T.ConeGeometry(.42,1.25,5), wingInner, side*1.52,1.72,-.12,boss.group);
-      ear.rotation.z=side*-1.15; ear.scale.z=.35;
-      mesh(new T.SphereGeometry(.11,8,8), new T.MeshBasicMaterial({color:0x2a0a3a}),
-        side*.30,1.22,1.28,boss.group); // nostrils
-    }
-    // Glowing weak-colour eyes with pupils and glints.
-    boss.eyes=[-0.55,0.55].map(x=>mesh(new T.SphereGeometry(.31,12,10), weakMat(), x,1.74,.92,boss.group));
-    for (const side of [-1,1]) {
-      mesh(new T.SphereGeometry(.12,8,8), new T.MeshBasicMaterial({color:0x12041f}),
-        side*.55,1.74,1.19,boss.group);
-      mesh(new T.SphereGeometry(.055,6,6), new T.MeshBasicMaterial({color:0xffffff}),
-        side*.45,1.86,1.24,boss.group);
-    }
-    // Open mouth with big white fangs.
-    box(1.35,.46,.22, new T.MeshBasicMaterial({color:0x7f1d3a}), 0,.78,1.02,boss.group);
-    for (const side of [-1,1]) {
-      const fang = mesh(new T.ConeGeometry(.19,.85,6), ivory, side*.46,.42,1.08,boss.group);
-      fang.rotation.x=Math.PI;
-      const fangUp = mesh(new T.ConeGeometry(.14,.58,6), ivory, side*.16,.62,1.08,boss.group);
-    }
-    // Weak-colour core in a glowing ring on the belly.
-    boss.coreRing = mesh(new T.TorusGeometry(.80,.09,8,32), weakMat(), 0,-.58,1.02,boss.group);
-    boss.core = mesh(new T.OctahedronGeometry(.56), weakMat(), 0,-.58,1.08,boss.group);
-    boss.group.position.set(boss.x,boss.y,-.4);
+    boss.hp=alive;
+    const next=walkers.find(w=>w.alive);
+    if (next) { boss.x=next.x; boss.y=next.y; boss.weak=next.color; }
+    const bar=$("boss-bar");
+    if (bar) { bar.hidden=false;
+      $("boss-fill").style.width=(walkers.length?alive/walkers.length*100:0)+"%";
+      $("boss-label").textContent = mode==="boss"
+        ? "☠ WARDENS LEFT: "+alive+" · STOMP FROM ABOVE!"
+        : "☠ STOMP WARDENS FROM ABOVE · SIDE TOUCH = HURT"; }
   }
   // Authored hazards; seabirds keep a generous band above the main route.
   const wisps = (level.hazards || []).filter((h) => ["wisp", "shade"].includes(h.type)).map((h) => {
@@ -1333,6 +1344,7 @@
     });
     while(sootOrbs.length)removeSootOrb(sootOrbs.length-1);
     spouts.forEach(s=>{s.shots=0;s.telegraph=false;s.mouth.material.opacity=.35;s.glow.material.opacity=.15;});
+    resetWalkers();
     moths.forEach(m=>{m.cycle=-1;m.sealed=false;m.out=false;m.telegraph=false;m.warned=false;m.hit=false;m.body.visible=false;});
     cameraX = level.world === "SOLENNE" ? (level.spawn.x+level.goal.x)/2 : 5;
     cameraY = 2.1;
@@ -1603,7 +1615,7 @@
       sessionRemove("prismfall-next-lives");
     }
     setState("playing");
-    notify("AIM AT THE STONE. JUMP INTO THE LIGHT.", 4);
+    notify(mode==="boss" ? "STOMP WARDENS FROM ABOVE! SIDE TOUCH = HURT · SPACE JUMP" : "AIM AT THE STONE. JUMP INTO THE LIGHT.", mode==="boss"?6:4);
   };
   $("secondary").onclick = () => {
     if(state==="complete"||state==="paused"){showLevelSelect();return;}
@@ -1736,59 +1748,6 @@
         [23,"FIREFLIES REFILL YOUR LANTERN"],[33,"SPACE TWICE — DOUBLE JUMP"]];
       for (const [x,text] of steps) if (player.x>x && !profile["tut"+x]) { profile["tut"+x]=1; notify(text,3.2); }
     }
-    if (mode !== "campaign" && !boss.dead) {
-      if (mode === "trial") { // chaser: speed grows, catch = lose life
-        boss.x += dt * (2.1 + elapsed*.012); boss.y = player.y + 2.9 + Math.sin(elapsed*2)*.35;
-        if (player.x < boss.x - 1.2) { notify("THE WARDEN CAUGHT YOU",2); loseLife(); return; }
-        if (Math.floor(player.x/46) > boss.phase) { boss.phase=Math.floor(player.x/46);
-          notify("PRISM TRIAL · "+(boss.phase*46)+"m — THE WARDEN QUICKENS",2.4); }
-      } else { // boss arena: hover, weak colour, burn with matching light
-        const bossTx = player.x + 8.6 + Math.sin(elapsed*.55)*.9;
-        boss.x += (bossTx-boss.x)*Math.min(1,dt*2.4); boss.y = 3.45 + Math.sin(elapsed*1.7)*.30;
-        const pool = uniforms.pool.value;
-        if (lanternColor === boss.weak && fuel>0 && Math.hypot(pool.x-boss.x,pool.y-boss.y) < 4.8) {
-          const onWeakStone = platforms.some(pl=>pl.color===boss.weak && player.grounded &&
-            Math.abs(player.y-pl.y)<.1 && Math.abs(player.x-pl.x)<pl.width/2);
-          boss.hp -= dt*(onWeakStone?34:16); boss.hitFlash=.15; // stone+lantern+monster one system
-          if (boss.hp <= 0) { boss.dead=true; boss.group.visible=false;
-            spawnBurst(boss.x,boss.y,0xffefbd,3); sound("win");
-            profile.bossSlain=(profile.bossSlain||0)+1; saveProfile();
-            notify("THE DARK WARDEN IS SLAIN — REACH THE LIGHTHOUSE →",4); }
-          else if (boss.hp < 100-(boss.phase+1)*25) { boss.phase++;
-            boss.weak = colors[boss.phase%3];
-            boss.eyes.forEach(e=>e.material.color.setHex(palette[boss.weak]));
-            boss.core.material.color.setHex(palette[boss.weak]);
-            if(boss.halo)boss.halo.material.color.setHex(palette[boss.weak]);
-            if(boss.coreRing)boss.coreRing.material.color.setHex(palette[boss.weak]);
-            spawnBurst(boss.x,boss.y,palette[boss.weak],3); sound("hazard-hit");
-            notify("WARDEN WOUNDED — NOW BURN IT "+boss.weak.toUpperCase()+" (Q)",3); }
-        }
-        boss.orbTimer -= dt;
-        if (boss.orbTimer <= 0 && boss.hp>0) { boss.orbTimer = Math.max(1.1, 2.4-boss.phase*.35);
-          const m = mesh(new T.SphereGeometry(.34,8,8),
-            new T.MeshBasicMaterial({color:0x8b5cf6}), boss.x, boss.y-.8, .3);
-          const dx=player.x-boss.x, dy=(player.y+.8)-(boss.y-.8), d=Math.hypot(dx,dy)||1;
-          bossOrbs.push({m,vx:dx/d*5.2,vy:dy/d*5.2,life:4}); sound("hazard-hit"); }
-      }
-      boss.group.position.set(boss.x,boss.y,-.4);
-      boss.group.rotation.z = Math.sin(elapsed*1.3)*.07;
-      if (boss.wings) boss.wings.forEach((w,i)=>w.rotation.z=(i? -1:1)*(2.25+Math.sin(elapsed*6)*.16));
-      if (boss.wingInners) boss.wingInners.forEach((w,i)=>w.rotation.z=(i? -1:1)*(2.25+Math.sin(elapsed*6)*.16));
-      if (boss.core) { boss.core.rotation.y += dt*3; const s=1+Math.sin(elapsed*5)*.18; boss.core.scale.set(s,s,s); }
-      boss.hitFlash=Math.max(0,boss.hitFlash-dt);
-      boss.group.scale.setScalar(boss.hitFlash>0?1.04:1);
-      const bar=$("boss-bar"); if(bar){ bar.hidden=false;
-        $("boss-fill").style.width=(mode==="boss"?Math.max(0,boss.hp):100)+"%";
-        $("boss-label").textContent = mode==="boss"
-          ? "☠ WARDEN WEAK TO "+boss.weak.toUpperCase()+" — STAND ON "+boss.weak.toUpperCase()+" STONE FOR ×2 BURN"
-          : "☠ THE WARDEN IS COMING — RUN"; }
-    }
-    for (let i=bossOrbs.length-1;i>=0;i--){ const o=bossOrbs[i]; o.life-=dt;
-      o.m.position.x+=o.vx*dt; o.m.position.y+=o.vy*dt;
-      if (Math.hypot(player.x-o.m.position.x,player.y+.8-o.m.position.y)<.62 && hazardInvuln<=0) {
-        fuel=Math.max(0,fuel-15); hazardInvuln=1; impactTime=.22; o.life=0;
-        sound("hazard-hit"); notify("WARDEN ORB · −15 LIGHT",1.4); }
-      if (o.life<=0){ scene.remove(o.m); bossOrbs.splice(i,1); } }
     fuel = Math.max(0, fuel - level.fuel.drain * dt);
     updateAim();
     const direction =
@@ -1835,7 +1794,7 @@
           player.x - 0.22 < p.x + p.width / 2 &&
           oldY >= p.y - 0.035 &&
           player.y <= p.y &&
-          ((isLit(player.x, p.y) || (mode==='boss' && p.color===boss.weak && lanternColor===boss.weak)) && matches(p.color) && !p.crumbled)
+          (isLit(player.x, p.y) && matches(p.color) && !p.crumbled)
         ) {
           player.y = p.y;
           player.vy = 0;
@@ -1859,6 +1818,7 @@
         if (p.crumbleTime >= 2) { p.crumbled = true; if(standing===p){player.grounded=false;player.vy=Math.min(player.vy,0);} }
       }
     }
+    updateWalkers(dt);
     for (const f of fireflies) {
       if (!f.taken && (!f.hidden || secretNear(f)) && matches(f.color) && Math.hypot(player.x - f.x, player.y + 0.8 - f.y) < upgradeEffects().magnet) {
         f.taken = true;
@@ -1985,7 +1945,7 @@
       loseLife();
       return;
     }
-    if (mode==="boss" && !boss.dead && player.x > 24.5) notify("SLAY THE WARDEN FIRST — BURN IT "+boss.weak.toUpperCase(),1.6);
+    if (mode==="boss" && !boss.dead && player.x > 24.5) notify("STOMP EVERY WARDEN FIRST — FROM ABOVE!",1.8);
     if (player.grounded && Math.abs(player.x - level.goal.x) < 1 && !(mode==="boss" && !boss.dead)) {
       // One expanding lighthouse ring keeps the completion flourish within the render budget.
       spawnBurst(level.goal.x,level.goal.y+4.7,0xffefbd);
@@ -2272,7 +2232,8 @@
         orbs:sootOrbs.map(o=>({x:o.mesh.position.x,y:o.mesh.position.y,age:elapsed-o.born,color:o.color})),moths:moths.map(m=>({x:m.x,y:m.body.position.y,cycle:m.cycle,sealed:m.sealed,out:m.out,telegraph:m.telegraph,hit:m.hit})),birds:birds.map(b=>({...birdPose(b,elapsed),invulnerable:hazardInvuln})),shades:wisps.filter(w=>w.type === "shade").map(w=>({x:w.group.position.x,y:w.group.position.y,frozen:w.frozen,returning:w.returning,invulnerable:hazardInvuln})),wisps:wisps.filter(w=>w.type === "wisp").map(w=>({x:w.group.position.x,y:w.group.position.y,invulnerable:hazardInvuln})),
         winds:winds.map(w=>({x1:w.x1,x2:w.x2,y1:w.y1,y2:w.y2,direction:w.direction,strength:w.strength})),
         crumble:platforms.map((p,i)=>({index:i,time:p.crumbleTime,crumbled:p.crumbled,alpha:p.stone.uniforms.crumbleAlpha.value}))},
-      lanternColor, mode, boss:{hp:boss.hp,weak:boss.weak,dead:boss.dead,x:boss.x,y:boss.y,orbs:bossOrbs.length},
+      lanternColor, mode, boss:{hp:boss.hp,weak:boss.weak,dead:boss.dead,x:boss.x,y:boss.y,orbs:0},
+      walkers:walkers.map(w=>({x:w.x,y:w.y,dir:w.dir,alive:w.alive,color:w.color,min:w.min,max:w.max})),
       airJump: {count:airJumpCount, flash:airJumpFlash, puffs:visualBursts.length},
       switchCooldown,
       solid: platforms.map((p) => isLit(p.x, p.y) && matches(p.color) && !p.crumbled),

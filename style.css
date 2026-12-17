@@ -711,6 +711,6 @@ h1 span {
   #screen:has(#instructions:not([hidden])) h1 { font-size: 44px; margin: 12px 0; }
 }
 
-#boss-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:64px;z-index:30;width:min(560px,86vw);text-align:center;color:#f3e8ff;font:700 13px/1.4 system-ui;letter-spacing:.12em;text-shadow:0 2px 8px #000}
+#boss-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:36px;z-index:30;width:min(560px,86vw);text-align:center;color:#f3e8ff;font:700 13px/1.4 system-ui;letter-spacing:.12em;text-shadow:0 2px 8px #000}
 .boss-track{height:12px;border:2px solid #c4b5fd;border-radius:8px;background:#1e1033cc;overflow:hidden;margin-top:4px}
 #boss-fill{height:100%;width:100%;background:linear-gradient(90deg,#7c3aed,#e879f9,#fbbf24);transition:width .15s}

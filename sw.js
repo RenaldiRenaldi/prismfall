@@ -1,4 +1,4 @@
-const CACHE_NAME = "prismfall-v19-warden-visible";
+const CACHE_NAME = "prismfall-v20-warden-patrol";
 const PRECACHE_URLS = [
   "./index.html",
   "./style.css",
