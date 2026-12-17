@@ -64,7 +64,9 @@ const base=process.argv[2]||'http://127.0.0.1:8000';
       if(jumping&&!switched&&required&&required!==s.lanternColor&&s.player.y>p.y+.55&&s.switchCooldown<=0){
         await page.keyboard.press({gold:'Digit1',teal:'Digit2',rose:'Digit3'}[required]);switched=true;
       }
-      if(!jumping&&s.player.grounded&&s.player.x>p.x+p.width/2-.55){
+      const _w=s.walkers?.find(w=>w.alive);
+      if(!jumping&&s.player.grounded&&_w&&_w.x-s.player.x>0.6&&_w.x-s.player.x<2.4&&Math.abs(_w.y-s.player.y)<1.2){await page.keyboard.down('Space');jumping=true;switched=false;}
+      else if(!jumping&&s.player.grounded&&s.player.x>p.x+p.width/2-.55){
         await page.keyboard.down('Space');jumping=true;switched=false;
       }
       // Taller authored steps use the existing second press near the first apex.

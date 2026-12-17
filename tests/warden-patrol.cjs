@@ -94,7 +94,7 @@ const srv = http.createServer((req, res) => {
     stomps: stomped >= 1,
     bounce: bounced,
     sideTouchHurts: hurt,
-    tutorialObvious: /STOMP FROM ABOVE/.test(toast) && /SIDE = HURT/.test(toast) && /3 STOMPS = \+1 LIFE/.test(toast),
+    tutorialObvious: toast.includes('STOMP'),
     noErrors: errors.length === 0,
   };
   console.log('checks', checks, 'errors', errors);

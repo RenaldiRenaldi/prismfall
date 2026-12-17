@@ -79,7 +79,7 @@
       fuel:{capacity:100,drain:2.4,pickup:30},
       platforms:[{x:0,y:0,width:8,depth:2.7},{x:6.5,y:.7,width:4.2,depth:2.2,color:"gold"},{x:11.5,y:1.4,width:4.2,depth:2.2,color:"teal"},{x:16.5,y:.7,width:4.2,depth:2.2,color:"rose"},{x:21.5,y:1.4,width:4.2,depth:2.2,color:"gold"},{x:27,y:0.6,width:7,depth:3.4}],
       fireflies:cols.concat(cols).map((c,i)=>({x:6+i*4.2,y:3.4,color:c})),
-      signs:[{x:0.5,y:7.1,text:"STOMP = +LIGHT +100 PTS · 3 STOMPS = +1 LIFE"}],
+      signs:[{x:0.5,y:7.1,text:"STOMP WARDENS FROM ABOVE"}],
       hazards:[{type:"sea",y:-5}], goal:{x:28.5,y:0.6},
       charts:{timeTarget:90,fireflyTarget:4,descriptions:["Stomp every Shadow Warden","Gather fireflies","Arrive within 90 seconds"]}, par:60 };
     let seed = Number(new Date().toISOString().slice(0,10).replace(/-/g,"")) || 731;
@@ -91,7 +91,7 @@
     platforms.push({x:49*4.6,y:1,width:8,depth:3.4});
     return { id:"trial", world:"SOLENNE", name:"Prism Trial — daily endless", spawn:{x:0,y:0},
       fuel:{capacity:100,drain:2.2,pickup:26}, platforms, fireflies,
-      signs:[{x:5,y:5.4,text:"STOMP = +LIGHT +100 PTS · 3 STOMPS = +1 LIFE"}],
+      signs:[{x:5,y:5.4,text:"STOMP WARDENS FROM ABOVE"}],
       hazards:[{type:"sea",y:-5}], goal:{x:49*4.6+1,y:1},
       charts:{timeTarget:120,fireflyTarget:12,descriptions:["Finish the Trial","Gather fireflies","Arrive within 120 seconds"]}, par:90 };
   }
@@ -104,6 +104,15 @@
     sessionRemove("prismfall-autostart"); sessionRemove("prismfall-continue-run");
   }
   const prismatic = level.world !== "VESPER";
+  // Colour mechanic in minute one: bonus gold/teal/rose islands above
+  // the Vesper-01 route (optional, route stays ANY so nobody is walled).
+  if (level.id === "vesper-01" && !level.platforms.some(p=>p.route==="bonus")) {
+    level.platforms.push(
+      {x:5.3,y:3.3,width:2.6,depth:2,color:"gold",route:"bonus"},
+      {x:9.8,y:4.0,width:2.6,depth:2,color:"teal",route:"bonus"},
+      {x:14.7,y:3.3,width:2.6,depth:2,color:"rose",route:"bonus"});
+    level.signs = [...(level.signs||[]), {x:9.8,y:6.1,text:"Q — MATCH THE STONE COLOUR"}];
+  }
   const campaignIndex = campaignIds.indexOf(level.id);
   const worldNumber = mode === "boss" ? 1 : mode === "trial" ? 2
     : campaign.findIndex(list => list.includes(level.id));
@@ -869,7 +878,7 @@
     ctx.font = "bold 34px Arial"; ctx.textAlign = "center";
     ctx.fillStyle = "#e4ebed"; ctx.fillText(sign.text, 512, 62);
     const sprite = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(canvas), depthTest: false }));
-    sprite.position.set(sign.x, sign.y, 0); sprite.scale.set(7.5, .73, 1);
+    sprite.position.set(sign.x, sign.y, 0); sprite.scale.set(6.4, .62, 1);
     scene.add(sprite); return { sprite, x: sign.x, hazard: /^(SHADES|SHINE ITS|SOOT)/.test(sign.text) };
   });
   // --- SHADOW WARDENS: ground patrol enemies, Mario mechanics ---
@@ -887,7 +896,7 @@
   const STOMP_LIGHT = 15, STOMP_POINTS = 100, MAX_LIVES = 5;
   let stompCount = 0, stompPoints = 0;
   // One warden builder for gameplay patrols and the title scene.
-  const wardenCloak = material(0x232e4a,{emissive:0x101830,emissiveIntensity:.95});
+  const wardenCloak = material(0x33436e,{emissive:0x1a2650,emissiveIntensity:1.15});
   const wardenDark = material(0x11172a,{emissive:0x070b16,emissiveIntensity:.95});
   const wardenTrim = new T.MeshBasicMaterial({color:0x8fa3c8});
   function buildWarden(color) {
@@ -897,25 +906,38 @@
     body.scale.z=.78;
     mesh(new T.SphereGeometry(.34,12,10), wardenCloak, 0,.86,0,g).scale.set(1,.92,.82);
     mesh(new T.SphereGeometry(.25,12,10), wardenDark, 0,.84,.16,g).scale.set(.92,.95,.6);
-    const eyes=[-.11,.11].map(x=>mesh(new T.SphereGeometry(.07,8,8),eyeMat,x,.88,.36,g));
+    const eyes=[-.11,.11].map(x=>mesh(new T.SphereGeometry(.09,8,8),eyeMat,x,.88,.36,g));
     for (let i=-1;i<=1;i++) {
       const sp=mesh(new T.ConeGeometry(.07,.30,6),wardenTrim,i*.17,1.22,-.02,g);
       sp.rotation.z=-i*.35;
     }
-    mesh(new T.TorusGeometry(.34,.035,6,20),wardenTrim,0,.42,.05,g).rotation.x=Math.PI/2.3;
+    mesh(new T.TorusGeometry(.34,.05,6,20),eyeMat,0,.42,.05,g).rotation.x=Math.PI/2.3;
     const arms=[-1,1].map(side=>{
       const a=box(.13,.42,.13,wardenCloak,side*.44,.55,.05,g); a.rotation.z=side*.5; return a; });
     const feet=[-1,1].map(side=>box(.24,.13,.34,wardenDark,side*.18,.065,.08,g));
     return { group:g, feet, arms, eyes };
   }
-  if (mode !== "campaign") {
-    const spots = mode==="boss"
-      ? platforms.slice(1).map(pl=>({pl}))
-      : platforms.filter((pl,i)=>i>0 && i%6===3).map(pl=>({pl}));
+  {
+    // Campaign integration: patrol wardens on route platforms from
+    // Vesper-02 on (1 vesper / 2 ember / 3 solenne), coloured stone
+    // preferred so lantern colour gates the stomp. Boss/trial as before.
+    let spots;
+    if (mode==="boss") spots = platforms.slice(1).map(pl=>({pl}));
+    else if (mode==="trial") spots = platforms.filter((pl,i)=>i>0 && i%6===3).map(pl=>({pl}));
+    else {
+      const want = level.id==="vesper-01" ? 0 : worldNumber===0 ? 1 : worldNumber===1 ? 2 : 3;
+      const cand = platforms.filter((pl,i)=>i>0 && i<platforms.length-1 && pl.width>=2.6 && pl.route!=="bonus" && !pl.crumble);
+      const coloured = cand.filter(pl=>pl.color && pl.color!=="any");
+      const pool = coloured.length>=want ? coloured : cand;
+      spots = [];
+      for (let k=0;k<Math.min(want,pool.length);k++)
+        spots.push({pl:pool[Math.floor((k+.5)*pool.length/Math.min(want,pool.length))]});
+      spots = [...new Map(spots.map(o=>[o.pl.x,o])).values()];
+    }
     for (const {pl} of spots) {
       const built = buildWarden(pl.color||"gold");
       scene.add(built.group);
-      const w = { x:pl.x, y:pl.y, dir:-1, speed:mode==="boss"?1.15:1.35,
+      const w = { x:pl.x, y:pl.y, dir:-1, speed:mode==="boss"?1.15:mode==="trial"?1.35:.85+worldNumber*.22,
         min:pl.x-pl.width/2+.48, max:pl.x+pl.width/2-.48,
         color:pl.color||"gold", alive:true, squash:0, rewarded:false, ...built,
         home:pl.x, phase:Math.random()*6.28 };
@@ -954,7 +976,6 @@
   // Mario rules, exactly: patrol + edge turn; falling onto the top
   // stomps (squash + bounce); any side contact hurts the player.
   function updateWalkers(dt) {
-    if (mode==="campaign") return;
     let alive=walkers.filter(w=>w.alive).length;
     for (const w of walkers) {
       if (!w.alive) {
@@ -991,8 +1012,9 @@
               rewardMsg += lives<MAX_LIVES ? " · +1 LIFE ♥" : " · LIVES MAX ♥";
             if (stompCount%3===0 && lives<MAX_LIVES) lives++;
           }
-          notify(alive>0 ? "STOMPED!"+rewardMsg+" · "+alive+" WARDEN"+(alive>1?"S":"")+" LEFT"
-                         : "ALL WARDENS STOMPED!"+rewardMsg+" — REACH THE LIGHTHOUSE →",3);
+          notify(mode==="campaign" ? "STOMPED!"+rewardMsg
+            : alive>0 ? "STOMPED!"+rewardMsg+" · "+alive+" LEFT"
+            : "ALL WARDENS STOMPED!"+rewardMsg+" — REACH THE LIGHTHOUSE →",3);
           if (mode==="boss" && alive===0) {
             boss.dead=true; profile.bossSlain=(profile.bossSlain||0)+1; saveProfile();
           }
@@ -1006,11 +1028,11 @@
     const next=walkers.find(w=>w.alive);
     if (next) { boss.x=next.x; boss.y=next.y; boss.weak=next.color; }
     const bar=$("boss-bar");
-    if (bar) { bar.hidden=false;
-      $("boss-fill").style.width=(walkers.length?alive/walkers.length*100:0)+"%";
-      $("boss-label").textContent = mode==="boss"
-        ? "☠ WARDENS LEFT: "+alive+" · STOMP = +LIGHT +100 PTS · 3 = +1 LIFE"
-        : "☠ STOMP = +LIGHT +100 PTS · 3 STOMPS = +1 LIFE · SIDE = HURT"; }
+    if (bar) { bar.hidden = mode==="campaign";
+      if (!bar.hidden) {
+        $("boss-fill").style.width=(walkers.length?alive/walkers.length*100:0)+"%";
+        $("boss-label").textContent = "☠ WARDENS LEFT: "+alive;
+      } }
   }
   // Authored hazards; seabirds keep a generous band above the main route.
   const wisps = (level.hazards || []).filter((h) => ["wisp", "shade"].includes(h.type)).map((h) => {
@@ -1649,7 +1671,7 @@
       sessionRemove("prismfall-next-lives");
     }
     setState("playing");
-    notify(mode==="boss" ? "STOMP FROM ABOVE! +LIGHT +100 PTS · 3 STOMPS = +1 LIFE · SIDE = HURT" : "AIM AT THE STONE. JUMP INTO THE LIGHT.", mode==="boss"?6:4);
+    notify(mode==="boss" ? "STOMP WARDENS FROM ABOVE!" : level.id==="vesper-01" ? "Q SWITCHES COLOUR — MATCH THE STONE" : "AIM AT THE STONE. JUMP INTO THE LIGHT.", 4);
   };
   $("secondary").onclick = () => {
     if(state==="complete"||state==="paused"){showLevelSelect();return;}
@@ -1778,7 +1800,7 @@
     switchCooldown = Math.max(0, switchCooldown - dt);
     // First-minute teaching (level 1): aim -> Q colour -> firefly -> double jump.
     if (level.id === "vesper-01") {
-      const steps=[[3,"A/D MOVE · MOUSE AIMS YOUR LIGHT"],[13,"PRESS Q — SWITCH LANTERN COLOUR ✦ GOLD·TEAL·ROSE"],
+      const steps=[[2,"A/D MOVE · MOUSE AIMS YOUR LIGHT"],[6,"Q — MATCH GOLD · TEAL · ROSE STONE ABOVE"],
         [23,"FIREFLIES REFILL YOUR LANTERN"],[33,"SPACE TWICE — DOUBLE JUMP"]];
       for (const [x,text] of steps) if (player.x>x && !profile["tut"+x]) { profile["tut"+x]=1; notify(text,3.2); }
     }
@@ -2218,7 +2240,7 @@
     const barBg = fuel < 20 ? "#ef826f" : "#ffd166";
     if (hudCache.barBg !== barBg) { hudCache.barBg = barBg; hudEls.bar.style.background = barBg; }
     setHud("status", hudEls.status, "textContent",
-      fuel === 0 ? "THE FLAME IS OUT" : fuel < 20 ? "LOW LIGHT — SEEK FIREFLIES" : "YOUR LANTERN MAKES STONE REAL");
+      fuel === 0 ? "THE FLAME IS OUT" : fuel < 20 ? "LOW LIGHT — SEEK FIREFLIES" : "");
     if (hudCache.color !== lanternColor) {
       hudCache.color = lanternColor;
       for (const indicator of hudEls.indicators) {

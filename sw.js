@@ -1,4 +1,4 @@
-const CACHE_NAME = "prismfall-v21-stomp-reward";
+const CACHE_NAME = "prismfall-v22-campaign-wardens";
 const PRECACHE_URLS = [
   "./index.html",
   "./style.css",

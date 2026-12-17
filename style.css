@@ -273,15 +273,24 @@ h1 span {
 }
 #toast {
   position: absolute;
-  bottom: 19vh;
+  bottom: 128px;
   left: 50%;
   transform: translateX(-50%);
+  max-width: min(86vw, 620px);
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #0b1026b8;
+  border: 1px solid #ffd16644;
   color: var(--gold);
   font-size: 12px;
   letter-spacing: 2px;
   text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: opacity 0.3s;
   pointer-events: none;
+  z-index: 31;
 }
 #results {
   margin: 22px 0;
@@ -571,7 +580,7 @@ h1 span {
 .touch #clock { flex-shrink: 0; }
 .touch #lantern-color::after { content: none; }
 .touch #instructions { gap: 20px; flex-wrap: wrap; }
-.touch #toast { bottom: calc(166px + env(safe-area-inset-bottom, 0px)); }
+.touch #toast { bottom: calc(196px + env(safe-area-inset-bottom, 0px)); }
 @media (max-width: 700px) {
   .touch #mute-button { top: 112px; right: 18px; }
   .touch #play-footer { font-size: 8px; }
@@ -714,6 +723,10 @@ h1 span {
   #screen:has(#instructions:not([hidden])) h1 { font-size: 44px; margin: 12px 0; }
 }
 
-#boss-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:36px;z-index:30;width:min(560px,86vw);text-align:center;color:#f3e8ff;font:700 13px/1.4 system-ui;letter-spacing:.12em;text-shadow:0 2px 8px #000}
+#boss-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:58px;z-index:30;width:min(420px,78vw);text-align:center;color:#f3e8ff;font:700 11px/1.4 system-ui;letter-spacing:.14em;text-shadow:0 2px 8px #000}
 .boss-track{height:12px;border:2px solid #c4b5fd;border-radius:8px;background:#1e1033cc;overflow:hidden;margin-top:4px}
 #boss-fill{height:100%;width:100%;background:linear-gradient(90deg,#7c3aed,#e879f9,#fbbf24);transition:width .15s}
+
+/* HUD declutter: counters never crowd the fuel block on narrow screens */
+@media (max-width: 900px) { #secrets { display: none; } .counters { gap: 12px; } }
+.pickup-counts { display: inline-flex; gap: 14px; }
