@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "centreRightStart": true,
+    "centreRightAdvance": true,
+    "hornsInFrame": true,
+    "feetInFrame": true,
+    "wingsInFrame": true,
+    "huge": true,
+    "burns": true,
+    "noErrors": true
+  },
+  "minHp": 98.26666666666658,
+  "centreStart": {
+    "x": 848.8870982105564,
+    "y": 278.2435286583104
+  },
+  "centreAdvance": {
+    "x": 851.9306136230371,
+    "y": 265.4114818194628
+  },
+  "errors": []
+}
