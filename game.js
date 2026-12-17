@@ -71,8 +71,33 @@
   profile.bestWorlds ||= {}; profile.runWorlds ||= {};
   const worldOpeners = campaign.map(w => w[0]); // judges see every world + colour mechanic at once
   const isUnlocked = (id) => worldOpeners.includes(id) || profile.unlocked.includes(id);
+  // P0 depth: monster boss arena + endless-style Prism Trial (daily seed).
+  const mode = requestedId === "boss" ? "boss" : requestedId === "trial" ? "trial" : "campaign";
+  function syntheticLevel() {
+    const cols = ["gold","teal","rose"];
+    if (mode === "boss") return { id:"boss", world:"EMBER", name:"The Dark Warden", spawn:{x:0,y:0},
+      fuel:{capacity:100,drain:2.4,pickup:30},
+      platforms:[{x:0,y:0,width:8,depth:2.7},{x:6.5,y:.7,width:4.2,depth:2.2,color:"gold"},{x:11.5,y:1.4,width:4.2,depth:2.2,color:"teal"},{x:16.5,y:.7,width:4.2,depth:2.2,color:"rose"},{x:21.5,y:1.4,width:4.2,depth:2.2,color:"gold"},{x:27,y:0.6,width:7,depth:3.4}],
+      fireflies:cols.concat(cols).map((c,i)=>({x:6+i*4.2,y:3.4,color:c})),
+      signs:[{x:4,y:5.6,text:"⚠ THE DARK WARDEN — BURN IT WITH ITS WEAK COLOUR"}],
+      hazards:[{type:"sea",y:-5}], goal:{x:28.5,y:0.6},
+      charts:{timeTarget:90,fireflyTarget:4,descriptions:["Slay the Dark Warden","Gather fireflies","Arrive within 90 seconds"]}, par:60 };
+    let seed = Number(new Date().toISOString().slice(0,10).replace(/-/g,"")) || 731;
+    const rnd = () => { seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; };
+    const platforms=[{x:0,y:0,width:7,depth:2.7}], fireflies=[]; let y=0;
+    for (let i=1;i<=48;i++){ y=Math.max(-1,Math.min(4,y+(rnd()-.45)*1.6));
+      const c=cols[i%3]; platforms.push({x:i*4.6,y:+y.toFixed(2),width:Math.max(2.2,3.4-i*.02),depth:2.2,color:c});
+      if(i%2===0)fireflies.push({x:i*4.6,y:+(y+1.2).toFixed(2),color:c}); }
+    platforms.push({x:49*4.6,y:1,width:8,depth:3.4});
+    return { id:"trial", world:"SOLENNE", name:"Prism Trial — daily endless", spawn:{x:0,y:0},
+      fuel:{capacity:100,drain:2.2,pickup:26}, platforms, fireflies,
+      signs:[{x:5,y:5.4,text:"PRISM TRIAL — OUTRUN THE WARDEN · Q SWITCH COLOUR"}],
+      hazards:[{type:"sea",y:-5}], goal:{x:49*4.6+1,y:1},
+      charts:{timeTarget:120,fireflyTarget:12,descriptions:["Finish the Trial","Gather fireflies","Arrive within 120 seconds"]}, par:90 };
+  }
   // Apply the same lock to links/bookmarks as to the picker.
-  const level = window.LANTERN_LEVELS.find(l => l.id === requestedId && isUnlocked(l.id)) || window.LANTERN_LEVELS[0];
+  const level = mode !== "campaign" ? syntheticLevel()
+    : window.LANTERN_LEVELS.find(l => l.id === requestedId && isUnlocked(l.id)) || window.LANTERN_LEVELS[0];
   if (requestedId && requestedId !== level.id) {
     const url = new URL(location.href); url.searchParams.set("level", level.id);
     history.replaceState(null, "", url);
@@ -80,7 +105,8 @@
   }
   const prismatic = level.world !== "VESPER";
   const campaignIndex = campaignIds.indexOf(level.id);
-  const worldNumber = campaign.findIndex(list => list.includes(level.id));
+  const worldNumber = mode === "boss" ? 1 : mode === "trial" ? 2
+    : campaign.findIndex(list => list.includes(level.id));
   function saveProfile(){ writeStored("prismfall-profile",profile); }
   function sessionGet(key) { try{return sessionStorage.getItem(key)}catch{return memoryStore[key]??null} }
   function sessionSet(key,value) { try{sessionStorage.setItem(key,String(value))}catch{memoryStore[key]=String(value)} }
@@ -846,6 +872,28 @@
     sprite.position.set(sign.x, sign.y, 0); sprite.scale.set(7.5, .73, 1);
     scene.add(sprite); return { sprite, x: sign.x, hazard: /^(SHADES|SHINE ITS|SOOT)/.test(sign.text) };
   });
+  // --- THE DARK WARDEN (monster boss / trial chaser) ---
+  const boss = { hp: mode==="boss" ? 100 : 999, weak:"gold", phase:0, x: mode==="boss"?14:-14, y:4.6,
+    orbTimer:2.2, hitFlash:0, dead:false, group:new T.Group() };
+  const bossOrbs = [];
+  if (mode !== "campaign") {
+    scene.add(boss.group);
+    const dark = material(0x14102b,{emissive:0x2a1450,emissiveIntensity:.7});
+    const body = mesh(new T.SphereGeometry(1.55,10,8), dark, 0,0,0, boss.group); body.scale.set(1.15,1.3,.8);
+    mesh(new T.ConeGeometry(.55,1.9,6), dark, -1.05,1.75,0, boss.group).rotation.z=.55;   // horns
+    mesh(new T.ConeGeometry(.55,1.9,6), dark,  1.05,1.75,0, boss.group).rotation.z=-.55;
+    const wingL = mesh(new T.ConeGeometry(1.5,3.6,4), material(0x241547,{emissive:0x3b1d6e,emissiveIntensity:.5}), -2.3,.7,-.3, boss.group);
+    wingL.rotation.z=2.25; wingL.scale.z=.22;
+    const wingR = mesh(new T.ConeGeometry(1.5,3.6,4), wingL.material, 2.3,.7,-.3, boss.group);
+    wingR.rotation.z=-2.25; wingR.scale.z=.22; boss.wings=[wingL,wingR];
+    boss.eyes=[-0.55,0.55].map(x=>mesh(new T.SphereGeometry(.21,8,8),
+      new T.MeshBasicMaterial({color:palette.gold}), x,.45,.95, boss.group));
+    for(let i=0;i<5;i++) mesh(new T.ConeGeometry(.13,.55,4),
+      new T.MeshBasicMaterial({color:0xf5f0ff}), -.55+i*.28,-.72,.9, boss.group).rotation.x=Math.PI; // fangs
+    boss.core = mesh(new T.OctahedronGeometry(.5),
+      new T.MeshBasicMaterial({color:palette.gold}), 0,-.15,1.0, boss.group); // weak-colour core
+    boss.group.position.set(boss.x,boss.y,-.4);
+  }
   // Authored hazards; seabirds keep a generous band above the main route.
   const wisps = (level.hazards || []).filter((h) => ["wisp", "shade"].includes(h.type)).map((h) => {
     const group = new T.Group(); scene.add(group);
@@ -949,6 +997,7 @@
   nextButton.onclick = () => {
     if (state === "paused") { showLevelSelect(); return; }
     if (state !== "complete") return;
+    if (mode !== "campaign") { navigateTo(mode); return; }
     if (campaignIndex === campaignIds.length - 1) { showShop(); return; }
     navigateTo(campaignIds[campaignIndex + 1], true, true);
   };
@@ -957,7 +1006,7 @@
   shopButton.textContent = "Open the upgrade shop →";
   nextButton.after(shopButton); shopButton.onclick = showShop;
   const worldNames = ["VESPER / THE DROWNED SHORE","EMBER / THE PRISMATIC CROSSING","SOLENNE / THE LAST NIGHT"];
-  const levelNumber = String((campaignIndex % 8) + 1).padStart(2,"0");
+  const levelNumber = mode==="boss"?"☠":mode==="trial"?"∞":String((campaignIndex % 8) + 1).padStart(2,"0");
   document.querySelector(".location .eyebrow").textContent = "WORLD 0" + (worldNumber+1) + " / " + worldNames[worldNumber].split(" / ")[1];
   document.querySelector(".location strong").innerHTML = level.world + " <small>" + levelNumber + "</small>";
   $("footer-level").textContent = levelNumber + " — " + level.world;
@@ -1107,6 +1156,7 @@
     if (state === "playing" && switchCooldown <= 0 && next !== lanternColor) {
       lanternColor = next;
       switchCooldown = .5;
+      spawnBurst(player.x, player.y + .9, palette[next], 2);
       sound("colour-switch");
     }
   }
@@ -1227,6 +1277,11 @@
   }
   const medalFor = (time, par) => time <= par ? "gold" : time <= par * 1.25 ? "silver" : time <= par * 1.6 ? "bronze" : null;
   function recordCompletion() {
+    if (mode !== "campaign") {
+      const key = mode==="boss" ? "bestBoss" : "bestTrial";
+      if (!profile[key] || elapsed < profile[key]) profile[key]=elapsed;
+      saveProfile(); return;
+    }
     profile.bestLevels ||= {};
     const best=profile.bestLevels[level.id];
     const bestTime=best ? Math.min(best.bestTime,elapsed) : elapsed;
@@ -1428,7 +1483,8 @@
       $("results").innerHTML='<dl id="pause-controls" aria-label="Controls">'+controls.map(([action,input])=>'<div><dt>'+action+'</dt><dd>'+input+'</dd></div>').join("")+'</dl>';
     }
     if (next === "complete") {
-      nextButton.textContent=campaignIndex===23?"Journey complete →":"Next crossing →";
+      nextButton.textContent=mode!=="campaign"?(mode==="boss"?"Fight the Warden again →":"Run the Trial again →")
+        :campaignIndex===23?"Journey complete →":"Next crossing →";
       nextButton.className="primary";
       $("primary").before(nextButton);
       shopButton.hidden=(campaignIndex+1)%8!==0 || campaignIndex===23;
@@ -1446,7 +1502,7 @@
       const medal=medalFor(elapsed,level.par);
       $("results").insertAdjacentHTML("afterbegin",`<p class="medal ${medal||""}" id="level-medal">PAR ${formatTime(level.par)} — ${medal?medal.toUpperCase():"NO MEDAL"}</p>`);
     }
-    if(next==="complete"&&profile.autoAdvance&&campaignIndex<23)autoAdvanceTimer=setTimeout(()=>nextButton.click(),3200);
+    if(next==="complete"&&profile.autoAdvance&&mode==="campaign"&&campaignIndex<23)autoAdvanceTimer=setTimeout(()=>nextButton.click(),3200);
     // Instant respawn: a fall costs a life, not a menu trip.
     if(next==="dead")autoAdvanceTimer=setTimeout(()=>{if(state==="dead")$("primary").click();},1600);
   }
@@ -1481,6 +1537,8 @@
     resetLevel(true);returnToTitle();
   };
   $("select-open").onclick=showLevelSelect;
+  $("boss-open").onclick=()=>navigateTo("boss");
+  $("trial-open").onclick=()=>navigateTo("trial");
   $("leaderboard-open").onclick=showLeaderboard;
   $("auto-advance").onclick=()=>{profile.autoAdvance=!profile.autoAdvance;saveProfile();$("auto-advance").textContent="Auto advance: "+(profile.autoAdvance?"ON":"OFF")};
   $("auto-advance").textContent="Auto advance: "+(profile.autoAdvance?"ON":"OFF");
@@ -1599,6 +1657,61 @@
     if (state !== "playing") return;
     elapsed += dt;
     switchCooldown = Math.max(0, switchCooldown - dt);
+    // First-minute teaching (level 1): aim -> Q colour -> firefly -> double jump.
+    if (level.id === "vesper-01") {
+      const steps=[[3,"A/D MOVE · MOUSE AIMS YOUR LIGHT"],[13,"PRESS Q — SWITCH LANTERN COLOUR ✦ GOLD·TEAL·ROSE"],
+        [23,"FIREFLIES REFILL YOUR LANTERN"],[33,"SPACE TWICE — DOUBLE JUMP"]];
+      for (const [x,text] of steps) if (player.x>x && !profile["tut"+x]) { profile["tut"+x]=1; notify(text,3.2); }
+    }
+    if (mode !== "campaign" && !boss.dead) {
+      if (mode === "trial") { // chaser: speed grows, catch = lose life
+        boss.x += dt * (2.1 + elapsed*.012); boss.y = player.y + 3.4 + Math.sin(elapsed*2)*.5;
+        if (player.x < boss.x - 1.2) { notify("THE WARDEN CAUGHT YOU",2); loseLife(); return; }
+        if (Math.floor(player.x/46) > boss.phase) { boss.phase=Math.floor(player.x/46);
+          notify("PRISM TRIAL · "+(boss.phase*46)+"m — THE WARDEN QUICKENS",2.4); }
+      } else { // boss arena: hover, weak colour, burn with matching light
+        boss.x = 12.5 + Math.sin(elapsed*.55)*3; boss.y = 4.2 + Math.sin(elapsed*1.7)*.8;
+        const pool = uniforms.pool.value;
+        if (lanternColor === boss.weak && fuel>0 && Math.hypot(pool.x-boss.x,pool.y-boss.y) < 4.8) {
+          const onWeakStone = platforms.some(pl=>pl.color===boss.weak && player.grounded &&
+            Math.abs(player.y-pl.y)<.1 && Math.abs(player.x-pl.x)<pl.width/2);
+          boss.hp -= dt*(onWeakStone?34:16); boss.hitFlash=.15; // stone+lantern+monster one system
+          if (boss.hp <= 0) { boss.dead=true; boss.group.visible=false;
+            spawnBurst(boss.x,boss.y,0xffefbd,3); sound("win");
+            profile.bossSlain=(profile.bossSlain||0)+1; saveProfile();
+            notify("THE DARK WARDEN IS SLAIN — REACH THE LIGHTHOUSE →",4); }
+          else if (boss.hp < 100-(boss.phase+1)*25) { boss.phase++;
+            boss.weak = colors[boss.phase%3];
+            boss.eyes.forEach(e=>e.material.color.setHex(palette[boss.weak]));
+            boss.core.material.color.setHex(palette[boss.weak]);
+            spawnBurst(boss.x,boss.y,palette[boss.weak],3); sound("hazard-hit");
+            notify("WARDEN WOUNDED — NOW BURN IT "+boss.weak.toUpperCase()+" (Q)",3); }
+        }
+        boss.orbTimer -= dt;
+        if (boss.orbTimer <= 0 && boss.hp>0) { boss.orbTimer = Math.max(1.1, 2.4-boss.phase*.35);
+          const m = mesh(new T.SphereGeometry(.34,8,8),
+            new T.MeshBasicMaterial({color:0x8b5cf6}), boss.x, boss.y-.8, .3);
+          const dx=player.x-boss.x, dy=(player.y+.8)-(boss.y-.8), d=Math.hypot(dx,dy)||1;
+          bossOrbs.push({m,vx:dx/d*5.2,vy:dy/d*5.2,life:4}); sound("hazard-hit"); }
+      }
+      boss.group.position.set(boss.x,boss.y,-.4);
+      boss.group.rotation.z = Math.sin(elapsed*1.3)*.07;
+      if (boss.wings) boss.wings.forEach((w,i)=>w.rotation.z=(i? -1:1)*(2.25+Math.sin(elapsed*6)*.28));
+      if (boss.core) { boss.core.rotation.y += dt*3; const s=1+Math.sin(elapsed*5)*.18; boss.core.scale.set(s,s,s); }
+      boss.hitFlash=Math.max(0,boss.hitFlash-dt);
+      boss.group.scale.setScalar(boss.hitFlash>0?1.07:1);
+      const bar=$("boss-bar"); if(bar){ bar.hidden=false;
+        $("boss-fill").style.width=(mode==="boss"?Math.max(0,boss.hp):100)+"%";
+        $("boss-label").textContent = mode==="boss"
+          ? "☠ WARDEN WEAK TO "+boss.weak.toUpperCase()+" — STAND ON "+boss.weak.toUpperCase()+" STONE FOR ×2 BURN"
+          : "☠ THE WARDEN IS COMING — RUN"; }
+    }
+    for (let i=bossOrbs.length-1;i>=0;i--){ const o=bossOrbs[i]; o.life-=dt;
+      o.m.position.x+=o.vx*dt; o.m.position.y+=o.vy*dt;
+      if (Math.hypot(player.x-o.m.position.x,player.y+.8-o.m.position.y)<.62 && hazardInvuln<=0) {
+        fuel=Math.max(0,fuel-15); hazardInvuln=1; impactTime=.22; o.life=0;
+        sound("hazard-hit"); notify("WARDEN ORB · −15 LIGHT",1.4); }
+      if (o.life<=0){ scene.remove(o.m); bossOrbs.splice(i,1); } }
     fuel = Math.max(0, fuel - level.fuel.drain * dt);
     updateAim();
     const direction =
@@ -1645,7 +1758,7 @@
           player.x - 0.22 < p.x + p.width / 2 &&
           oldY >= p.y - 0.035 &&
           player.y <= p.y &&
-          isLit(player.x, p.y) && matches(p.color) && !p.crumbled
+          ((isLit(player.x, p.y) || (mode==='boss' && p.color===boss.weak && lanternColor===boss.weak)) && matches(p.color) && !p.crumbled)
         ) {
           player.y = p.y;
           player.vy = 0;
@@ -1795,7 +1908,8 @@
       loseLife();
       return;
     }
-    if (player.grounded && Math.abs(player.x - level.goal.x) < 1) {
+    if (mode==="boss" && !boss.dead && player.x > 24.5) notify("SLAY THE WARDEN FIRST — BURN IT "+boss.weak.toUpperCase(),1.6);
+    if (player.grounded && Math.abs(player.x - level.goal.x) < 1 && !(mode==="boss" && !boss.dead)) {
       // One expanding lighthouse ring keeps the completion flourish within the render budget.
       spawnBurst(level.goal.x,level.goal.y+4.7,0xffefbd);
       sound("win");
@@ -2081,7 +2195,7 @@
         orbs:sootOrbs.map(o=>({x:o.mesh.position.x,y:o.mesh.position.y,age:elapsed-o.born,color:o.color})),moths:moths.map(m=>({x:m.x,y:m.body.position.y,cycle:m.cycle,sealed:m.sealed,out:m.out,telegraph:m.telegraph,hit:m.hit})),birds:birds.map(b=>({...birdPose(b,elapsed),invulnerable:hazardInvuln})),shades:wisps.filter(w=>w.type === "shade").map(w=>({x:w.group.position.x,y:w.group.position.y,frozen:w.frozen,returning:w.returning,invulnerable:hazardInvuln})),wisps:wisps.filter(w=>w.type === "wisp").map(w=>({x:w.group.position.x,y:w.group.position.y,invulnerable:hazardInvuln})),
         winds:winds.map(w=>({x1:w.x1,x2:w.x2,y1:w.y1,y2:w.y2,direction:w.direction,strength:w.strength})),
         crumble:platforms.map((p,i)=>({index:i,time:p.crumbleTime,crumbled:p.crumbled,alpha:p.stone.uniforms.crumbleAlpha.value}))},
-      lanternColor,
+      lanternColor, mode, boss:{hp:boss.hp,weak:boss.weak,dead:boss.dead,x:boss.x,y:boss.y,orbs:bossOrbs.length},
       airJump: {count:airJumpCount, flash:airJumpFlash, puffs:visualBursts.length},
       switchCooldown,
       solid: platforms.map((p) => isLit(p.x, p.y) && matches(p.color) && !p.crumbled),
